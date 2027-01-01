@@ -1,0 +1,142 @@
+// Eesti
+(globalThis.SPRACHEN ??= {}).et = {
+  name: "Eesti",
+  sprache: "Keel",
+  titel: "Eurojackpoti numbrigeneraator",
+  einleitung: "Koostab mänguvälju numbritest, mis on juba mitu korda <strong>koos</strong> loositud.",
+  stand: {
+    one: "Aluseks on {n} loosimine ajavahemikust {von}–{bis}.",
+    other: "Aluseks on {n} loosimist ajavahemikust {von}–{bis}.",
+  },
+
+  // Einstellungen
+  aufbauen: "Väljade alus",
+  modus2: "Paarid",
+  modus3: "Kolmikud",
+  modus4: "Nelikud",
+  modus1: "Üksiknumbrid",
+  moduszufall: "Puhas juhus",
+  text2: "Tuumik on sageli loositud paar. Sellele lisatakse numbrid, mis on sellega sageli koos loositud.",
+  text3: "Tuumik on kolm numbrit, mis on juba mitu korda koos loositud. Neile lisatakse numbrid, mis on nendega kõige sagedamini koos loositud.",
+  text4: "Tuumik on neli numbrit, mis on vähemalt kaks korda koos loositud. Selliseid on vähe. Kui ükski ei sobi, võetakse kolmik või paar.",
+  text1: "Iga number valitakse eraldi selle järgi, kui sageli see on loositud, kombinatsioone arvestamata.",
+  textzufall: "Kõik numbrid on võrdselt tõenäolised nagu tavalise pliks-plaks valiku puhul. Hea võrdluseks.",
+  auswahl: "Valik",
+  streng: "Ainult sagedaimad",
+  mittel: "Sagedased",
+  locker: "Laiem valik",
+  zeitraum: "Ajavahemik",
+  alle: "Kõik aastast 2012",
+  neu: "Alates {ab}",
+  letzte100: "Viimased 100",
+  anzahl: "Väljade arv",
+  neueTipps: "Uued väljad",
+  vorherige: "Eelmised",
+  alleKopieren: "Kopeeri kõik",
+  tippsAlsText: "Väljad tekstina",
+
+  // Tipps
+  tipp: "Väli {nr}",
+  mal: { one: "{n} kord", other: "{n} korda" },
+  euro: "lisanumbrid",
+  behalten: "Säilita",
+  tippBehalten: "Säilita väli {nr}",
+  tippAnsage: "Väli {nr}: {zahlen}. Lisanumbrid: {euro}.",
+  kernAnsage: "Tuumik: {zahlen}.",
+  aufSchein: "Näita piletil",
+  erklaerung: "Täidetud pallid on tuumik: need numbrid on juba mitu korda koos loositud. Puuduta mõnda välja, et seda piletil näha. „{behalten}“ kaitseb seda uute väljade loomisel.",
+
+  // Meldungen
+  neueAnsage: {
+    one: "Üks uus väli: {zahlen}.",
+    other: "{n} uut välja. Esimene: {zahlen}.",
+  },
+  geaendert: "Seaded on muudetud. Need kehtivad alates järgmistest väljadest.",
+  alleBehalten: "Kõigil väljadel on valitud „{behalten}“. Vabasta mõni neist või suurenda väljade arvu.",
+  keinTipp: "Nende soovinumbrite ja selle valikuga rohkem välju ei ole.",
+  wenigerTipps: {
+    one: "Nende soovinumbrite ja selle valikuga on veel ainult üks väli.",
+    other: "Nende soovinumbrite ja selle valikuga on veel ainult {n} välja.",
+  },
+  kern43: "Nende seadetega ei leidu sobivat nelikut, mis oleks loositud rohkem kui korra. Seepärast on tuumik kolmik.",
+  kern42: "Nende seadetega ei leidu sobivat nelikut, mis oleks loositud rohkem kui korra. Seepärast on tuumik paar.",
+  kern32: "Nende seadetega ei leidu sobivat kolmikut, mis oleks loositud rohkem kui korra. Seepärast on tuumik paar.",
+  keinKern: "Nende soovinumbritega ei ole ühtki kombinatsiooni loositud rohkem kui korra. Väli täidetakse numbritega, mis on nendega kõige sagedamini koos loositud.",
+  kopiert: "Väljad on kopeeritud.",
+  kopierenGesperrt: "Kopeerimine on siin blokeeritud. Allolev tekst on juba märgitud.",
+
+  // Spielschein
+  oftAlle: "Mitu korda iga number on loositud",
+  oftMit: "Mitu korda iga number on loositud koos {zahlen}-ga",
+  kreuze: "Ristid: väli {nr}. Mida tugevam värv, seda sagedamini.",
+  antippen: "Puuduta üks kord: number on alati sees (paks raam). Kaks korda: mitte kunagi sees. Kolm korda: jälle vaba. Kehtib alates järgmistest väljadest.",
+  freigeben: "Vabasta kõik",
+  eurozahlen: "Lisanumbrid",
+  eurozahlenMit: "Lisanumbrid koos numbriga {zahl}",
+  euroHinweis: "Lisanumbreid arvestatakse alles alates {ab}. Enne seda oli neid ainult 8, hiljem 10; muidu näiksid 11 ja 12 ekslikult haruldased.",
+  gezogen: { one: "loositud {n} kord", other: "loositud {n} korda" },
+  gemeinsam: { one: "koos loositud {n} kord", other: "koos loositud {n} korda" },
+  immerDabei: "alati sees",
+  nieDabei: "mitte kunagi sees",
+  angekreuzt: "ristiga märgitud",
+
+  // Ranglisten
+  spitzenpaar: {
+    one: "{zahlen} on kõige sagedasem paar: koos loositud {n} kord",
+    other: "{zahlen} on kõige sagedasem paar: koos loositud {n} korda",
+  },
+  haeufigste: "Kõige sagedasemad kombinatsioonid",
+  listenHinweis: "Puuduta kombinatsiooni, et panna see soovinumbritena piletile.",
+  paare: "Paarid",
+  drillinge: "Kolmikud",
+  vierlinge: "Nelikud",
+  euroPaare: "Lisanumbrite paarid",
+  uebernehmen: "Võta soovinumbriteks",
+  gleichauf: {
+    one: "Veel üks on samuti loositud {mal}.",
+    other: "Veel {n} on samuti loositud {mal}.",
+  },
+  keineKombi: "Selles ajavahemikus ei loositud ühtki kombinatsiooni rohkem kui korra.",
+
+  // Gewinnchance
+  chanceTitel: "Võiduvõimalus jääb alati samaks",
+  chanceText: "Selline on jackpoti võitmise tõenäosus iga välja puhul, olgu selle numbreid loositud sageli või mitte kunagi. Pallidel ei ole mälu. Generaator valib statistika järgi, see ei ennusta midagi.",
+  musterText: "Ka kõige sagedasem paar ei ole seaduspärasus: 34 ja 49 loositi esimese {ziehungen} loosimise jooksul koos 20 korda. {lotterien} simuleeritud loteriis, igaühes {ziehungen} täiesti juhuslikku loosimist, jõudis kõige sagedasem paar {anteil} juhtudest samuti 20 või enama korrani.",
+
+  // Rückblick-Test
+  testTitel: "Tagasivaatav test",
+  wirdBerechnet: "Arvutatakse…",
+  neuBerechnet: "Arvutatakse uuesti…",
+  frageMethode: "Kas see meetod oleks varem aidanud?",
+  frageZufall: "Kas puhas juhus oleks varem aidanud?",
+  testErgebnis: {
+    one: "Alates {datum} on toimunud {n} loosimine ja selle jaoks koostati 5 välja ainult varasemate loosimiste põhjal. Tulemus: {schnitt} õiget numbrit välja kohta, juhus annab {zufall}.",
+    other: "Alates {datum} on toimunud {n} loosimist ja igaühe jaoks koostati 5 välja ainult sellele eelnenud loosimiste põhjal. Tulemus: {schnitt} õiget numbrit välja kohta, juhus annab {zufall}.",
+  },
+  richtige: { one: "{n} õige", other: "{n} õiget" },
+  dreiOderMehr: "3 või rohkem",
+  testErklaerung: "Ülemised ribad: sinu alus ja valik, kõigi varasemate loosimistega ja ilma soovinumbriteta. Alumised ribad: puhas juhus, arvutuslikult.",
+  schwankungNormal: "Erinevus kuni umbes {spanne} õiget numbrit on tavaline kõikumine.",
+  schwankungGroesser: "Erinevus on veidi suurem kui tavaliselt ({spanne}). Umbes ühel korral 20-st juhtub seda ka puhta juhuse puhul.",
+
+  // Ziehung nachtragen
+  nachtragTitel: "Lisa loosimine",
+  nachtragText: "Kui uusim Eurojackpoti loosimine puudub, saad selle siin lisada. See läheb kohe arvesse ja jääb sellesse brauserisse salvestatuks.",
+  datum: "Kuupäev",
+  fuenfZahlen: "5 põhinumbrit",
+  zweiEuro: "2 lisanumbrit",
+  eintragen: "Lisa",
+  entfernen: "Eemalda",
+  fehlerDatum: "Palun sisesta kuupäev.",
+  fehlerZahlen: "Palun sisesta 5 erinevat põhinumbrit vahemikus 1 kuni 50.",
+  fehlerEuro: "Palun sisesta 2 erinevat lisanumbrit vahemikus 1 kuni 12.",
+  fehlerEnthalten: "Loosimised kuni {datum} on juba olemas.",
+  fehlerZukunft: "See kuupäev on tulevikus.",
+  fehlerDoppelt: "See loosimine on juba lisatud.",
+  fehlerTag: "{datum} on {wochentag}. Loosimised toimuvad teisipäeviti ja reedeti.",
+  keinSpeicher: "Sinu brauser ei luba siin salvestada. Kirje kehtib ainult seni, kuni sulged lehe.",
+
+  // Fußzeile
+  quellen: "Eurojackpoti loosimised: {veikkaus}, võrreldud saidiga {archiv} ja statistikaga, mille avaldab {hessen}.",
+  gewaehr: "Eraviisiline tööriist, mis ei ole seotud ühegi loteriikorraldajaga. Kõik andmed ilma garantiita.",
+};

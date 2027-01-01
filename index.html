@@ -13,10 +13,12 @@
   --stift:light-dark(#1737b8,#ffd21a);--linie:light-dark(#d4101f55,#ff556366);--tiefer:light-dark(#fff3c4,#450c18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--grund);color:var(--ink);font:16px/1.5 Barlow,"DIN Alternate",Bahnschrift,"Segoe UI",sans-serif;overflow-x:clip}
 section,header,footer{padding:clamp(24px,3.5vw,52px) max(16px,calc((100vw - 1240px)/2),4vw)}
-header{padding-bottom:0}
+header{display:flex;flex-wrap:wrap-reverse;gap:12px 24px;justify-content:space-between;align-items:flex-end;padding-bottom:0}
+header>div{flex:1 1 300px}
 h1{font-size:clamp(32px,5vw,50px);font-weight:800;line-height:1.05;margin:0 0 10px;text-wrap:balance}
 h2{font-size:clamp(25px,3.2vw,34px);font-weight:800;line-height:1.1;margin:0 0 12px;text-wrap:balance}
 h3{font-size:19px;font-weight:600;margin:0 0 10px}
@@ -42,8 +44,9 @@ legend,label>span{font-weight:600;padding:0;margin-bottom:5px;display:block}
 .wahl span{display:flex;align-items:center;margin:0;min-height:44px;padding:4px 13px;border:2px solid var(--ink);border-radius:6px;font-weight:600}
 .wahl input:checked+span{background:var(--ink);color:var(--grund)}
 .wahl input:focus-visible+span{outline:3px solid var(--stift);outline-offset:2px}
-.felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.felder select,.felder input{width:100%}
+.felder{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.felder label{display:flex;flex-direction:column;flex:1 1 150px;min-width:min-content}
+.felder input{width:100%}
 
 #tipps{list-style:none;margin:18px 0 12px;padding:0;display:grid;gap:8px}
 #tipps li{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--papier);border:2px solid transparent;border-radius:8px}
@@ -95,7 +98,7 @@ legend,label>span{font-weight:600;padding:0;margin-bottom:5px;display:block}
 #ehrlich{display:grid;gap:30px}
 @media(min-width:900px){#ehrlich{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .gross{font-size:clamp(34px,5.4vw,58px);font-weight:800;line-height:1;margin-bottom:8px}
-.test{display:grid;grid-template-columns:7em minmax(0,1fr) 4.2em;gap:3px 10px;align-items:center;margin-bottom:12px}
+.test{display:grid;grid-template-columns:fit-content(9em) minmax(0,1fr) auto;gap:3px 10px;align-items:center;margin-bottom:12px}
 .test>:nth-child(5n+1){grid-row:span 2;font-weight:600}
 .test .balken{height:14px;min-width:2px}.test .z{background:var(--ink)}
 .test>:nth-child(5n+3),.test>:nth-child(5n){text-align:end}
@@ -109,59 +112,63 @@ footer{font-size:15px}
 </head>
 <body>
 <header>
-  <h1>Eurojackpot-Tippgenerator</h1>
-  <p>Baut Tipps aus Zahlen, die schon öfter <strong>gemeinsam</strong> gezogen wurden. Grundlage: <span id="stand"></span></p>
+  <div>
+    <h1 data-t="titel"></h1>
+    <p><span data-t="einleitung"></span> <span id="stand"></span></p>
+  </div>
+  <select id="sprache"></select>
 </header>
 
 <section id="werk">
   <div>
     <form id="form">
       <fieldset>
-        <legend>Tipps aufbauen auf</legend>
+        <legend data-t="aufbauen"></legend>
         <div class="wahl" id="modus">
-          <label><input type="radio" name="modus" value="2" id="m2"><span>Paaren</span></label>
-          <label><input type="radio" name="modus" value="3" id="m3"><span>Drillingen</span></label>
-          <label><input type="radio" name="modus" value="4" id="m4"><span>Vierlingen</span></label>
-          <label><input type="radio" name="modus" value="1" id="m1"><span>Einzelzahlen</span></label>
-          <label><input type="radio" name="modus" value="zufall" id="m0"><span>Reinem Zufall</span></label>
+          <label><input type="radio" name="modus" value="2" id="m2"><span data-t="modus2"></span></label>
+          <label><input type="radio" name="modus" value="3" id="m3"><span data-t="modus3"></span></label>
+          <label><input type="radio" name="modus" value="4" id="m4"><span data-t="modus4"></span></label>
+          <label><input type="radio" name="modus" value="1" id="m1"><span data-t="modus1"></span></label>
+          <label><input type="radio" name="modus" value="zufall" id="m0"><span data-t="moduszufall"></span></label>
         </div>
       </fieldset>
       <p class="leise" id="modustext"></p>
       <div class="felder">
-        <label><span>Auswahl</span><select id="strenge">
-          <option value="streng">Nur Spitzenreiter</option><option value="mittel">Häufige</option><option value="locker">Breiter gestreut</option>
+        <label><span data-t="auswahl"></span><select id="strenge">
+          <option value="streng" data-t="streng"></option><option value="mittel" data-t="mittel"></option><option value="locker" data-t="locker"></option>
         </select></label>
-        <label><span>Zeitraum</span><select id="zeitraum">
-          <option value="alle">Alle seit 2012</option><option value="neu">Seit 25.03.2022</option><option value="100">Letzte 100</option>
+        <label><span data-t="zeitraum"></span><select id="zeitraum">
+          <option value="alle" data-t="alle"></option><option value="neu" data-t="neu"></option><option value="100" data-t="letzte100"></option>
         </select></label>
-        <label><span>Anzahl Tipps</span><select id="anzahl"></select></label>
+        <label><span data-t="anzahl"></span><select id="anzahl"></select></label>
       </div>
       <div class="reihe">
-        <button class="haupt" id="los">Neue Tipps</button>
-        <button type="button" id="zurueck">Vorherige</button>
-        <button type="button" id="kopieren">Alle kopieren</button>
+        <button class="haupt" id="los" data-t="neueTipps"></button>
+        <button type="button" id="zurueck" data-t="vorherige"></button>
+        <button type="button" id="kopieren" data-t="alleKopieren"></button>
       </div>
       <p class="leise" id="hinweis" role="status" style="margin:10px 0 0"></p>
       <p class="nurlesen" id="ansage" role="status"></p>
-      <textarea id="kopie" readonly hidden aria-label="Tipps als Text"></textarea>
+      <textarea id="kopie" readonly hidden></textarea>
     </form>
     <ol id="tipps"></ol>
-    <p class="leise">Gefüllte Kugeln sind der Kern: Diese Zahlen kamen schon mehrfach zusammen. Tippe einen Tipp an, um ihn auf dem Schein zu sehen. „Behalten“ schützt ihn beim nächsten Erzeugen.</p>
+    <p class="leise" data-t="erklaerung"></p>
   </div>
 
   <div id="schein">
     <h3 id="scheintitel"></h3>
     <p class="leise" id="kreuztitel" style="margin-bottom:10px"></p>
     <div class="gitter" id="g50"></div>
-    <p class="leise">Einmal antippen: Zahl ist immer dabei (dicker Rand). Zweimal: nie dabei. Dreimal: wieder frei. Gilt ab den nächsten Tipps.</p>
-    <div class="reihe"><button form="form" id="los2">Neue Tipps</button><button type="button" id="frei">Alle freigeben</button></div>
+    <p class="leise" data-t="antippen"></p>
+    <div class="reihe"><button form="form" id="los2" data-t="neueTipps"></button><button type="button" id="frei" data-t="freigeben"></button></div>
     <h3 id="eurotitel"></h3>
     <div class="gitter e" id="g12"></div>
-    <p class="leise" style="margin-bottom:0">Eurozahlen zählen erst ab dem 25.03.2022. Vorher gab es nur 8, dann 10 davon; 11 und 12 wirkten sonst zu Unrecht selten.</p>
+    <p class="leise" style="margin-bottom:0" data-t="euroHinweis"></p>
   </div>
 </section>
 
-<section class="hell" id="nummer">
+<!-- Spiel 77 und SUPER 6 gibt es nur in Deutschland, deshalb erscheint dieser Abschnitt nur auf Deutsch. -->
+<section class="hell" id="nummer" data-nur="de">
   <div>
     <h2>Losnummer für Spiel 77 und SUPER 6</h2>
     <p>Für Eurojackpot selbst zählt die Losnummer nicht. Sie gilt nur für Spiel 77, SUPER 6 und GlücksSpirale, wenn du sie auf dem Schein ankreuzt. Online kannst du die sieben Ziffern selbst einstellen.</p>
@@ -192,35 +199,35 @@ footer{font-size:15px}
 
 <section>
   <h2 id="rangtitel"></h2>
-  <p>Antippen übernimmt die Kombination als Wunschzahlen auf den Schein.</p>
+  <p data-t="listenHinweis"></p>
   <div class="listen" id="listen"></div>
 </section>
 
 <section class="hell" id="ehrlich">
   <div>
-    <h2>Die Gewinnchance bleibt immer gleich</h2>
-    <p class="gross">1 : 139.838.160</p>
-    <p>So stehen die Chancen auf den Jackpot bei jedem Tipp, ob häufig gezogen oder nie. Die Kugeln haben kein Gedächtnis. Der Generator wählt nach Statistik aus, er sagt nichts voraus.</p>
-    <p>Auch ein Spitzenpaar ist kein Muster: 34 und 49 kamen in den ersten 1020 Ziehungen 20-mal zusammen. In 4000 simulierten Lotterien mit je 1020 rein zufälligen Ziehungen kam das häufigste Paar in 38 % der Fälle ebenfalls auf 20 oder mehr.</p>
+    <h2 data-t="chanceTitel"></h2>
+    <p class="gross" id="jackpot"></p>
+    <p data-t="chanceText"></p>
+    <p data-t="musterText"></p>
   </div>
   <div>
-    <h2>Rückblick-Test</h2>
-    <p id="testtext">Wird berechnet …</p>
+    <h2 data-t="testTitel"></h2>
+    <p id="testtext"></p>
     <div class="test" id="test"></div>
-    <p class="leise">Obere Balken: dein Aufbau und deine Auswahl, mit allen Ziehungen davor und ohne Wunschzahlen. Untere Balken: reiner Zufall, rechnerisch. <span id="testhinweis"></span></p>
+    <p class="leise"><span data-t="testErklaerung"></span> <span id="testhinweis"></span></p>
   </div>
 </section>
 
 <section>
-  <h2>Ziehung nachtragen</h2>
-  <p>Fehlt die neueste Eurojackpot-Ziehung, kannst du sie hier eintragen. Sie zählt sofort mit und bleibt in diesem Browser gespeichert.</p>
+  <h2 data-t="nachtragTitel"></h2>
+  <p data-t="nachtragText"></p>
   <form id="nachtrag">
     <div class="felder" style="max-width:760px">
-      <label><span>Datum</span><input type="date" id="ndatum" required></label>
-      <label><span>5 Gewinnzahlen</span><input id="nzahlen" inputmode="text" autocomplete="off" placeholder="6 7 21 35 47" required></label>
-      <label><span>2 Eurozahlen</span><input id="neuro" inputmode="text" autocomplete="off" placeholder="4 12" required></label>
+      <label><span data-t="datum"></span><input type="date" id="ndatum" required></label>
+      <label><span data-t="fuenfZahlen"></span><input id="nzahlen" inputmode="text" autocomplete="off" placeholder="6 7 21 35 47" required></label>
+      <label><span data-t="zweiEuro"></span><input id="neuro" inputmode="text" autocomplete="off" placeholder="4 12" required></label>
     </div>
-    <button>Eintragen</button>
+    <button data-t="eintragen"></button>
     <p class="fehler" id="nfehler" role="alert" style="margin:10px 0 0"></p>
   </form>
   <ul id="eigene"></ul>
@@ -228,9 +235,29 @@ footer{font-size:15px}
 </section>
 
 <footer>
-  <p>Eurojackpot-Ziehungen: <a href="https://www.veikkaus.fi/">Veikkaus</a>, abgeglichen mit <a href="https://www.euro-jackpot.net/de/gewinnzahlen-archiv-2026">euro-jackpot.net</a> und der <a href="https://www.lotto-hessen.de/eurojackpot/gewinnzahlen-quoten/statistiken">Statistik von Lotto Hessen</a>. Spiel 77 und SUPER 6: <a href="https://www.lotto.de/lotto-6aus49/spiel77-super6/zahlen">lotto.de</a>, abgeglichen mit dem Archiv von <a href="https://www.westlotto.de/service/downloads/downloads.html">WestLotto</a>. Privates Werkzeug ohne Verbindung zu einer Lotteriegesellschaft, alle Angaben ohne Gewähr.</p>
+  <p><span data-t="quellen"></span> <span data-nur="de">Spiel 77 und SUPER 6: <a href="https://www.lotto.de/lotto-6aus49/spiel77-super6/zahlen">lotto.de</a>, abgeglichen mit dem Archiv von <a href="https://www.westlotto.de/service/downloads/downloads.html">WestLotto</a>.</span> <span data-t="gewaehr"></span></p>
 </footer>
 
+<script src="sprachen/cs.js"></script>
+<script src="sprachen/da.js"></script>
+<script src="sprachen/de.js"></script>
+<script src="sprachen/el.js"></script>
+<script src="sprachen/en.js"></script>
+<script src="sprachen/es.js"></script>
+<script src="sprachen/et.js"></script>
+<script src="sprachen/fi.js"></script>
+<script src="sprachen/hr.js"></script>
+<script src="sprachen/hu.js"></script>
+<script src="sprachen/is.js"></script>
+<script src="sprachen/it.js"></script>
+<script src="sprachen/lt.js"></script>
+<script src="sprachen/lv.js"></script>
+<script src="sprachen/nb.js"></script>
+<script src="sprachen/nl.js"></script>
+<script src="sprachen/pl.js"></script>
+<script src="sprachen/sk.js"></script>
+<script src="sprachen/sl.js"></script>
+<script src="sprachen/sv.js"></script>
 <script src="ziehungen.js"></script>
 <script src="losnummern.js"></script>
 <script src="generator.js"></script>
@@ -238,27 +265,71 @@ footer{font-size:15px}
 {
   const G = Generator, $ = (id) => document.getElementById(id);
   const SPEICHER = "eurojackpot-tippgenerator";
-  const WOCHENTAG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-  const NAME = { 2: "Paar", 3: "Drilling", 4: "Vierling" };
-  const MODUSTEXT = {
-    2: "Kern ist ein häufig gezogenes Paar. Dazu kommen Zahlen, die oft mit ihm gezogen wurden.",
-    3: "Kern sind drei Zahlen, die schon mehrfach zusammen kamen. Dazu kommen ihre häufigsten Partner.",
-    4: "Kern sind vier Zahlen, die mindestens zweimal zusammen kamen. Davon gibt es nur wenige. Passt keiner, wird ein Drilling oder Paar genommen.",
-    1: "Jede Zahl wird für sich nach Häufigkeit gewählt, ohne auf Kombinationen zu achten.",
-    zufall: "Alle Zahlen sind gleich wahrscheinlich, wie beim normalen Quicktipp. Gut zum Vergleichen.",
+  const LINKS = {
+    veikkaus: '<a href="https://www.veikkaus.fi/">Veikkaus</a>',
+    archiv: '<a href="https://www.euro-jackpot.net/de/gewinnzahlen-archiv-2026">euro-jackpot.net</a>',
+    hessen: '<a href="https://www.lotto-hessen.de/eurojackpot/gewinnzahlen-quoten/statistiken">Lotto Hessen</a>',
   };
   const KREUZE = ["M8 9C16 16 26 25 33 32M32 8C25 17 14 25 7 33", "M7 11C17 17 24 26 34 30M30 7C25 18 16 24 9 34", "M9 7C15 18 26 24 32 34M33 10C23 16 16 26 6 31"];
 
   const zustand = {
-    modus: "3", strenge: "mittel", zeitraum: "alle", anzahl: 5,
+    sprache: "", modus: "3", strenge: "mittel", zeitraum: "alle", anzahl: 5,
     fest: [], aus: [], festEuro: [], ausEuro: [], tipps: [], aktiv: 0, eigene: [],
     nummer: { strenge: "mittel", quelle: "beide", ziffern: [], fest: new Array(7).fill(null) },
   };
-  let verlauf = [], ziehungen = [], auswahl = [], st, meldung = "", lauf = 0;
+  let verlauf = [], ziehungen = [], auswahl = [], st, meldung = "", lauf = 0, rechnet = false, ergebnis = null;
 
-  const datum = (iso) => iso.split("-").reverse().join(".");
-  const mal = (n) => `${n}-mal`;
-  const komma = (x, n = 2) => x.toFixed(n).replace(".", ",");
+  // ---- Sprache ----
+
+  let T, gebiet, mehrzahl, ganz, liste, datumsform, wochentag;
+
+  /** Text in der gewählten Sprache. Hat er Mehrzahlformen, entscheidet werte.n. */
+  function t(name, werte = {}) {
+    const text = typeof T[name] === "string" ? T[name] : T[name][mehrzahl.select(werte.n)];
+    return text.replace(/\{(\w+)\}/g, (_, k) => (typeof werte[k] === "number" ? ganz.format(werte[k]) : werte[k]))
+      .replaceAll("..", "."); // Kroatische und ungarische Daten enden schon mit einem Punkt.
+  }
+  const mittag = (iso) => new Date(iso + "T12:00Z");
+  const datum = (iso) => datumsform.format(mittag(iso)).replaceAll(" ", "\u00a0");
+  const ISLAENDISCH = ["sunnudagur", "mánudagur", "þriðjudagur", "miðvikudagur", "fimmtudagur", "föstudagur", "laugardagur"];
+  function wochentagName(iso) {
+    if (T.code === "is") return ISLAENDISCH[mittag(iso).getUTCDay()];
+    const name = wochentag.format(mittag(iso));
+    return T.code === "lv" ? name.toLowerCase() : name; // auf Lettisch klein, die Browser liefern es groß
+  }
+  const mal = (n) => t("mal", { n });
+  const komma = (x, n = 2) => new Intl.NumberFormat(gebiet, { minimumFractionDigits: n, maximumFractionDigits: n }).format(x);
+  const prozent = (x, n) => new Intl.NumberFormat(gebiet, { style: "percent", minimumFractionDigits: n, maximumFractionDigits: n }).format(x);
+
+  /** Gewählte Sprache, sonst die erste passende des Browsers, sonst Englisch. */
+  function findeSprache() {
+    const norwegisch = { no: "nb", nn: "nb" };
+    const browser = (navigator.languages || []).map((l) => l.toLowerCase().split("-")[0]).map((l) => norwegisch[l] || l);
+    return [zustand.sprache, ...browser].find((l) => Object.hasOwn(SPRACHEN, l)) || "en";
+  }
+
+  function setzeSprache() {
+    const code = findeSprache();
+    T = { ...SPRACHEN[code], code };
+    // Englisch: sonst stünde im Datum der Monat vorn. Isländisch kennen Chrome und Edge nicht, Dänisch schreibt Zahlen und Daten gleich.
+    gebiet = { en: "en-GB", is: ["is", "da"] }[code] || code;
+    mehrzahl = new Intl.PluralRules(code);
+    ganz = new Intl.NumberFormat(gebiet, { useGrouping: "min2" });
+    liste = new Intl.ListFormat(gebiet);
+    datumsform = new Intl.DateTimeFormat(gebiet, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
+    wochentag = new Intl.DateTimeFormat(gebiet, { weekday: "long", timeZone: "UTC" });
+    document.documentElement.lang = code;
+    document.title = T.titel;
+    const werte = { ab: datum(G.EURO12_AB), behalten: T.behalten, ziehungen: 1020, lotterien: 4000, anteil: prozent(0.38, 0), ...LINKS };
+    for (const e of document.querySelectorAll("[data-t]")) e.innerHTML = t(e.dataset.t, werte);
+    for (const e of document.querySelectorAll("[data-nur]")) e.hidden = e.dataset.nur !== code;
+    $("jackpot").textContent = `1 : ${ganz.format(139838160)}`;
+    $("kopie").setAttribute("aria-label", T.tippsAlsText);
+    $("sprache").setAttribute("aria-label", T.sprache);
+    $("sprache").value = code;
+    $("nfehler").textContent = "";
+  }
+
   const malZahlen = (z) => z.join(" · ");
   const modusWert = () => (zustand.modus === "zufall" ? "zufall" : Number(zustand.modus));
   const wunsch = () => ({ fest: zustand.fest, aus: zustand.aus, festEuro: zustand.festEuro, ausEuro: zustand.ausEuro });
@@ -274,7 +345,8 @@ footer{font-size:15px}
     if (!alt || typeof alt !== "object") return;
     const ausListe = (wert, liste, sonst) => (liste.includes(wert) ? wert : sonst);
     const zahlen = (w, bis, max) => (Array.isArray(w) ? [...new Set(w)].filter((z) => Number.isInteger(z) && z >= 1 && z <= bis).slice(0, max) : []);
-    zustand.modus = ausListe(alt.modus, Object.keys(MODUSTEXT), "3");
+    zustand.sprache = ausListe(alt.sprache, Object.keys(SPRACHEN), "");
+    zustand.modus = ausListe(alt.modus, ["1", "2", "3", "4", "zufall"], "3");
     zustand.strenge = ausListe(alt.strenge, Object.keys(G.STRENGE), "mittel");
     zustand.zeitraum = ausListe(alt.zeitraum, ["alle", "neu", "100"], "alle");
     zustand.anzahl = Number.isInteger(alt.anzahl) && alt.anzahl >= 1 && alt.anzahl <= 12 ? alt.anzahl : 5;
@@ -297,13 +369,13 @@ footer{font-size:15px}
     zustand.aktiv = Number.isInteger(alt.aktiv) && alt.aktiv < zustand.tipps.length && alt.aktiv >= 0 ? alt.aktiv : 0;
   }
 
-  /** Prüft eine Ziehung [Datum, 5 Zahlen, 2 Eurozahlen] und nennt den ersten Fehler. */
+  /** Prüft eine Ziehung [Datum, 5 Zahlen, 2 Eurozahlen] und nennt den Text zum ersten Fehler. */
   function fehlerIn(z) {
     const haupt = z.slice(1, 6), euro = z.slice(6);
     const ok = (liste, n, bis) => liste.length === n && new Set(liste).size === n && liste.every((x) => Number.isInteger(x) && x >= 1 && x <= bis);
-    if (!/^\d{4}-\d\d-\d\d$/.test(z[0])) return "Bitte ein Datum angeben.";
-    if (!ok(haupt, 5, 50)) return "Bitte 5 verschiedene Gewinnzahlen von 1 bis 50 angeben.";
-    if (!ok(euro, 2, 12)) return "Bitte 2 verschiedene Eurozahlen von 1 bis 12 angeben.";
+    if (!/^\d{4}-\d\d-\d\d$/.test(z[0]) || Number.isNaN(mittag(z[0]).getTime())) return "fehlerDatum";
+    if (!ok(haupt, 5, 50)) return "fehlerZahlen";
+    if (!ok(euro, 2, 12)) return "fehlerEuro";
     return "";
   }
 
@@ -326,36 +398,35 @@ footer{font-size:15px}
     for (const t of neu) t.einstellung = einstellung();
     zustand.tipps = [...behalten, ...neu];
     zustand.aktiv = neu.length ? behalten.length : 0;
-    meldung = !fehlen ? "Alle Tipps sind auf „Behalten“ gestellt. Löse einen oder erhöhe die Anzahl."
-      : !neu.length ? "Mit diesen Wunschzahlen und dieser Auswahl gibt es keinen weiteren Tipp."
-      : neu.length < fehlen ? `Mit diesen Wunschzahlen und dieser Auswahl gibt es nur ${neu.length === 1 ? "einen weiteren Tipp" : neu.length + " weitere Tipps"}.` : "";
+    meldung = !fehlen ? t("alleBehalten", { behalten: T.behalten })
+      : !neu.length ? t("keinTipp")
+      : neu.length < fehlen ? t("wenigerTipps", { n: neu.length }) : "";
     const soll = modusWert(), groesse = neu[0]?.kern?.length || 0;
     if (!meldung && neu.length && soll >= 2 && zustand.fest.length < soll && groesse < soll) {
-      meldung = groesse ? `Hier kam kein passender ${NAME[soll]} mehrfach vor. Kern ist deshalb ein ${NAME[groesse]}.`
-        : "Mit diesen Wunschzahlen kam keine Kombination mehrfach vor. Aufgefüllt wird mit ihren häufigsten Partnern.";
+      meldung = t(groesse ? `kern${soll}${groesse}` : "keinKern");
     }
-    $("ansage").textContent = neu.length ? `${neu.length === 1 ? "Ein neuer Tipp:" : `${neu.length} neue Tipps. Der erste:`} ${neu[0].zahlen.join(", ")}.` : "";
+    $("ansage").textContent = neu.length ? t("neueAnsage", { n: neu.length, zahlen: neu[0].zahlen.join(", ") }) : "";
     $("kopie").hidden = true;
   }
 
   // ---- Anzeige ----
 
   function zeigeTipps() {
-    $("tipps").innerHTML = zustand.tipps.map((t, i) => {
+    $("tipps").innerHTML = zustand.tipps.map((x, i) => {
       // Immer frisch gezählt, damit auch behaltene Tipps zum gewählten Zeitraum passen.
-      const kern = t.kern && G.anzahl(st, t.kern) >= 2 ? t.kern : [];
-      const belege = G.belege(st, t);
+      const kern = x.kern && G.anzahl(st, x.kern) >= 2 ? x.kern : [];
+      const belege = G.belege(st, x);
       const grund = belege.zahlen.map((b) => `<em>${malZahlen(b.zahlen)}</em> ${mal(b.mal)}`).join(", ");
       return `<li class="${i === zustand.aktiv ? "aktiv" : ""}">
-        <button type="button" class="zeile" data-tipp="${i}" aria-pressed="${i === zustand.aktiv}" aria-label="Tipp ${i + 1}: ${t.zahlen.join(", ")}, Eurozahlen ${t.euro.join(" und ")}.${kern.length ? ` Kern ${kern.join(", ")}.` : ""} Auf dem Schein zeigen" aria-describedby="grund${i}">
-          <span class="kugeln">${t.zahlen.map((z) => `<b class="${kern.includes(z) ? "kern" : ""}">${z}</b>`).join("")}<span>${t.euro.map((z) => `<b class="euro">${z}</b>`).join("")}</span></span>
-          <span class="grund" id="grund${i}">Tipp ${i + 1}: ${grund}${grund ? ", " : ""}Euro <em>${malZahlen(t.euro)}</em> ${mal(belege.euro.mal)}</span>
+        <button type="button" class="zeile" data-tipp="${i}" aria-pressed="${i === zustand.aktiv}" aria-label="${[t("tippAnsage", { nr: i + 1, zahlen: x.zahlen.join(", "), euro: liste.format(x.euro.map(String)) }), ...(kern.length ? [t("kernAnsage", { zahlen: kern.join(", ") })] : []), t("aufSchein")].join(" ")}" aria-describedby="grund${i}">
+          <span class="kugeln">${x.zahlen.map((z) => `<b class="${kern.includes(z) ? "kern" : ""}">${z}</b>`).join("")}<span>${x.euro.map((z) => `<b class="euro">${z}</b>`).join("")}</span></span>
+          <span class="grund" id="grund${i}">${t("tipp", { nr: i + 1 })}: ${grund}${grund ? ", " : ""}${T.euro} <em>${malZahlen(x.euro)}</em> ${mal(belege.euro.mal)}</span>
         </button>
-        <button type="button" class="merk" data-behalten="${i}" aria-pressed="${!!t.behalten}" aria-label="Tipp ${i + 1} behalten">${t.behalten ? "Behalten ✓" : "Behalten"}</button></li>`;
+        <button type="button" class="merk" data-behalten="${i}" aria-pressed="${!!x.behalten}" aria-label="${t("tippBehalten", { nr: i + 1 })}">${T.behalten}${x.behalten ? " ✓" : ""}</button></li>`;
     }).join("");
     $("zurueck").disabled = !verlauf.length;
-    const veraltet = zustand.tipps.some((t) => !t.behalten && t.einstellung !== einstellung());
-    $("hinweis").textContent = meldung || (veraltet ? "Einstellungen geändert. Sie gelten ab den nächsten Tipps." : "");
+    const veraltet = zustand.tipps.some((x) => !x.behalten && x.einstellung !== einstellung());
+    $("hinweis").textContent = meldung || (veraltet ? T.geaendert : "");
   }
 
   function zeigeSchein() {
@@ -372,9 +443,9 @@ footer{font-size:15px}
       $(id).innerHTML = werte.map((w, i) => {
         const z = i + 1, istFest = fest.includes(z), istAus = aus.includes(z);
         const waerme = w === null ? 0 : max > min ? Math.round(4 + (54 * (w - min)) / (max - min)) : 20;
-        const wort = basis.length ? "gemeinsam gezogen" : "gezogen";
+        const ansage = [z, w !== null && t(basis.length ? "gemeinsam" : "gezogen", { n: w }), istFest ? T.immerDabei : istAus && T.nieDabei, kreuze.includes(z) && T.angekreuzt];
         return `<button type="button" class="zelle${istFest ? " fest" : ""}${istAus ? " aus" : ""}" style="--h:${waerme}%" data-zahl="${z}"
-          aria-label="${z}${w === null ? "" : `, ${mal(w)} ${wort}`}${istFest ? ", immer dabei" : istAus ? ", nie dabei" : ""}${kreuze.includes(z) ? ", angekreuzt" : ""}">${z}<small>${w ?? "fest"}</small>${
+          aria-label="${ansage.filter(Boolean).join(", ")}">${z}<small>${w ?? "✓"}</small>${
           kreuze.includes(z) ? kreuz(z) : ""}</button>`;
       }).join("");
       if (fokus) $(id).children[fokus - 1].focus();
@@ -382,24 +453,24 @@ footer{font-size:15px}
     };
     const b = gitter("g50", 50, zustand.fest, zustand.aus, "zahl", tipp?.zahlen || []);
     const e = gitter("g12", 12, zustand.festEuro, zustand.ausEuro, "euro", tipp?.euro || []);
-    $("scheintitel").textContent = b.length ? `So oft kam jede Zahl zusammen mit ${b.join(" und ")}` : "So oft wurde jede Zahl gezogen";
-    $("kreuztitel").textContent = `Kreuze: Tipp ${zustand.aktiv + 1}. Je kräftiger die Farbe, desto öfter.`;
-    $("eurotitel").textContent = e.length ? `Eurozahlen zusammen mit ${e[0]}` : "Eurozahlen";
+    $("scheintitel").textContent = b.length ? t("oftMit", { zahlen: liste.format(b.map(String)) }) : T.oftAlle;
+    $("kreuztitel").textContent = t("kreuze", { nr: zustand.aktiv + 1 });
+    $("eurotitel").textContent = e.length ? t("eurozahlenMit", { zahl: e[0] }) : T.eurozahlen;
     $("frei").disabled = ![zustand.fest, zustand.aus, zustand.festEuro, zustand.ausEuro].some((x) => x.length);
   }
 
   function zeigeListen() {
-    const bloecke = [["Paare", 2, "zahl"], ["Drillinge", 3, "zahl"], ["Vierlinge", 4, "zahl"], ["Eurozahlen-Paare", 2, "euro"]];
+    const bloecke = [["paare", 2, "zahl"], ["drillinge", 3, "zahl"], ["vierlinge", 4, "zahl"], ["euroPaare", 2, "euro"]];
     const spitze = G.haeufigste(st, 2, 1);
     $("rangtitel").textContent = spitze.length === 1
-      ? `${spitze[0].zahlen.join(" und ")} sind das häufigste Paar: ${spitze[0].mal}‑mal zusammen gezogen`
-      : "Die häufigsten Kombinationen";
+      ? t("spitzenpaar", { n: spitze[0].mal, zahlen: liste.format(spitze[0].zahlen.map(String)) })
+      : T.haeufigste;
     $("listen").innerHTML = bloecke.map(([titel, k, art]) => {
       const alle = G.haeufigste(st, k, 10, { art, mindestens: 2 });
       const zeilen = alle.slice(0, 10), max = zeilen[0]?.mal || 1;
       const rest = zeilen.length ? [...st[art][k].values()].filter((m) => m === zeilen.at(-1).mal).length - zeilen.filter((x) => x.mal === zeilen.at(-1).mal).length : 0;
-      return `<div><h3>${titel}</h3>${zeilen.length ? `<ul class="liste">${zeilen.map((x) => `<li><button type="button" data-kombi="${x.zahlen.join()}" data-art="${art}" aria-label="${x.zahlen.join(", ")}: ${mal(x.mal)} gemeinsam gezogen, übernehmen"><span>${malZahlen(x.zahlen)}</span><span class="balken" style="width:${(100 * x.mal) / max}%"></span><span>${x.mal}×</span></button></li>`).join("")}</ul>${
-        rest ? `<p class="leise" style="margin-top:8px">${rest === 1 ? "Eine weitere kam" : `${rest} weitere kamen`} ebenfalls ${mal(zeilen.at(-1).mal)}.</p>` : ""}` : `<p class="leise">In diesem Zeitraum kam keine Kombination mehrfach vor.</p>`}</div>`;
+      return `<div><h3>${T[titel]}</h3>${zeilen.length ? `<ul class="liste">${zeilen.map((x) => `<li><button type="button" data-kombi="${x.zahlen.join()}" data-art="${art}" aria-label="${x.zahlen.join(", ")}: ${t("gemeinsam", { n: x.mal })}. ${T.uebernehmen}"><span>${malZahlen(x.zahlen)}</span><span class="balken" style="width:${(100 * x.mal) / max}%"></span><span>${x.mal}×</span></button></li>`).join("")}</ul>${
+        rest ? `<p class="leise" style="margin-top:8px">${t("gleichauf", { n: rest, mal: mal(zeilen.at(-1).mal) })}</p>` : ""}` : `<p class="leise">${T.keineKombi}</p>`}</div>`;
     }).join("");
   }
 
@@ -441,23 +512,24 @@ footer{font-size:15px}
 
   function zeigeRest() {
     const erste = auswahl[0], letzte = auswahl[auswahl.length - 1];
-    $("stand").textContent = `${auswahl.length} Ziehungen vom ${datum(erste[0])} bis ${datum(letzte[0])}.`;
-    $("modustext").textContent = MODUSTEXT[zustand.modus];
+    $("stand").textContent = t("stand", { n: auswahl.length, von: datum(erste[0]), bis: datum(letzte[0]) });
+    $("modustext").textContent = T[`text${zustand.modus}`];
     for (const r of document.querySelectorAll("[name=modus]")) r.checked = r.value === zustand.modus;
     for (const id of ["strenge", "zeitraum", "anzahl"]) $(id).value = zustand[id];
     $("strenge").disabled = zustand.modus === "zufall";
-    $("eigene").innerHTML = zustand.eigene.map((z, i) => `<li>${datum(z[0])}: ${malZahlen(z.slice(1, 6))}, Euro ${malZahlen(z.slice(6))} <button type="button" data-weg="${i}">Entfernen</button></li>`).join("");
+    $("eigene").innerHTML = zustand.eigene.map((z, i) => `<li>${datum(z[0])}: ${malZahlen(z.slice(1, 6))}, ${T.euro} ${malZahlen(z.slice(6))} <button type="button" data-weg="${i}">${T.entfernen}</button></li>`).join("");
   }
 
   // Rückblick-Test in kleinen Portionen, damit die Seite bedienbar bleibt.
   function starteTest() {
     const nummer = ++lauf;
+    rechnet = true;
     const ab = 300, art = modusWert();
     const schritte = G.rueckblick(ziehungen, { modus: art, strenge: zustand.strenge }, { ab, tippsProZiehung: 5 });
     let stand;
     const neuLauf = nummer > 1;
     $("testtext").style.opacity = $("test").style.opacity = neuLauf ? 0.4 : 1;
-    if (neuLauf) $("testhinweis").textContent = "Wird neu berechnet …";
+    if (neuLauf) $("testhinweis").textContent = T.neuBerechnet;
     const weiter = () => {
       if (nummer !== lauf) return;
       const bis = performance.now() + 24;
@@ -467,29 +539,34 @@ footer{font-size:15px}
         if (!s.done) stand = s.value;
       } while (!s.done && performance.now() < bis);
       if (!s.done) return setTimeout(weiter, 8);
-      const schnitt = stand.richtige / stand.tipps;
-      $("testtext").style.opacity = $("test").style.opacity = 1;
-      // Zwei Standardfehler, geschätzt aus der Streuung von Ziehung zu Ziehung.
-      const spanne = (2 * Math.sqrt(stand.quadrat)) / stand.ziehungen;
-      const gleich = Math.abs(schnitt - 0.5) <= spanne;
-      $("testtext").textContent = `Hätte ${art === "zufall" ? "der reine Zufall" : "diese Methode"} früher geholfen? Für ${stand.ziehungen} Ziehungen seit ${datum(ziehungen[ab][0])} wurden je 5 Tipps nur aus den Ziehungen davor gebaut. Ergebnis: ${komma(schnitt, 3)} Richtige pro Tipp, der Zufall bringt 0,500.`;
-      const teile = [["0 Richtige", 0, 0], ["1 Richtige", 1, 1], ["2 Richtige", 2, 2], ["3 oder mehr", 3, 5]].map(([name, a, b]) => {
-        let ist = 0, soll = 0;
-        for (let k = a; k <= b; k++) { ist += stand.treffer[k] / stand.tipps; soll += G.chance(k); }
-        return [name, ist * 100, soll * 100];
-      });
-      const max = Math.max(...teile.flatMap((t) => t.slice(1)));
-      $("test").innerHTML = teile.map(([name, ist, soll]) => `<span>${name}</span><span class="balken" style="width:${(100 * ist) / max}%"></span><span>${komma(ist, 1)} %</span><span class="balken z" style="width:${(100 * soll) / max}%"></span><span>${komma(soll, 1)} %</span>`).join("");
-      $("testhinweis").textContent = gleich
-        ? `Abweichungen bis etwa ${komma(spanne, 3)} Richtige sind normale Schwankung.`
-        : `Die Abweichung ist etwas größer als üblich (${komma(spanne, 3)}). Das kommt in etwa einem von 20 Durchläufen auch bei reinem Zufall vor.`;
+      rechnet = false;
+      ergebnis = { ...stand, art, seit: ziehungen[ab][0] };
+      zeigeTest();
     };
     setTimeout(weiter, 60);
   }
 
+  function zeigeTest() {
+    if (!ergebnis) return void ($("testtext").textContent = T.wirdBerechnet);
+    const { art, seit, ziehungen: n, tipps, treffer, richtige, quadrat } = ergebnis, schnitt = richtige / tipps;
+    $("testtext").style.opacity = $("test").style.opacity = 1;
+    // Zwei Standardfehler, geschätzt aus der Streuung von Ziehung zu Ziehung.
+    const spanne = (2 * Math.sqrt(quadrat)) / n;
+    const gleich = Math.abs(schnitt - 0.5) <= spanne;
+    $("testtext").textContent = `${art === "zufall" ? T.frageZufall : T.frageMethode} ${t("testErgebnis", { n, datum: datum(seit), schnitt: komma(schnitt, 3), zufall: komma(0.5, 3) })}`;
+    const teile = [[0, 0], [1, 1], [2, 2], [3, 5]].map(([a, b]) => {
+      let ist = 0, soll = 0;
+      for (let k = a; k <= b; k++) { ist += treffer[k] / tipps; soll += G.chance(k); }
+      return [a < 3 ? t("richtige", { n: a }) : T.dreiOderMehr, ist, soll];
+    });
+    const max = Math.max(...teile.flatMap((x) => x.slice(1)));
+    $("test").innerHTML = teile.map(([name, ist, soll]) => `<span>${name}</span><span class="balken" style="width:${(100 * ist) / max}%"></span><span>${prozent(ist, 1)}</span><span class="balken z" style="width:${(100 * soll) / max}%"></span><span>${prozent(soll, 1)}</span>`).join("");
+    $("testhinweis").textContent = t(gleich ? "schwankungNormal" : "schwankungGroesser", { spanne: komma(spanne, 3) });
+  }
+
   function zeige() {
     zeigeRest(); zeigeTipps(); zeigeSchein(); zeigeListen();
-    $("nspeicher").textContent = !sichere() && zustand.eigene.length ? "Dein Browser erlaubt hier kein Speichern. Der Eintrag gilt nur, bis du die Seite schließt." : "";
+    $("nspeicher").textContent = !sichere() && zustand.eigene.length ? T.keinSpeicher : "";
   }
 
   // ---- Bedienung ----
@@ -525,10 +602,10 @@ footer{font-size:15px}
     meldung = ""; zeige();
   });
   $("kopieren").addEventListener("click", async () => {
-    const text = zustand.tipps.map((t, i) => `Tipp ${i + 1}: ${t.zahlen.join(" ")} | Eurozahlen: ${t.euro.join(" ")}`).join("\n");
-    try { await navigator.clipboard.writeText(text); meldung = "Tipps kopiert."; }
+    const text = zustand.tipps.map((x, i) => `${t("tipp", { nr: i + 1 })}: ${x.zahlen.join(" ")} | ${T.eurozahlen}: ${x.euro.join(" ")}`).join("\n");
+    try { await navigator.clipboard.writeText(text); meldung = T.kopiert; }
     catch {
-      meldung = "Kopieren ist hier gesperrt. Der Text unten ist schon markiert.";
+      meldung = T.kopierenGesperrt;
       $("kopie").hidden = false; $("kopie").value = text; $("kopie").select();
     }
     zeigeTipps();
@@ -595,13 +672,13 @@ footer{font-size:15px}
     const z = [$("ndatum").value, ...zahlen("nzahlen"), ...zahlen("neuro")];
     const jetzt = new Date(), heute = [jetzt.getFullYear(), jetzt.getMonth() + 1, jetzt.getDate()].map((x) => String(x).padStart(2, "0")).join("-");
     const letzte = ZIEHUNGEN[ZIEHUNGEN.length - 1][0];
-    const tag = new Date(z[0] + "T12:00").getDay();
-    const fehler = zahlen("nzahlen").length !== 5 ? "Bitte 5 verschiedene Gewinnzahlen von 1 bis 50 angeben." : fehlerIn(z)
-      || (z[0] <= letzte ? `Die Ziehungen bis ${datum(letzte)} sind schon enthalten.` : "")
-      || (z[0] > heute ? "Dieses Datum liegt in der Zukunft." : "")
-      || (zustand.eigene.some((x) => x[0] === z[0]) ? "Diese Ziehung ist schon eingetragen." : "")
-      || (tag !== 2 && tag !== 5 ? `Der ${datum(z[0])} ist ein ${WOCHENTAG[tag]}. Gezogen wird dienstags und freitags.` : "");
-    $("nfehler").textContent = fehler;
+    const fehler = zahlen("nzahlen").length !== 5 ? "fehlerZahlen" : fehlerIn(z)
+      || (z[0] <= letzte && "fehlerEnthalten")
+      || (z[0] > heute && "fehlerZukunft")
+      || (zustand.eigene.some((x) => x[0] === z[0]) && "fehlerDoppelt")
+      || (![2, 5].includes(mittag(z[0]).getUTCDay()) && "fehlerTag");
+    const werte = fehler === "fehlerEnthalten" ? { datum: datum(letzte) } : fehler === "fehlerTag" ? { datum: datum(z[0]), wochentag: wochentagName(z[0]) } : {};
+    $("nfehler").textContent = fehler ? t(fehler, werte) : "";
     if (fehler) return;
     zustand.eigene.push(z);
     e.target.reset();
@@ -614,12 +691,23 @@ footer{font-size:15px}
     rechne(); zeige(); starteTest();
   });
 
+  $("sprache").innerHTML = Object.entries(SPRACHEN).sort(([, a], [, b]) => a.name.localeCompare(b.name)).map(([code, x]) => `<option value="${code}" lang="${code}">${x.name}</option>`).join("");
+  $("sprache").addEventListener("change", (e) => {
+    zustand.sprache = e.target.value;
+    meldung = $("ansage").textContent = "";
+    $("kopie").hidden = true;
+    setzeSprache(); zeige(); zeigeTest();
+    if (rechnet) starteTest();
+    if (T.code === "de") zeigeNummer();
+  });
+
   // ---- Start ----
 
   function starte(uebergabe) {
     let alt = uebergabe?.zustand;
     if (!alt) try { alt = JSON.parse(localStorage.getItem(SPEICHER)); } catch {}
     lade(alt);
+    setzeSprache(); zeigeTest();
     rechne();
     if (!zustand.tipps.length) neueTipps();
     if (!zustand.nummer.ziffern.length) neueNummer();

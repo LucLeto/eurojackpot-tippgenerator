@@ -1,0 +1,142 @@
+// Norsk bokmål
+(globalThis.SPRACHEN ??= {}).nb = {
+  name: "Norsk bokmål",
+  sprache: "Språk",
+  titel: "Tallgenerator for Eurojackpot",
+  einleitung: "Bygger rekker av tall som ofte er trukket <strong>sammen</strong>.",
+  stand: {
+    one: "Grunnlag: {n} trekning fra {von} til {bis}.",
+    other: "Grunnlag: {n} trekninger fra {von} til {bis}.",
+  },
+
+  // Einstellungen
+  aufbauen: "Bygg rekker ut fra",
+  modus2: "Par",
+  modus3: "Tre tall",
+  modus4: "Fire tall",
+  modus1: "Enkelttall",
+  moduszufall: "Ren tilfeldighet",
+  text2: "Kjernen er et par som ofte er trukket. Den fylles opp med tall som ofte er trukket sammen med paret.",
+  text3: "Kjernen er tre tall som er trukket sammen flere ganger. Den fylles opp med de tallene som oftest er trukket sammen med dem.",
+  text4: "Kjernen er fire tall som er trukket sammen minst to ganger. Det finnes bare noen få slike. Hvis ingen passer, brukes tre tall eller et par.",
+  text1: "Hvert tall velges for seg etter hvor ofte det er trukket, uten hensyn til kombinasjoner.",
+  textzufall: "Alle tall er like sannsynlige, akkurat som når du spiller med «Tilfeldige tall». Fint å sammenligne med.",
+  auswahl: "Utvalg",
+  streng: "Bare de vanligste",
+  mittel: "Vanlige",
+  locker: "Større spredning",
+  zeitraum: "Periode",
+  alle: "Alle siden 2012",
+  neu: "Siden {ab}",
+  letzte100: "Siste 100",
+  anzahl: "Antall rekker",
+  neueTipps: "Nye rekker",
+  vorherige: "Forrige",
+  alleKopieren: "Kopier alle",
+  tippsAlsText: "Rekker som tekst",
+
+  // Tipps
+  tipp: "Rekke {nr}",
+  mal: { one: "én gang", other: "{n} ganger" },
+  euro: "stjernetall",
+  behalten: "Behold",
+  tippBehalten: "Behold rekke {nr}",
+  tippAnsage: "Rekke {nr}: {zahlen}. Stjernetall: {euro}.",
+  kernAnsage: "Kjerne: {zahlen}.",
+  aufSchein: "Vis på kupongen",
+  erklaerung: "Fylte kuler er kjernen: Disse tallene er trukket sammen flere ganger. Trykk på en rekke for å se den på kupongen. «{behalten}» beskytter den når du lager nye rekker.",
+
+  // Meldungen
+  neueAnsage: {
+    one: "Én ny rekke: {zahlen}.",
+    other: "{n} nye rekker. Den første: {zahlen}.",
+  },
+  geaendert: "Innstillingene er endret. De gjelder fra og med de neste rekkene.",
+  alleBehalten: "Alle rekkene står på «{behalten}». Frigi en av dem, eller øk antallet.",
+  keinTipp: "Det finnes ingen flere rekker med disse faste tallene og dette utvalget.",
+  wenigerTipps: {
+    one: "Det finnes bare én rekke til med disse faste tallene og dette utvalget.",
+    other: "Det finnes bare {n} rekker til med disse faste tallene og dette utvalget.",
+  },
+  kern43: "Ingen passende kombinasjon av fire tall er trukket flere ganger her. Derfor er kjernen tre tall.",
+  kern42: "Ingen passende kombinasjon av fire tall er trukket flere ganger her. Derfor er kjernen et par.",
+  kern32: "Ingen passende kombinasjon av tre tall er trukket flere ganger her. Derfor er kjernen et par.",
+  keinKern: "Ingen kombinasjon med disse faste tallene er trukket flere ganger. Rekken fylles opp med de tallene som oftest er trukket sammen med dem.",
+  kopiert: "Rekkene er kopiert.",
+  kopierenGesperrt: "Kopiering er sperret her. Teksten nedenfor er allerede merket.",
+
+  // Spielschein
+  oftAlle: "Så ofte er hvert tall trukket",
+  oftMit: "Så ofte er hvert tall trukket sammen med {zahlen}",
+  kreuze: "Kryss: rekke {nr}. Jo sterkere farge, desto oftere.",
+  antippen: "Trykk én gang: Tallet er alltid med (tykk kant). To ganger: aldri med. Tre ganger: fritt igjen. Gjelder fra og med de neste rekkene.",
+  freigeben: "Frigi alle",
+  eurozahlen: "Stjernetall",
+  eurozahlenMit: "Stjernetall sammen med {zahl}",
+  euroHinweis: "Stjernetall telles først fra og med {ab}. Før det fantes det bare 8 og senere 10 av dem. Ellers ville 11 og 12 feilaktig se sjeldne ut.",
+  gezogen: { one: "trukket én gang", other: "trukket {n} ganger" },
+  gemeinsam: { one: "trukket sammen én gang", other: "trukket sammen {n} ganger" },
+  immerDabei: "alltid med",
+  nieDabei: "aldri med",
+  angekreuzt: "krysset av",
+
+  // Ranglisten
+  spitzenpaar: {
+    one: "{zahlen} er det vanligste paret: trukket sammen én gang",
+    other: "{zahlen} er det vanligste paret: trukket sammen {n} ganger",
+  },
+  haeufigste: "De vanligste kombinasjonene",
+  listenHinweis: "Trykk på en kombinasjon for å sette den på kupongen som faste tall.",
+  paare: "Par",
+  drillinge: "Tre tall",
+  vierlinge: "Fire tall",
+  euroPaare: "Par av stjernetall",
+  uebernehmen: "Bruk som faste tall",
+  gleichauf: {
+    one: "Én til er også trukket {mal}.",
+    other: "{n} til er også trukket {mal}.",
+  },
+  keineKombi: "I denne perioden er ingen kombinasjon trukket flere ganger.",
+
+  // Gewinnchance
+  chanceTitel: "Vinnersjansen er alltid den samme",
+  chanceText: "Så stor er sjansen for å vinne jackpoten med en hvilken som helst rekke, enten tallene er trukket ofte eller aldri. Kulene har ingen hukommelse. Generatoren velger etter statistikk, den forutsier ingenting.",
+  musterText: "Selv det vanligste paret er ikke et mønster: 34 og 49 ble trukket sammen 20 ganger i de første {ziehungen} trekningene. I {lotterien} simulerte lotterier, hvert med {ziehungen} helt tilfeldige trekninger, kom det vanligste paret også opp i 20 eller flere i {anteil} av tilfellene.",
+
+  // Rückblick-Test
+  testTitel: "Tilbakeblikk",
+  wirdBerechnet: "Beregner …",
+  neuBerechnet: "Beregner på nytt …",
+  frageMethode: "Ville denne metoden ha hjulpet tidligere?",
+  frageZufall: "Ville ren tilfeldighet ha hjulpet tidligere?",
+  testErgebnis: {
+    one: "For {n} trekning siden {datum} er det bygget 5 rekker, bare ut fra trekningene før den. Resultat: {schnitt} rette per rekke, tilfeldigheten gir {zufall}.",
+    other: "For hver av de {n} trekningene siden {datum} er det bygget 5 rekker, bare ut fra trekningene før den. Resultat: {schnitt} rette per rekke, tilfeldigheten gir {zufall}.",
+  },
+  richtige: { one: "{n} rett", other: "{n} rette" },
+  dreiOderMehr: "3 eller flere",
+  testErklaerung: "Øvre stolper: din metode og ditt utvalg, med alle tidligere trekninger og uten faste tall. Nedre stolper: ren tilfeldighet, beregnet.",
+  schwankungNormal: "Avvik på opptil omtrent {spanne} rette er normale svingninger.",
+  schwankungGroesser: "Avviket er litt større enn vanlig ({spanne}). Det skjer også ved ren tilfeldighet i omtrent én av 20 kjøringer.",
+
+  // Ziehung nachtragen
+  nachtragTitel: "Legg til en trekning",
+  nachtragText: "Mangler den nyeste Eurojackpot-trekningen, kan du legge den til her. Den teller med straks og blir lagret i denne nettleseren.",
+  datum: "Dato",
+  fuenfZahlen: "5 hovedtall",
+  zweiEuro: "2 stjernetall",
+  eintragen: "Legg til",
+  entfernen: "Fjern",
+  fehlerDatum: "Oppgi en dato.",
+  fehlerZahlen: "Oppgi 5 forskjellige hovedtall fra 1 til 50.",
+  fehlerEuro: "Oppgi 2 forskjellige stjernetall fra 1 til 12.",
+  fehlerEnthalten: "Trekningene til og med {datum} er allerede med.",
+  fehlerZukunft: "Denne datoen ligger i framtiden.",
+  fehlerDoppelt: "Denne trekningen er allerede lagt til.",
+  fehlerTag: "{datum} er en {wochentag}. Det trekkes tirsdager og fredager.",
+  keinSpeicher: "Nettleseren din tillater ikke lagring her. Trekningen gjelder bare til du lukker siden.",
+
+  // Fußzeile
+  quellen: "Eurojackpot-trekninger: {veikkaus}, kontrollert mot {archiv} og statistikken fra {hessen}.",
+  gewaehr: "Privat verktøy uten tilknytning til noe spillselskap. Alle opplysninger gis uten garanti.",
+};

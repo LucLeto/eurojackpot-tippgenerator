@@ -1,0 +1,142 @@
+// English
+(globalThis.SPRACHEN ??= {}).en = {
+  name: "English",
+  sprache: "Language",
+  titel: "Eurojackpot number generator",
+  einleitung: "Builds lines from numbers that have often been drawn <strong>together</strong>.",
+  stand: {
+    one: "Based on {n} draw from {von} to {bis}.",
+    other: "Based on {n} draws from {von} to {bis}.",
+  },
+
+  // Einstellungen
+  aufbauen: "Build lines from",
+  modus2: "Pairs",
+  modus3: "Triples",
+  modus4: "Quadruples",
+  modus1: "Single numbers",
+  moduszufall: "Pure chance",
+  text2: "The core is a pair that has been drawn often. It is completed with numbers that were often drawn with it.",
+  text3: "The core is three numbers that have come up together more than once. It is completed with their most frequent partners.",
+  text4: "The core is four numbers that have come up together at least twice. There are only a few of these. If none fits, a triple or a pair is used.",
+  text1: "Each number is chosen on its own by how often it was drawn, ignoring combinations.",
+  textzufall: "All numbers are equally likely, as in a normal quick pick. Good for comparison.",
+  auswahl: "Selection",
+  streng: "Top ones only",
+  mittel: "Frequent",
+  locker: "Wider spread",
+  zeitraum: "Period",
+  alle: "All since 2012",
+  neu: "Since {ab}",
+  letzte100: "Last 100",
+  anzahl: "Number of lines",
+  neueTipps: "New lines",
+  vorherige: "Previous",
+  alleKopieren: "Copy all",
+  tippsAlsText: "Lines as text",
+
+  // Tipps
+  tipp: "Line {nr}",
+  mal: { one: "once", other: "{n} times" },
+  euro: "Euro",
+  behalten: "Keep",
+  tippBehalten: "Keep line {nr}",
+  tippAnsage: "Line {nr}: {zahlen}. Euro numbers: {euro}.",
+  kernAnsage: "Core: {zahlen}.",
+  aufSchein: "Show on the ticket",
+  erklaerung: "Filled balls are the core: these numbers have already come up together more than once. Tap a line to see it on the ticket. “{behalten}” protects it when you generate new lines.",
+
+  // Meldungen
+  neueAnsage: {
+    one: "One new line: {zahlen}.",
+    other: "{n} new lines. The first: {zahlen}.",
+  },
+  geaendert: "Settings changed. They apply from the next lines on.",
+  alleBehalten: "All lines are set to “{behalten}”. Release one or increase the number of lines.",
+  keinTipp: "There is no further line with these chosen numbers and this selection.",
+  wenigerTipps: {
+    one: "There is only one further line with these chosen numbers and this selection.",
+    other: "There are only {n} further lines with these chosen numbers and this selection.",
+  },
+  kern43: "No matching quadruple has come up more than once here, so the core is a triple.",
+  kern42: "No matching quadruple has come up more than once here, so the core is a pair.",
+  kern32: "No matching triple has come up more than once here, so the core is a pair.",
+  keinKern: "No combination with these chosen numbers has come up more than once. They are completed with their most frequent partners.",
+  kopiert: "Lines copied.",
+  kopierenGesperrt: "Copying is blocked here. The text below is already selected.",
+
+  // Spielschein
+  oftAlle: "How often each number was drawn",
+  oftMit: "How often each number came up with {zahlen}",
+  kreuze: "Crosses: line {nr}. The stronger the colour, the more often.",
+  antippen: "Tap once: the number is always included (thick border). Twice: never included. Three times: free again. Applies from the next lines on.",
+  freigeben: "Clear all",
+  eurozahlen: "Euro numbers",
+  eurozahlenMit: "Euro numbers together with {zahl}",
+  euroHinweis: "Euro numbers are only counted from {ab}. Before that there were just 8 of them, then 10, so 11 and 12 would wrongly look rare.",
+  gezogen: { one: "drawn once", other: "drawn {n} times" },
+  gemeinsam: { one: "drawn together once", other: "drawn together {n} times" },
+  immerDabei: "always included",
+  nieDabei: "never included",
+  angekreuzt: "crossed",
+
+  // Ranglisten
+  spitzenpaar: {
+    one: "{zahlen} are the most frequent pair: drawn together once",
+    other: "{zahlen} are the most frequent pair: drawn together {n} times",
+  },
+  haeufigste: "The most frequent combinations",
+  listenHinweis: "Tap a combination to put it on the ticket as your chosen numbers.",
+  paare: "Pairs",
+  drillinge: "Triples",
+  vierlinge: "Quadruples",
+  euroPaare: "Euro number pairs",
+  uebernehmen: "Use as chosen numbers",
+  gleichauf: {
+    one: "One more also came up {mal}.",
+    other: "{n} more also came up {mal}.",
+  },
+  keineKombi: "No combination came up more than once in this period.",
+
+  // Gewinnchance
+  chanceTitel: "The odds of winning are always the same",
+  chanceText: "These are the odds of hitting the jackpot with any line, whether its numbers were drawn often or never. The balls have no memory. The generator picks by statistics; it does not predict anything.",
+  musterText: "Even a top pair is not a pattern: 34 and 49 came up together 20 times in the first {ziehungen} draws. In {lotterien} simulated lotteries with {ziehungen} purely random draws each, the most frequent pair also reached 20 or more in {anteil} of cases.",
+
+  // Rückblick-Test
+  testTitel: "Looking back",
+  wirdBerechnet: "Calculating …",
+  neuBerechnet: "Recalculating …",
+  frageMethode: "Would this method have helped in the past?",
+  frageZufall: "Would pure chance have helped in the past?",
+  testErgebnis: {
+    one: "For {n} draw since {datum}, 5 lines were built using only the draws before it. Result: {schnitt} matches per line; chance gives {zufall}.",
+    other: "For each of {n} draws since {datum}, 5 lines were built using only the draws before it. Result: {schnitt} matches per line; chance gives {zufall}.",
+  },
+  richtige: { one: "{n} match", other: "{n} matches" },
+  dreiOderMehr: "3 or more",
+  testErklaerung: "Upper bars: your method and selection, using all earlier draws and no chosen numbers. Lower bars: pure chance, calculated.",
+  schwankungNormal: "Differences of up to about {spanne} matches are normal variation.",
+  schwankungGroesser: "The difference is slightly larger than usual ({spanne}). That also happens with pure chance in about one of 20 runs.",
+
+  // Ziehung nachtragen
+  nachtragTitel: "Add a draw",
+  nachtragText: "If the latest Eurojackpot draw is missing, you can enter it here. It counts straight away and stays saved in this browser.",
+  datum: "Date",
+  fuenfZahlen: "5 main numbers",
+  zweiEuro: "2 Euro numbers",
+  eintragen: "Add",
+  entfernen: "Remove",
+  fehlerDatum: "Please enter a date.",
+  fehlerZahlen: "Please enter 5 different main numbers from 1 to 50.",
+  fehlerEuro: "Please enter 2 different Euro numbers from 1 to 12.",
+  fehlerEnthalten: "Draws up to {datum} are already included.",
+  fehlerZukunft: "This date is in the future.",
+  fehlerDoppelt: "This draw has already been added.",
+  fehlerTag: "{datum} is a {wochentag}. Draws take place on Tuesdays and Fridays.",
+  keinSpeicher: "Your browser does not allow saving here. The entry only lasts until you close the page.",
+
+  // Fußzeile
+  quellen: "Eurojackpot draws: {veikkaus}, checked against {archiv} and the statistics from {hessen}.",
+  gewaehr: "A private tool, not connected to any lottery operator. All information without guarantee.",
+};

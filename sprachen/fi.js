@@ -1,0 +1,142 @@
+// Suomi
+(globalThis.SPRACHEN ??= {}).fi = {
+  name: "Suomi",
+  sprache: "Kieli",
+  titel: "Eurojackpot-rivigeneraattori",
+  einleitung: "Muodostaa rivejä numeroista, jotka on arvottu usein <strong>yhdessä</strong>.",
+  stand: {
+    one: "Perustana {n} arvonta ajalta {von}–{bis}.",
+    other: "Perustana {n} arvontaa ajalta {von}–{bis}.",
+  },
+
+  // Einstellungen
+  aufbauen: "Rivien perustana",
+  modus2: "Parit",
+  modus3: "Kolmikot",
+  modus4: "Nelikot",
+  modus1: "Yksittäiset numerot",
+  moduszufall: "Pelkkä sattuma",
+  text2: "Ytimenä on usein arvottu pari. Sitä täydennetään numeroilla, jotka on usein arvottu sen kanssa.",
+  text3: "Ytimenä on kolme numeroa, jotka on arvottu yhdessä jo useammin kuin kerran. Niitä täydennetään numeroilla, jotka on useimmin arvottu niiden kanssa.",
+  text4: "Ytimenä on neljä numeroa, jotka on arvottu yhdessä vähintään kahdesti. Tällaisia on vain vähän. Jos mikään niistä ei sovi, käytetään kolmikkoa tai paria.",
+  text1: "Jokainen numero valitaan erikseen sen mukaan, kuinka usein se on arvottu, yhdistelmistä välittämättä.",
+  textzufall: "Kaikki numerot ovat yhtä todennäköisiä, kuten tavallisessa pikapelissä. Hyvä vertailukohta.",
+  auswahl: "Valinta",
+  streng: "Vain yleisimmät",
+  mittel: "Yleiset",
+  locker: "Laajempi joukko",
+  zeitraum: "Ajanjakso",
+  alle: "Kaikki vuodesta 2012",
+  neu: "{ab} alkaen",
+  letzte100: "Viimeiset 100",
+  anzahl: "Rivimäärä",
+  neueTipps: "Uudet rivit",
+  vorherige: "Edelliset",
+  alleKopieren: "Kopioi kaikki",
+  tippsAlsText: "Rivit tekstinä",
+
+  // Tipps
+  tipp: "Rivi {nr}",
+  mal: { one: "kerran", other: "{n} kertaa" },
+  euro: "tähtinumerot",
+  behalten: "Pidä",
+  tippBehalten: "Pidä rivi {nr}",
+  tippAnsage: "Rivi {nr}: {zahlen}. Tähtinumerot: {euro}.",
+  kernAnsage: "Ydin: {zahlen}.",
+  aufSchein: "Näytä kupongissa",
+  erklaerung: "Täytetyt pallot ovat ydin: nämä numerot on arvottu yhdessä jo useammin kuin kerran. Napauta riviä, niin näet sen kupongissa. ”{behalten}” säilyttää rivin, kun luot uusia.",
+
+  // Meldungen
+  neueAnsage: {
+    one: "Yksi uusi rivi: {zahlen}.",
+    other: "{n} uutta riviä. Ensimmäinen: {zahlen}.",
+  },
+  geaendert: "Asetuksia on muutettu. Ne koskevat seuraavia rivejä.",
+  alleBehalten: "Kaikissa riveissä on valittuna ”{behalten}”. Vapauta jokin niistä tai suurenna rivimäärää.",
+  keinTipp: "Näillä omilla numeroilla ja tällä valinnalla ei ole enempää rivejä.",
+  wenigerTipps: {
+    one: "Näillä omilla numeroilla ja tällä valinnalla on enää yksi uusi rivi.",
+    other: "Näillä omilla numeroilla ja tällä valinnalla on enää {n} uutta riviä.",
+  },
+  kern43: "Näillä asetuksilla ei löydy sopivaa nelikkoa, joka olisi arvottu useammin kuin kerran, joten ytimenä on kolmikko.",
+  kern42: "Näillä asetuksilla ei löydy sopivaa nelikkoa, joka olisi arvottu useammin kuin kerran, joten ytimenä on pari.",
+  kern32: "Näillä asetuksilla ei löydy sopivaa kolmikkoa, joka olisi arvottu useammin kuin kerran, joten ytimenä on pari.",
+  keinKern: "Mitään yhdistelmää näiden omien numeroiden kanssa ei ole arvottu useammin kuin kerran. Rivi täydennetään numeroilla, jotka on useimmin arvottu niiden kanssa.",
+  kopiert: "Rivit kopioitu.",
+  kopierenGesperrt: "Kopiointi on estetty tällä sivulla. Alla oleva teksti on jo valittuna.",
+
+  // Spielschein
+  oftAlle: "Näin usein kukin numero on arvottu",
+  oftMit: "Näin usein kukin numero on arvottu samalla kertaa kuin {zahlen}",
+  kreuze: "Ruksit: rivi {nr}. Mitä voimakkaampi väri, sitä useammin arvottu.",
+  antippen: "Napauta kerran: numero on aina mukana (paksu reunus). Kahdesti: ei koskaan mukana. Kolmesti: taas vapaa. Koskee seuraavia rivejä.",
+  freigeben: "Vapauta kaikki",
+  eurozahlen: "Tähtinumerot",
+  eurozahlenMit: "Tähtinumerot yhdessä numeron {zahl} kanssa",
+  euroHinweis: "Tähtinumerot lasketaan vasta {ab} alkaen. Sitä ennen niitä oli vain 8, sitten 10, joten 11 ja 12 näyttäisivät muuten harvinaisemmilta kuin ovat.",
+  gezogen: { one: "arvottu kerran", other: "arvottu {n} kertaa" },
+  gemeinsam: { one: "arvottu yhdessä kerran", other: "arvottu yhdessä {n} kertaa" },
+  immerDabei: "aina mukana",
+  nieDabei: "ei koskaan mukana",
+  angekreuzt: "ruksattu",
+
+  // Ranglisten
+  spitzenpaar: {
+    one: "{zahlen} on yleisin pari: arvottu yhdessä kerran",
+    other: "{zahlen} on yleisin pari: arvottu yhdessä {n} kertaa",
+  },
+  haeufigste: "Yleisimmät yhdistelmät",
+  listenHinweis: "Napauta yhdistelmää, niin se siirtyy kuponkiin omiksi numeroiksesi.",
+  paare: "Parit",
+  drillinge: "Kolmikot",
+  vierlinge: "Nelikot",
+  euroPaare: "Tähtinumeroparit",
+  uebernehmen: "Ota omiksi numeroiksi",
+  gleichauf: {
+    one: "Yksi muukin on arvottu {mal}.",
+    other: "{n} muutakin on arvottu {mal}.",
+  },
+  keineKombi: "Mitään yhdistelmää ei arvottu tällä ajanjaksolla useammin kuin kerran.",
+
+  // Gewinnchance
+  chanceTitel: "Voiton todennäköisyys on aina sama",
+  chanceText: "Tämä on päävoiton todennäköisyys jokaisella rivillä, oli sen numeroita arvottu usein tai ei koskaan. Palloilla ei ole muistia. Generaattori valitsee tilaston perusteella, se ei ennusta mitään.",
+  musterText: "Yleisinkään pari ei ole merkki säännönmukaisuudesta: 34 ja 49 arvottiin yhdessä 20 kertaa ensimmäisissä {ziehungen} arvonnassa. Kun simuloitiin {lotterien} lottopeliä, joissa kussakin oli {ziehungen} täysin satunnaista arvontaa, yleisin pari ylsi sekin vähintään 20 kertaan {anteil}:ssa tapauksista.",
+
+  // Rückblick-Test
+  testTitel: "Testi menneillä arvonnoilla",
+  wirdBerechnet: "Lasketaan…",
+  neuBerechnet: "Lasketaan uudelleen…",
+  frageMethode: "Olisiko tästä menetelmästä ollut aiemmin apua?",
+  frageZufall: "Olisiko pelkästä sattumasta ollut aiemmin apua?",
+  testErgebnis: {
+    one: "{datum} alkaen on ollut {n} arvonta, ja sitä varten muodostettiin 5 riviä vain sitä edeltäneiden arvontojen perusteella. Tulos: {schnitt} oikein riviä kohti, sattumalla tulee {zufall}.",
+    other: "{datum} alkaen on ollut {n} arvontaa, ja kutakin varten muodostettiin 5 riviä vain sitä edeltäneiden arvontojen perusteella. Tulos: {schnitt} oikein riviä kohti, sattumalla tulee {zufall}.",
+  },
+  richtige: { one: "{n} oikein", other: "{n} oikein" },
+  dreiOderMehr: "3 tai enemmän",
+  testErklaerung: "Ylemmät palkit: sinun perustasi ja valintasi, mukana kaikki edeltäneet arvonnat ja ilman omia numeroita. Alemmat palkit: pelkkä sattuma, laskennallisesti.",
+  schwankungNormal: "Enintään noin {spanne} oikean ero on normaalia vaihtelua.",
+  schwankungGroesser: "Ero on hieman suurempi kuin tavallisesti ({spanne}). Niin käy pelkällä sattumallakin noin yhdellä ajokerralla 20:stä.",
+
+  // Ziehung nachtragen
+  nachtragTitel: "Lisää arvonta",
+  nachtragText: "Jos uusin Eurojackpot-arvonta puuttuu, voit lisätä sen tässä. Se lasketaan heti mukaan ja säilyy tallennettuna tässä selaimessa.",
+  datum: "Päivämäärä",
+  fuenfZahlen: "5 päänumeroa",
+  zweiEuro: "2 tähtinumeroa",
+  eintragen: "Lisää",
+  entfernen: "Poista",
+  fehlerDatum: "Anna päivämäärä.",
+  fehlerZahlen: "Anna 5 eri päänumeroa väliltä 1–50.",
+  fehlerEuro: "Anna 2 eri tähtinumeroa väliltä 1–12.",
+  fehlerEnthalten: "Arvonnat {datum} asti ovat jo mukana.",
+  fehlerZukunft: "Tämä päivämäärä on tulevaisuudessa.",
+  fehlerDoppelt: "Tämä arvonta on jo lisätty.",
+  fehlerTag: "{datum} on {wochentag}. Arvonnat ovat tiistaisin ja perjantaisin.",
+  keinSpeicher: "Selaimesi ei salli tallentamista tällä sivulla. Lisäys on voimassa vain siihen asti, kun suljet sivun.",
+
+  // Fußzeile
+  quellen: "Eurojackpot-arvonnat: {veikkaus}, verrattu sivustoon {archiv} ja tilastoon, jonka julkaisee {hessen}.",
+  gewaehr: "Yksityinen työkalu, jolla ei ole yhteyttä mihinkään rahapeliyhtiöön. Kaikki tiedot ilman takuuta.",
+};

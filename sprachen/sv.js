@@ -1,0 +1,142 @@
+// Svenska
+(globalThis.SPRACHEN ??= {}).sv = {
+  name: "Svenska",
+  sprache: "Språk",
+  titel: "Nummergenerator för Eurojackpot",
+  einleitung: "Bygger rader av nummer som ofta har dragits <strong>tillsammans</strong>.",
+  stand: {
+    one: "Underlag: {n} dragning från {von} till {bis}.",
+    other: "Underlag: {n} dragningar från {von} till {bis}.",
+  },
+
+  // Einstellungen
+  aufbauen: "Bygg rader utifrån",
+  modus2: "Par",
+  modus3: "Tre nummer",
+  modus4: "Fyra nummer",
+  modus1: "Enskilda nummer",
+  moduszufall: "Ren slump",
+  text2: "Kärnan är ett par som ofta har dragits. Den fylls på med nummer som ofta har dragits tillsammans med paret.",
+  text3: "Kärnan är tre nummer som har dragits tillsammans flera gånger. Den fylls på med de nummer som oftast har dragits tillsammans med dem.",
+  text4: "Kärnan är fyra nummer som har dragits tillsammans minst två gånger. Sådana finns det bara ett fåtal av. Om inga passar används tre nummer eller ett par.",
+  text1: "Varje nummer väljs för sig efter hur ofta det har dragits, utan hänsyn till kombinationer.",
+  textzufall: "Alla nummer är lika sannolika, precis som i en vanlig slumpad rad. Bra att jämföra med.",
+  auswahl: "Urval",
+  streng: "Bara de vanligaste",
+  mittel: "Vanliga",
+  locker: "Större spridning",
+  zeitraum: "Period",
+  alle: "Alla sedan 2012",
+  neu: "Sedan {ab}",
+  letzte100: "Senaste 100",
+  anzahl: "Antal rader",
+  neueTipps: "Nya rader",
+  vorherige: "Föregående",
+  alleKopieren: "Kopiera alla",
+  tippsAlsText: "Rader som text",
+
+  // Tipps
+  tipp: "Rad {nr}",
+  mal: { one: "en gång", other: "{n} gånger" },
+  euro: "stjärnnummer",
+  behalten: "Behåll",
+  tippBehalten: "Behåll rad {nr}",
+  tippAnsage: "Rad {nr}: {zahlen}. Stjärnnummer: {euro}.",
+  kernAnsage: "Kärna: {zahlen}.",
+  aufSchein: "Visa på kupongen",
+  erklaerung: "Fyllda bollar är kärnan: de numren har dragits tillsammans flera gånger. Tryck på en rad för att se den på kupongen. ”{behalten}” skyddar den när du skapar nya rader.",
+
+  // Meldungen
+  neueAnsage: {
+    one: "En ny rad: {zahlen}.",
+    other: "{n} nya rader. Den första: {zahlen}.",
+  },
+  geaendert: "Inställningarna är ändrade. De gäller från och med nästa gång du skapar rader.",
+  alleBehalten: "Alla rader står på ”{behalten}”. Släpp en av dem eller öka antalet.",
+  keinTipp: "Det finns inga fler rader med de här fasta numren och det här urvalet.",
+  wenigerTipps: {
+    one: "Det finns bara en rad till med de här fasta numren och det här urvalet.",
+    other: "Det finns bara {n} rader till med de här fasta numren och det här urvalet.",
+  },
+  kern43: "Ingen passande kombination av fyra nummer har dragits flera gånger här. Därför är kärnan tre nummer.",
+  kern42: "Ingen passande kombination av fyra nummer har dragits flera gånger här. Därför är kärnan ett par.",
+  kern32: "Ingen passande kombination av tre nummer har dragits flera gånger här. Därför är kärnan ett par.",
+  keinKern: "Ingen kombination med de här fasta numren har dragits flera gånger. Raden fylls på med de nummer som oftast har dragits tillsammans med dem.",
+  kopiert: "Raderna är kopierade.",
+  kopierenGesperrt: "Kopiering är blockerad här. Texten nedanför är redan markerad.",
+
+  // Spielschein
+  oftAlle: "Så ofta har varje nummer dragits",
+  oftMit: "Så ofta har varje nummer dragits tillsammans med {zahlen}",
+  kreuze: "Kryss: rad {nr}. Ju starkare färg, desto oftare.",
+  antippen: "Tryck en gång: numret är alltid med (tjock kant). Två gånger: aldrig med. Tre gånger: fritt igen. Gäller från och med nästa gång du skapar rader.",
+  freigeben: "Släpp alla",
+  eurozahlen: "Stjärnnummer",
+  eurozahlenMit: "Stjärnnummer tillsammans med {zahl}",
+  euroHinweis: "Stjärnnummer räknas först från och med {ab}. Dessförinnan fanns det bara 8 och senare 10 av dem. Annars skulle 11 och 12 felaktigt se ovanliga ut.",
+  gezogen: { one: "draget en gång", other: "draget {n} gånger" },
+  gemeinsam: { one: "dragna tillsammans en gång", other: "dragna tillsammans {n} gånger" },
+  immerDabei: "alltid med",
+  nieDabei: "aldrig med",
+  angekreuzt: "kryssat",
+
+  // Ranglisten
+  spitzenpaar: {
+    one: "{zahlen} är det vanligaste paret: dragna tillsammans en gång",
+    other: "{zahlen} är det vanligaste paret: dragna tillsammans {n} gånger",
+  },
+  haeufigste: "De vanligaste kombinationerna",
+  listenHinweis: "Tryck på en kombination för att lägga in den på kupongen som fasta nummer.",
+  paare: "Par",
+  drillinge: "Tre nummer",
+  vierlinge: "Fyra nummer",
+  euroPaare: "Par av stjärnnummer",
+  uebernehmen: "Använd som fasta nummer",
+  gleichauf: {
+    one: "En till har också dragits {mal}.",
+    other: "{n} till har också dragits {mal}.",
+  },
+  keineKombi: "Under den här perioden har ingen kombination dragits flera gånger.",
+
+  // Gewinnchance
+  chanceTitel: "Vinstchansen är alltid densamma",
+  chanceText: "Så stor är chansen att vinna jackpotten med vilken rad som helst, oavsett om numren har dragits ofta eller aldrig. Bollarna har inget minne. Generatorn väljer efter statistik, den förutsäger ingenting.",
+  musterText: "Inte ens det vanligaste paret är ett mönster: 34 och 49 drogs tillsammans 20 gånger under de första {ziehungen} dragningarna. I {lotterien} simulerade lotterier, vart och ett med {ziehungen} helt slumpmässiga dragningar, kom det vanligaste paret också upp i 20 eller fler i {anteil} av fallen.",
+
+  // Rückblick-Test
+  testTitel: "Tillbakablick",
+  wirdBerechnet: "Beräknar …",
+  neuBerechnet: "Beräknar på nytt …",
+  frageMethode: "Hade den här metoden hjälpt tidigare?",
+  frageZufall: "Hade ren slump hjälpt tidigare?",
+  testErgebnis: {
+    one: "För {n} dragning sedan {datum} har 5 rader byggts enbart utifrån dragningarna före den. Resultat: {schnitt} rätt per rad, slumpen ger {zufall}.",
+    other: "För var och en av de {n} dragningarna sedan {datum} har 5 rader byggts enbart utifrån dragningarna före den. Resultat: {schnitt} rätt per rad, slumpen ger {zufall}.",
+  },
+  richtige: { one: "{n} rätt", other: "{n} rätt" },
+  dreiOderMehr: "3 eller fler",
+  testErklaerung: "Övre staplar: din metod och ditt urval, med alla tidigare dragningar och utan fasta nummer. Undre staplar: ren slump, beräknad.",
+  schwankungNormal: "Avvikelser på upp till ungefär {spanne} rätt är normal variation.",
+  schwankungGroesser: "Avvikelsen är något större än vanligt ({spanne}). Det händer även med ren slump i ungefär en av 20 körningar.",
+
+  // Ziehung nachtragen
+  nachtragTitel: "Lägg till en dragning",
+  nachtragText: "Om den senaste Eurojackpot-dragningen saknas kan du lägga till den här. Den räknas med direkt och sparas i den här webbläsaren.",
+  datum: "Datum",
+  fuenfZahlen: "5 nummer",
+  zweiEuro: "2 stjärnnummer",
+  eintragen: "Lägg till",
+  entfernen: "Ta bort",
+  fehlerDatum: "Ange ett datum.",
+  fehlerZahlen: "Ange 5 olika nummer från 1 till 50.",
+  fehlerEuro: "Ange 2 olika stjärnnummer från 1 till 12.",
+  fehlerEnthalten: "Dragningarna till och med {datum} finns redan med.",
+  fehlerZukunft: "Datumet ligger i framtiden.",
+  fehlerDoppelt: "Den här dragningen är redan tillagd.",
+  fehlerTag: "{datum} är en {wochentag}. Dragningarna sker på tisdagar och fredagar.",
+  keinSpeicher: "Din webbläsare tillåter inte att något sparas här. Dragningen gäller bara tills du stänger sidan.",
+
+  // Fußzeile
+  quellen: "Eurojackpot-dragningar: {veikkaus}, kontrollerade mot {archiv} och statistiken från {hessen}.",
+  gewaehr: "Privat verktyg utan koppling till något spelbolag. Alla uppgifter lämnas utan garanti.",
+};

@@ -1,0 +1,142 @@
+// Italiano
+(globalThis.SPRACHEN ??= {}).it = {
+  name: "Italiano",
+  sprache: "Lingua",
+  titel: "Generatore di combinazioni Eurojackpot",
+  einleitung: "Crea combinazioni con numeri già usciti più volte <strong>insieme</strong>.",
+  stand: {
+    one: "Base: {n} estrazione nel periodo {von} – {bis}.",
+    other: "Base: {n} estrazioni nel periodo {von} – {bis}.",
+  },
+
+  // Einstellungen
+  aufbauen: "Crea combinazioni a partire da",
+  modus2: "Ambi",
+  modus3: "Terni",
+  modus4: "Quaterne",
+  modus1: "Numeri singoli",
+  moduszufall: "Puro caso",
+  text2: "Il nucleo è un ambo uscito spesso. Si completa con numeri estratti di frequente insieme a quell’ambo.",
+  text3: "Il nucleo è formato da tre numeri già usciti insieme più volte. Si completa con i loro compagni più frequenti.",
+  text4: "Il nucleo è formato da quattro numeri usciti insieme almeno due volte. Di quaterne così ce ne sono poche. Se nessuna è adatta, si usa un terno o un ambo.",
+  text1: "Ogni numero viene scelto singolarmente in base alla frequenza, senza badare a quali numeri sono usciti insieme.",
+  textzufall: "Tutti i numeri hanno la stessa probabilità, come nel normale Quick Pick. Utile per fare un confronto.",
+  auswahl: "Selezione",
+  streng: "Solo i più usciti",
+  mittel: "Frequenti",
+  locker: "Più ampia",
+  zeitraum: "Periodo",
+  alle: "Tutte dal 2012",
+  neu: "Dal {ab}",
+  letzte100: "Ultime 100",
+  anzahl: "Combinazioni",
+  neueTipps: "Genera nuove",
+  vorherige: "Precedenti",
+  alleKopieren: "Copia tutte",
+  tippsAlsText: "Combinazioni come testo",
+
+  // Tipps
+  tipp: "Combinazione {nr}",
+  mal: { one: "una volta", other: "{n} volte" },
+  euro: "Euronumeri",
+  behalten: "Conserva",
+  tippBehalten: "Conserva la combinazione {nr}",
+  tippAnsage: "Combinazione {nr}: {zahlen}. Euronumeri: {euro}.",
+  kernAnsage: "Nucleo: {zahlen}.",
+  aufSchein: "Mostra sulla schedina",
+  erklaerung: "Le palline piene sono il nucleo: questi numeri sono già usciti insieme più volte. Tocca una combinazione per vederla sulla schedina. «{behalten}» la protegge quando ne generi di nuove.",
+
+  // Meldungen
+  neueAnsage: {
+    one: "Una nuova combinazione: {zahlen}.",
+    other: "{n} nuove combinazioni. La prima: {zahlen}.",
+  },
+  geaendert: "Impostazioni modificate. Valgono a partire dalle prossime combinazioni.",
+  alleBehalten: "Tutte le combinazioni sono impostate su «{behalten}». Sbloccane una o aumenta la quantità.",
+  keinTipp: "Con questi numeri fissi e questa selezione non ci sono altre combinazioni.",
+  wenigerTipps: {
+    one: "Con questi numeri fissi e questa selezione c’è solo un’altra combinazione.",
+    other: "Con questi numeri fissi e questa selezione ci sono solo altre {n} combinazioni.",
+  },
+  kern43: "Qui nessuna quaterna adatta è uscita più di una volta. Il nucleo è quindi un terno.",
+  kern42: "Qui nessuna quaterna adatta è uscita più di una volta. Il nucleo è quindi un ambo.",
+  kern32: "Qui nessun terno adatto è uscito più di una volta. Il nucleo è quindi un ambo.",
+  keinKern: "Con questi numeri fissi nessun gruppo è uscito più di una volta. Si completa con i loro compagni più frequenti.",
+  kopiert: "Combinazioni copiate.",
+  kopierenGesperrt: "Qui la copia è bloccata. Il testo qui sotto è già selezionato.",
+
+  // Spielschein
+  oftAlle: "Quante volte è uscito ogni numero",
+  oftMit: "Quante volte ogni numero è uscito insieme a {zahlen}",
+  kreuze: "Crocette: combinazione {nr}. Più il colore è intenso, più spesso il numero è uscito.",
+  antippen: "Un tocco: il numero c’è sempre (bordo spesso). Due tocchi: non c’è mai. Tre tocchi: torna libero. Vale a partire dalle prossime combinazioni.",
+  freigeben: "Libera tutti",
+  eurozahlen: "Euronumeri",
+  eurozahlenMit: "Euronumeri usciti insieme a {zahl}",
+  euroHinweis: "Gli Euronumeri contano solo dal {ab}. In precedenza ce n’erano solo 8, poi 10, quindi l’11 e il 12 sembrerebbero a torto rari.",
+  gezogen: { one: "uscito una volta", other: "uscito {n} volte" },
+  gemeinsam: { one: "usciti insieme una volta", other: "usciti insieme {n} volte" },
+  immerDabei: "sempre incluso",
+  nieDabei: "mai incluso",
+  angekreuzt: "segnato",
+
+  // Ranglisten
+  spitzenpaar: {
+    one: "L’ambo più frequente: {zahlen}, usciti insieme una volta",
+    other: "L’ambo più frequente: {zahlen}, usciti insieme {n} volte",
+  },
+  haeufigste: "Gli ambi, i terni e le quaterne più frequenti",
+  listenHinweis: "Tocca un gruppo per riportarlo sulla schedina come numeri fissi.",
+  paare: "Ambi",
+  drillinge: "Terni",
+  vierlinge: "Quaterne",
+  euroPaare: "Ambi di Euronumeri",
+  uebernehmen: "Usa come numeri fissi",
+  gleichauf: {
+    one: "Anche un altro gruppo è uscito {mal}.",
+    other: "Anche altri {n} gruppi sono usciti {mal}.",
+  },
+  keineKombi: "In questo periodo nessun gruppo è uscito più di una volta.",
+
+  // Gewinnchance
+  chanceTitel: "La probabilità di vincita resta sempre la stessa",
+  chanceText: "Questa è la probabilità di centrare il jackpot con qualsiasi combinazione, che sia uscita spesso o mai. Le palline non hanno memoria. Il generatore sceglie in base alla statistica, non prevede nulla.",
+  musterText: "Nemmeno l’ambo più frequente è uno schema: il 34 e il 49 sono usciti insieme 20 volte nelle prime {ziehungen} estrazioni. In {lotterien} lotterie simulate, ognuna con {ziehungen} estrazioni puramente casuali, l’ambo più frequente è arrivato anche lì a 20 o più nel {anteil} dei casi.",
+
+  // Rückblick-Test
+  testTitel: "Prova sulle estrazioni passate",
+  wirdBerechnet: "Calcolo in corso…",
+  neuBerechnet: "Nuovo calcolo in corso…",
+  frageMethode: "Questo metodo sarebbe stato utile in passato?",
+  frageZufall: "Il puro caso sarebbe stato utile in passato?",
+  testErgebnis: {
+    one: "Per {n} estrazione dal giorno {datum} sono state create 5 combinazioni usando solo le estrazioni precedenti. Risultato: {schnitt} numeri indovinati per combinazione; il caso ne dà {zufall}.",
+    other: "Per ognuna delle {n} estrazioni dal giorno {datum} sono state create 5 combinazioni usando solo le estrazioni precedenti. Risultato: {schnitt} numeri indovinati per combinazione; il caso ne dà {zufall}.",
+  },
+  richtige: { one: "{n} indovinato", other: "{n} indovinati" },
+  dreiOderMehr: "3 o più",
+  testErklaerung: "Barre superiori: il tuo metodo e la tua selezione, con tutte le estrazioni precedenti e senza numeri fissi. Barre inferiori: puro caso, calcolato.",
+  schwankungNormal: "Differenze fino a circa {spanne} numeri indovinati sono normali oscillazioni.",
+  schwankungGroesser: "La differenza è un po’ più grande del solito ({spanne}). Succede anche con il puro caso, in circa una prova su 20.",
+
+  // Ziehung nachtragen
+  nachtragTitel: "Aggiungi un’estrazione",
+  nachtragText: "Se manca l’ultima estrazione Eurojackpot, puoi inserirla qui. Viene conteggiata subito e resta salvata in questo browser.",
+  datum: "Data",
+  fuenfZahlen: "5 numeri",
+  zweiEuro: "2 Euronumeri",
+  eintragen: "Aggiungi",
+  entfernen: "Rimuovi",
+  fehlerDatum: "Inserisci una data.",
+  fehlerZahlen: "Inserisci 5 numeri compresi tra 1 e 50, senza ripetizioni.",
+  fehlerEuro: "Inserisci 2 Euronumeri compresi tra 1 e 12, senza ripetizioni.",
+  fehlerEnthalten: "Le estrazioni fino al giorno {datum} sono già incluse.",
+  fehlerZukunft: "Questa data è nel futuro.",
+  fehlerDoppelt: "Questa estrazione è già stata aggiunta.",
+  fehlerTag: "La data {datum} cade di {wochentag}. Le estrazioni si tengono il martedì e il venerdì.",
+  keinSpeicher: "Il tuo browser qui non consente di salvare. L’estrazione aggiunta vale solo finché non chiudi la pagina.",
+
+  // Fußzeile
+  quellen: "Estrazioni Eurojackpot: {veikkaus}, confrontate con {archiv} e con le statistiche di {hessen}.",
+  gewaehr: "Strumento privato senza alcun legame con società di lotterie. Tutte le informazioni sono fornite senza garanzia.",
+};

@@ -1,7 +1,7 @@
 // Aufruf: node --test
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 globalThis.window = globalThis;
 await import("./ziehungen.js");
@@ -230,6 +230,47 @@ test("Losnummer nutzt nur die häufigsten Ziffern und achtet feste Stellen", () 
         const erwartet = [...Array(10).keys()].filter((z) => h[stelle][z] >= grenze);
         assert.deepEqual([...gesehen[stelle]].sort(), erwartet, `${quelle} ${strenge} Stelle ${stelle + 1}`);
       }
+    }
+  }
+});
+
+// ---- Sprachen ----
+
+const SEITE = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+const CODES = readdirSync(new URL("./sprachen/", import.meta.url)).map((datei) => datei.replace(".js", ""));
+for (const code of CODES) await import(`./sprachen/${code}.js`);
+const DE = globalThis.SPRACHEN.de;
+
+test("Die Seite lädt jede Sprachdatei und kennt jeden verwendeten Text", () => {
+  const geladen = [...SEITE.matchAll(/src="sprachen\/(\w+)\.js"/g)].map((m) => m[1]);
+  assert.deepEqual(geladen.sort(), [...CODES].sort());
+  const direkt = [...SEITE.matchAll(/data-t="(\w+)"|\bT\.(\w+)|\bt\("(\w+)"/g)].map((m) => m[1] || m[2] || m[3]);
+  // Diese Namen setzt die Seite erst beim Laufen zusammen.
+  const gebaut = "text1 text2 text3 text4 textzufall kern43 kern42 kern32 keinKern gezogen gemeinsam paare drillinge vierlinge euroPaare"
+    + " schwankungNormal schwankungGroesser fehlerDatum fehlerZahlen fehlerEuro fehlerEnthalten fehlerZukunft fehlerDoppelt fehlerTag";
+  // „code“ ergänzt die Seite selbst, „name“ liest sie aus jeder Sprachdatei für das Menü.
+  const verwendet = new Set([...direkt, ...gebaut.split(" "), "name"]);
+  verwendet.delete("code");
+  assert.deepEqual([...verwendet].sort(), Object.keys(DE).sort());
+  assert.equal(new Set(CODES.map((code) => globalThis.SPRACHEN[code].name)).size, CODES.length);
+});
+
+for (const code of CODES) test(`Sprache ${code} ist vollständig`, () => {
+  const texte = globalThis.SPRACHEN[code], regel = new Intl.PluralRules(code);
+  const platzhalter = (s) => [...new Set(s.match(/\{\w+\}/g))].sort();
+  const zahlen = {};
+  for (let n = 0; n <= 3000; n++) (zahlen[regel.select(n)] ??= []).push(n);
+  assert.deepEqual(Object.keys(texte).sort(), Object.keys(DE).sort());
+  for (const [name, text] of Object.entries(texte)) {
+    const mehrzahl = typeof DE[name] === "object";
+    if (mehrzahl) assert.deepEqual(Object.keys(text).sort(), Object.keys(zahlen).sort(), name);
+    for (const [form, s] of mehrzahl ? Object.entries(text) : [["", text]]) {
+      assert.ok(s.trim(), name);
+      // {n} darf nur fehlen, wenn die Form für eine einzige Zahl gilt, etwa „once“.
+      const ohneN = zahlen[form]?.length === 1 && !s.includes("{n}");
+      assert.deepEqual(platzhalter(s), platzhalter(mehrzahl ? DE[name].other : DE[name]).filter((x) => !ohneN || x !== "{n}"), name);
+      // Die Texte stehen auch in HTML-Attributen.
+      assert.ok(!/["<]/.test(name === "einleitung" ? s.replace(/<\/?strong>/g, "") : s), name);
     }
   }
 });

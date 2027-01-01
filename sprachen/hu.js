@@ -1,0 +1,142 @@
+// Magyar
+(globalThis.SPRACHEN ??= {}).hu = {
+  name: "Magyar",
+  sprache: "Nyelv",
+  titel: "Eurojackpot-tippgenerátor",
+  einleitung: "Olyan számokból állít össze tippeket, amelyeket már többször is <strong>együtt</strong> húztak ki.",
+  stand: {
+    one: "Alapja {n} sorsolás {von} és {bis} között.",
+    other: "Alapja {n} sorsolás {von} és {bis} között.",
+  },
+
+  // Einstellungen
+  aufbauen: "A tippek alapja",
+  modus2: "Párok",
+  modus3: "Hármasok",
+  modus4: "Négyesek",
+  modus1: "Egyes számok",
+  moduszufall: "Puszta véletlen",
+  text2: "A mag egy gyakran kihúzott pár. Ezt olyan számok egészítik ki, amelyeket gyakran húztak ki vele együtt.",
+  text3: "A mag három szám, amelyeket már többször is együtt húztak ki. Ezeket a velük leggyakrabban kihúzott számok egészítik ki.",
+  text4: "A mag négy szám, amelyeket legalább kétszer együtt húztak ki. Ilyenből csak kevés van. Ha egyik sem illik, hármas vagy pár kerül a helyére.",
+  text1: "Minden számot külön, a gyakorisága alapján választ ki, a kombinációkat nem veszi figyelembe.",
+  textzufall: "Minden szám egyformán valószínű, akárcsak a szokásos gyorstippnél. Összehasonlításnak jó.",
+  auswahl: "Válogatás",
+  streng: "Csak a leggyakoribbak",
+  mittel: "Gyakoriak",
+  locker: "Szélesebb kör",
+  zeitraum: "Időszak",
+  alle: "Mind 2012 óta",
+  neu: "{ab} óta",
+  letzte100: "Utolsó 100",
+  anzahl: "Tippek száma",
+  neueTipps: "Új tippek",
+  vorherige: "Előzőek",
+  alleKopieren: "Összes másolása",
+  tippsAlsText: "Tippek szövegként",
+
+  // Tipps
+  tipp: "{nr}. tipp",
+  mal: { one: "egyszer", other: "{n} alkalommal" },
+  euro: "„B” mező",
+  behalten: "Megtartás",
+  tippBehalten: "{nr}. tipp megtartása",
+  tippAnsage: "{nr}. tipp: {zahlen}. „B” mező: {euro}.",
+  kernAnsage: "Mag: {zahlen}.",
+  aufSchein: "Mutatás a szelvényen",
+  erklaerung: "A kitöltött golyók alkotják a magot: ezeket a számokat már többször is együtt húzták ki. Koppints egy tippre, hogy lásd a szelvényen. A „{behalten}” megvédi, amikor új tippeket készítesz.",
+
+  // Meldungen
+  neueAnsage: {
+    one: "Egy új tipp: {zahlen}.",
+    other: "{n} új tipp. Az első: {zahlen}.",
+  },
+  geaendert: "A beállítások megváltoztak. A következő tippektől érvényesek.",
+  alleBehalten: "Minden tippnél be van kapcsolva a „{behalten}”. Oldd fel valamelyiket, vagy növeld a tippek számát.",
+  keinTipp: "Ezekkel a saját számokkal és ezzel a válogatással nincs több tipp.",
+  wenigerTipps: {
+    one: "Ezekkel a saját számokkal és ezzel a válogatással már csak egy további tipp van.",
+    other: "Ezekkel a saját számokkal és ezzel a válogatással már csak {n} további tipp van.",
+  },
+  kern43: "Itt egyetlen megfelelő négyest sem húztak ki egynél többször, ezért a mag egy hármas.",
+  kern42: "Itt egyetlen megfelelő négyest sem húztak ki egynél többször, ezért a mag egy pár.",
+  kern32: "Itt egyetlen megfelelő hármast sem húztak ki egynél többször, ezért a mag egy pár.",
+  keinKern: "Ezekkel a saját számokkal egyetlen kombinációt sem húztak ki egynél többször. A tippet a velük leggyakrabban kihúzott számok egészítik ki.",
+  kopiert: "Tippek másolva.",
+  kopierenGesperrt: "A másolás itt le van tiltva. A lenti szöveg már ki van jelölve.",
+
+  // Spielschein
+  oftAlle: "Ennyiszer húzták ki az egyes számokat",
+  oftMit: "Ennyiszer húzták ki az egyes számokat {zahlen} mellett",
+  kreuze: "Keresztek: {nr}. tipp. Minél erősebb a szín, annál gyakoribb a szám.",
+  antippen: "Egy koppintás: a szám mindig benne van (vastag keret). Kettő: soha nincs benne. Három: újra szabad. A következő tippektől érvényes.",
+  freigeben: "Összes feloldása",
+  eurozahlen: "A „B” mező számai",
+  eurozahlenMit: "A „B” mező számai {zahl} mellett",
+  euroHinweis: "A „B” mező számai csak {ab} óta számítanak bele. Előtte csak 8, majd 10 ilyen szám volt, így a 11 és a 12 különben tévesen tűnne ritkának.",
+  gezogen: { one: "egyszer kihúzva", other: "{n} alkalommal kihúzva" },
+  gemeinsam: { one: "egyszer együtt kihúzva", other: "{n} alkalommal együtt kihúzva" },
+  immerDabei: "mindig benne van",
+  nieDabei: "soha nincs benne",
+  angekreuzt: "megjelölve",
+
+  // Ranglisten
+  spitzenpaar: {
+    one: "{zahlen} a leggyakoribb pár: egyszer húzták ki együtt",
+    other: "{zahlen} a leggyakoribb pár: {n} alkalommal húzták ki együtt",
+  },
+  haeufigste: "A leggyakoribb kombinációk",
+  listenHinweis: "Koppints egy kombinációra, és saját számokként a szelvényre kerül.",
+  paare: "Párok",
+  drillinge: "Hármasok",
+  vierlinge: "Négyesek",
+  euroPaare: "Párok a „B” mezőben",
+  uebernehmen: "Átvétel saját számokként",
+  gleichauf: {
+    one: "Egy további kombinációt szintén {mal} húztak ki.",
+    other: "{n} további kombinációt szintén {mal} húztak ki.",
+  },
+  keineKombi: "Ebben az időszakban egyetlen kombinációt sem húztak ki egynél többször.",
+
+  // Gewinnchance
+  chanceTitel: "A nyerési esély mindig ugyanakkora",
+  chanceText: "Ekkora az esély a főnyereményre minden egyes tippnél, akár gyakran húzták ki a számait, akár soha. A golyóknak nincs emlékezetük. A generátor statisztika alapján választ, semmit sem jósol meg.",
+  musterText: "A leggyakoribb pár sem jelent szabályszerűséget: a 34-et és a 49-et az első {ziehungen} sorsoláson 20-szor húzták ki együtt. {lotterien} szimulált lottóban, egyenként {ziehungen} teljesen véletlen sorsolással, a leggyakoribb pár az esetek {anteil}-ában szintén elérte vagy meghaladta a 20-at.",
+
+  // Rückblick-Test
+  testTitel: "Visszatekintő teszt",
+  wirdBerechnet: "Számítás folyamatban…",
+  neuBerechnet: "Újraszámítás folyamatban…",
+  frageMethode: "Segített volna ez a módszer a múltban?",
+  frageZufall: "Segített volna a puszta véletlen a múltban?",
+  testErgebnis: {
+    one: "A {datum} óta tartott {n} sorsoláshoz 5 tipp készült, kizárólag az azt megelőző sorsolások alapján. Eredmény: tippenként {schnitt} találat, a véletlen {zufall} találatot hoz.",
+    other: "A {datum} óta tartott {n} sorsolás mindegyikéhez 5 tipp készült, kizárólag az azt megelőző sorsolások alapján. Eredmény: tippenként {schnitt} találat, a véletlen {zufall} találatot hoz.",
+  },
+  richtige: { one: "{n} találat", other: "{n} találat" },
+  dreiOderMehr: "3 vagy több",
+  testErklaerung: "Felső sávok: az általad választott alap és válogatás, az összes korábbi sorsolással és saját számok nélkül. Alsó sávok: puszta véletlen, számítás alapján.",
+  schwankungNormal: "A legfeljebb körülbelül {spanne} találatnyi eltérés normális ingadozás.",
+  schwankungGroesser: "Az eltérés valamivel nagyobb a szokásosnál ({spanne}). Ez 20 futtatásból körülbelül egyszer a puszta véletlennel is előfordul.",
+
+  // Ziehung nachtragen
+  nachtragTitel: "Sorsolás hozzáadása",
+  nachtragText: "Ha hiányzik a legújabb Eurojackpot-sorsolás, itt megadhatod. Azonnal beleszámít, és ebben a böngészőben mentve marad.",
+  datum: "Dátum",
+  fuenfZahlen: "5 szám („A” mező)",
+  zweiEuro: "2 szám („B” mező)",
+  eintragen: "Hozzáadás",
+  entfernen: "Eltávolítás",
+  fehlerDatum: "Adj meg egy dátumot.",
+  fehlerZahlen: "Adj meg 5 különböző számot 1 és 50 között az „A” mezőhöz.",
+  fehlerEuro: "Adj meg 2 különböző számot 1 és 12 között a „B” mezőhöz.",
+  fehlerEnthalten: "A sorsolások {datum} napjáig már szerepelnek.",
+  fehlerZukunft: "Ez a dátum a jövőben van.",
+  fehlerDoppelt: "Ezt a sorsolást már hozzáadtad.",
+  fehlerTag: "Ez a nap ({datum}) {wochentag}. A sorsolásokat kedden és pénteken tartják.",
+  keinSpeicher: "A böngésződ itt nem engedélyezi a mentést. A bejegyzés csak addig érvényes, amíg be nem zárod az oldalt.",
+
+  // Fußzeile
+  quellen: "Eurojackpot-sorsolások: {veikkaus}, összevetve az {archiv} adataival és a {hessen} statisztikájával.",
+  gewaehr: "Magáncélú eszköz, nem áll kapcsolatban egyetlen lottótársasággal sem. Minden adat garancia nélkül.",
+};

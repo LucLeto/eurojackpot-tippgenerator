@@ -8,6 +8,12 @@ Die Gewinnchance ändert sich dadurch nicht. Jeder Tipp hat dieselbe Jackpot-Cha
 
 `index.html` im Browser öffnen. Die Seite braucht keinen Server und keine Installation. Nur die Schriftart kommt aus dem Internet, ohne Verbindung erscheint eine Ersatzschrift.
 
+## Sprachen
+
+Die Seite gibt es in den Sprachen aller 19 Teilnehmerländer und auf Englisch. Sie richtet sich nach dem Browser und lässt sich oben umstellen. Passt keine Sprache, erscheint Englisch. Die Losnummer gibt es nur auf Deutsch, weil Spiel 77 und SUPER 6 nur in Deutschland gespielt werden.
+
+Die Texte stehen in `sprachen/`, je Sprache eine Datei. `de.js` ist die Vorlage: Ein neuer Text kommt zuerst dort hinein, dann in die anderen Dateien. Fehlt er irgendwo, schlagen die Tests fehl. Für eine weitere Sprache genügt eine neue Datei und ihre Zeile in `index.html`.
+
 ## Neue Ziehungen laden
 
 Eine [GitHub Action](.github/workflows/aktualisieren.yml) lädt neue Ziehungen von selbst: mittwochs und samstags früh die Eurojackpot-Ziehung vom Vorabend, donnerstags und sonntags Spiel 77 und SUPER 6. Sie vergleicht die Eurojackpot-Ziehungen mit der Zweitquelle, führt die Tests aus und schreibt Neues direkt auf `main`. Danach genügt `git pull`.
@@ -49,13 +55,14 @@ node --test
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Seite mit Bedienung und Darstellung |
+| `sprachen/` | Texte der Seite, je Sprache eine Datei |
 | `generator.js` | Statistik, Tipp-Erzeugung, Losnummer und Rückblick-Test |
 | `aktualisieren.py` | lädt und prüft die Ziehungen |
 | `.github/workflows/aktualisieren.yml` | führt `aktualisieren.py` viermal pro Woche auf GitHub aus |
 | `ziehungen.js`, `ziehungen.csv` | alle Eurojackpot-Ziehungen seit dem 23.03.2012 |
 | `losnummern.csv` | alle Gewinnnummern von Spiel 77 (seit 1975) und SUPER 6 (seit 1991) |
 | `losnummern.js` | daraus gezählte Ziffern je Stelle |
-| `test.mjs` | Tests für `generator.js` und die Ziehungsdaten |
+| `test.mjs` | Tests für `generator.js`, die Ziehungsdaten und die Sprachdateien |
 
 ## Datenquellen
 

@@ -1,0 +1,142 @@
+// Íslenska
+(globalThis.SPRACHEN ??= {}).is = {
+  name: "Íslenska",
+  sprache: "Tungumál",
+  titel: "Talnagjafi fyrir EuroJackpot",
+  einleitung: "Býr til raðir úr tölum sem hafa oft verið dregnar út <strong>saman</strong>.",
+  stand: {
+    one: "Byggt á {n} útdrætti frá {von} til {bis}.",
+    other: "Byggt á {n} útdráttum frá {von} til {bis}.",
+  },
+
+  // Einstellungen
+  aufbauen: "Byggja raðir á",
+  modus2: "Pörum",
+  modus3: "Þrennum",
+  modus4: "Fernum",
+  modus1: "Stökum tölum",
+  moduszufall: "Hreinni tilviljun",
+  text2: "Kjarninn er par sem hefur oft verið dregið út. Við bætast tölur sem hafa oft komið upp með því.",
+  text3: "Kjarninn er þrjár tölur sem hafa komið upp saman oftar en einu sinni. Við bætast tölurnar sem oftast hafa komið upp með þeim.",
+  text4: "Kjarninn er fjórar tölur sem hafa komið upp saman að minnsta kosti tvisvar. Slíkar fernur eru fáar. Ef engin þeirra passar er notuð þrenna eða par.",
+  text1: "Hver tala er valin fyrir sig eftir því hve oft hún hefur verið dregin út, án tillits til samsetninga.",
+  textzufall: "Allar tölur eru jafn líklegar, eins og í venjulegu sjálfvali. Gott til samanburðar.",
+  auswahl: "Val",
+  streng: "Bara þær algengustu",
+  mittel: "Algengar",
+  locker: "Meiri dreifing",
+  zeitraum: "Tímabil",
+  alle: "Allir frá 2012",
+  neu: "Frá {ab}",
+  letzte100: "Síðustu 100",
+  anzahl: "Fjöldi raða",
+  neueTipps: "Nýjar raðir",
+  vorherige: "Fyrri",
+  alleKopieren: "Afrita allar",
+  tippsAlsText: "Raðir sem texti",
+
+  // Tipps
+  tipp: "Röð {nr}",
+  mal: { one: "{n} sinni", other: "{n} sinnum" },
+  euro: "stjörnutölur",
+  behalten: "Halda",
+  tippBehalten: "Halda röð {nr}",
+  tippAnsage: "Röð {nr}: {zahlen}. Stjörnutölur: {euro}.",
+  kernAnsage: "Kjarni: {zahlen}.",
+  aufSchein: "Sýna á miðanum",
+  erklaerung: "Fylltar kúlur eru kjarninn: þær tölur hafa komið upp saman oftar en einu sinni. Ýttu á röð til að sjá hana á miðanum. „{behalten}“ ver hana þegar þú býrð til nýjar raðir.",
+
+  // Meldungen
+  neueAnsage: {
+    one: "{n} ný röð: {zahlen}.",
+    other: "{n} nýjar raðir. Sú fyrsta: {zahlen}.",
+  },
+  geaendert: "Stillingum var breytt. Þær gilda frá og með næstu röðum.",
+  alleBehalten: "Allar raðir eru stilltar á „{behalten}“. Losaðu eina þeirra eða fjölgaðu röðunum.",
+  keinTipp: "Ekki eru til fleiri raðir með þessum föstu tölum og þessu vali.",
+  wenigerTipps: {
+    one: "Aðeins {n} röð í viðbót er til með þessum föstu tölum og þessu vali.",
+    other: "Aðeins {n} raðir í viðbót eru til með þessum föstu tölum og þessu vali.",
+  },
+  kern43: "Hér hefur engin ferna sem passar komið upp oftar en einu sinni. Kjarninn er því þrenna.",
+  kern42: "Hér hefur engin ferna sem passar komið upp oftar en einu sinni. Kjarninn er því par.",
+  kern32: "Hér hefur engin þrenna sem passar komið upp oftar en einu sinni. Kjarninn er því par.",
+  keinKern: "Engin samsetning með þessum föstu tölum hefur komið upp oftar en einu sinni. Fyllt er upp með tölunum sem oftast hafa komið upp með þeim.",
+  kopiert: "Raðirnar voru afritaðar.",
+  kopierenGesperrt: "Hér er lokað fyrir afritun. Textinn fyrir neðan er þegar valinn.",
+
+  // Spielschein
+  oftAlle: "Hve oft hver tala hefur verið dregin út",
+  oftMit: "Hve oft hver tala hefur komið upp með {zahlen}",
+  kreuze: "Krossar: röð {nr}. Því sterkari litur, því oftar.",
+  antippen: "Ýttu einu sinni: talan er alltaf með (þykkur rammi). Tvisvar: aldrei með. Þrisvar: aftur laus. Gildir frá og með næstu röðum.",
+  freigeben: "Losa allar",
+  eurozahlen: "Stjörnutölur",
+  eurozahlenMit: "Stjörnutölur með {zahl}",
+  euroHinweis: "Stjörnutölur eru aðeins taldar frá {ab}. Áður voru þær bara 8 og síðan 10, svo 11 og 12 myndu annars ranglega virðast sjaldgæfar.",
+  gezogen: { one: "dregin út {n} sinni", other: "dregin út {n} sinnum" },
+  gemeinsam: { one: "dregnar út saman {n} sinni", other: "dregnar út saman {n} sinnum" },
+  immerDabei: "alltaf með",
+  nieDabei: "aldrei með",
+  angekreuzt: "krossað við",
+
+  // Ranglisten
+  spitzenpaar: {
+    one: "{zahlen} eru algengasta parið: dregnar út saman {n} sinni",
+    other: "{zahlen} eru algengasta parið: dregnar út saman {n} sinnum",
+  },
+  haeufigste: "Algengustu samsetningarnar",
+  listenHinweis: "Ýttu á samsetningu til að setja hana á miðann sem fastar tölur.",
+  paare: "Pör",
+  drillinge: "Þrennur",
+  vierlinge: "Fernur",
+  euroPaare: "Pör stjörnutalna",
+  uebernehmen: "Nota sem fastar tölur",
+  gleichauf: {
+    one: "{n} í viðbót kom líka upp {mal}.",
+    other: "{n} í viðbót komu líka upp {mal}.",
+  },
+  keineKombi: "Á þessu tímabili kom engin samsetning upp oftar en einu sinni.",
+
+  // Gewinnchance
+  chanceTitel: "Vinningslíkurnar eru alltaf þær sömu",
+  chanceText: "Þetta eru líkurnar á að fá fyrsta vinning með hvaða röð sem er, hvort sem tölurnar hafa oft verið dregnar út eða aldrei. Kúlurnar hafa ekkert minni. Talnagjafinn velur eftir tölfræði, hann spáir ekki fyrir um neitt.",
+  musterText: "Jafnvel algengasta parið er ekkert mynstur: 34 og 49 komu upp saman 20 sinnum í fyrstu {ziehungen} útdráttunum. Í {lotterien} tölvuhermdum lottóum, hverju með {ziehungen} algjörlega tilviljanakenndum útdráttum, náði algengasta parið líka 20 skiptum eða fleiri í {anteil} tilvika.",
+
+  // Rückblick-Test
+  testTitel: "Litið um öxl",
+  wirdBerechnet: "Reikna …",
+  neuBerechnet: "Reikna aftur …",
+  frageMethode: "Hefði þessi aðferð hjálpað áður?",
+  frageZufall: "Hefði hrein tilviljun hjálpað áður?",
+  testErgebnis: {
+    one: "Fyrir {n} útdrátt frá {datum} voru búnar til 5 raðir hverju sinni, eingöngu út frá útdráttunum á undan. Niðurstaða: {schnitt} réttar tölur á röð, tilviljun gefur {zufall}.",
+    other: "Fyrir {n} útdrætti frá {datum} voru búnar til 5 raðir hverju sinni, eingöngu út frá útdráttunum á undan. Niðurstaða: {schnitt} réttar tölur á röð, tilviljun gefur {zufall}.",
+  },
+  richtige: { one: "{n} rétt", other: "{n} réttar" },
+  dreiOderMehr: "3 eða fleiri",
+  testErklaerung: "Efri súlur: þín aðferð og þitt val, með öllum fyrri útdráttum og án fastra talna. Neðri súlur: hrein tilviljun, reiknuð.",
+  schwankungNormal: "Frávik sem nemur allt að um {spanne} réttum tölum er eðlileg sveifla.",
+  schwankungGroesser: "Frávikið er ívið meira en venjulega ({spanne}). Það gerist líka með hreinni tilviljun í um það bil einni af hverjum 20 keyrslum.",
+
+  // Ziehung nachtragen
+  nachtragTitel: "Bæta við útdrætti",
+  nachtragText: "Ef nýjasta EuroJackpot-útdráttinn vantar geturðu skráð hann hér. Hann telst strax með og geymist í þessum vafra.",
+  datum: "Dagsetning",
+  fuenfZahlen: "5 aðaltölur",
+  zweiEuro: "2 stjörnutölur",
+  eintragen: "Bæta við",
+  entfernen: "Fjarlægja",
+  fehlerDatum: "Settu inn dagsetningu.",
+  fehlerZahlen: "Settu inn 5 mismunandi aðaltölur frá 1 til 50.",
+  fehlerEuro: "Settu inn 2 mismunandi stjörnutölur frá 1 til 12.",
+  fehlerEnthalten: "Útdrættir til og með {datum} eru nú þegar í gögnunum.",
+  fehlerZukunft: "Þessi dagsetning er í framtíðinni.",
+  fehlerDoppelt: "Þessi útdráttur er þegar skráður.",
+  fehlerTag: "{datum} er {wochentag}. Dregið er á þriðjudögum og föstudögum.",
+  keinSpeicher: "Vafrinn þinn leyfir ekki vistun hér. Færslan gildir aðeins þar til þú lokar síðunni.",
+
+  // Fußzeile
+  quellen: "EuroJackpot-útdrættir: {veikkaus}, bornir saman við {archiv} og tölfræðina frá {hessen}.",
+  gewaehr: "Einkaverkefni án tengsla við nokkurt lottófyrirtæki. Allar upplýsingar eru birtar án ábyrgðar.",
+};

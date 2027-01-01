@@ -1,0 +1,142 @@
+// Español
+(globalThis.SPRACHEN ??= {}).es = {
+  name: "Español",
+  sprache: "Idioma",
+  titel: "Generador de combinaciones de Eurojackpot",
+  einleitung: "Crea combinaciones con números que ya han salido <strong>juntos</strong> varias veces.",
+  stand: {
+    one: "Base: {n} sorteo, del {von} al {bis}.",
+    other: "Base: {n} sorteos, del {von} al {bis}.",
+  },
+
+  // Einstellungen
+  aufbauen: "Crear combinaciones a partir de",
+  modus2: "Parejas",
+  modus3: "Tríos",
+  modus4: "Cuartetos",
+  modus1: "Números sueltos",
+  moduszufall: "Puro azar",
+  text2: "El núcleo es una pareja que ha salido a menudo. Se completa con números que han salido muchas veces con ella.",
+  text3: "El núcleo son tres números que ya han salido juntos más de una vez. Se completa con sus compañeros más frecuentes.",
+  text4: "El núcleo son cuatro números que han salido juntos al menos dos veces. Hay muy pocos casos. Si no encaja ninguno, se usa un trío o una pareja.",
+  text1: "Cada número se elige por separado según su frecuencia, sin tener en cuenta con cuáles ha salido.",
+  textzufall: "Todos los números tienen la misma probabilidad, como en el modo aleatorio habitual. Sirve para comparar.",
+  auswahl: "Selección",
+  streng: "Los más frecuentes",
+  mittel: "Frecuentes",
+  locker: "Más variada",
+  zeitraum: "Periodo",
+  alle: "Todos desde 2012",
+  neu: "Desde el {ab}",
+  letzte100: "Últimos 100",
+  anzahl: "Combinaciones",
+  neueTipps: "Generar nuevas",
+  vorherige: "Anteriores",
+  alleKopieren: "Copiar todas",
+  tippsAlsText: "Combinaciones como texto",
+
+  // Tipps
+  tipp: "Combinación {nr}",
+  mal: { one: "una vez", other: "{n} veces" },
+  euro: "soles",
+  behalten: "Mantener",
+  tippBehalten: "Mantener la combinación {nr}",
+  tippAnsage: "Combinación {nr}: {zahlen}. Soles: {euro}.",
+  kernAnsage: "Núcleo: {zahlen}.",
+  aufSchein: "Mostrar en el boleto",
+  erklaerung: "Las bolas rellenas son el núcleo: esos números ya han salido juntos más de una vez. Toca una combinación para verla en el boleto. «{behalten}» la protege cuando generas otras nuevas.",
+
+  // Meldungen
+  neueAnsage: {
+    one: "Una combinación nueva: {zahlen}.",
+    other: "{n} combinaciones nuevas. La primera: {zahlen}.",
+  },
+  geaendert: "Ajustes cambiados. Se aplicarán a partir de las próximas combinaciones.",
+  alleBehalten: "Todas las combinaciones están en «{behalten}». Libera una o aumenta la cantidad.",
+  keinTipp: "Con estos números fijos y esta selección no hay ninguna combinación más.",
+  wenigerTipps: {
+    one: "Con estos números fijos y esta selección solo hay una combinación más.",
+    other: "Con estos números fijos y esta selección solo hay {n} combinaciones más.",
+  },
+  kern43: "Aquí ningún cuarteto adecuado ha salido más de una vez. Por eso el núcleo es un trío.",
+  kern42: "Aquí ningún cuarteto adecuado ha salido más de una vez. Por eso el núcleo es una pareja.",
+  kern32: "Aquí ningún trío adecuado ha salido más de una vez. Por eso el núcleo es una pareja.",
+  keinKern: "Con estos números fijos, ningún grupo ha salido más de una vez. Se completan con sus compañeros más frecuentes.",
+  kopiert: "Combinaciones copiadas.",
+  kopierenGesperrt: "Aquí no se permite copiar. El texto de abajo ya está seleccionado.",
+
+  // Spielschein
+  oftAlle: "Cuántas veces ha salido cada número",
+  oftMit: "Cuántas veces ha salido cada número junto con {zahlen}",
+  kreuze: "Cruces: combinación {nr}. Cuanto más intenso es el color, más veces ha salido el número.",
+  antippen: "Un toque: el número se incluye siempre (borde grueso). Dos toques: no se incluye nunca. Tres toques: vuelve a quedar libre. Se aplica a partir de las próximas combinaciones.",
+  freigeben: "Liberar todos",
+  eurozahlen: "Soles",
+  eurozahlenMit: "Soles que han salido con el {zahl}",
+  euroHinweis: "Los soles solo se cuentan desde el {ab}. Hasta entonces hubo primero solo 8 y luego 10, así que el 11 y el 12 parecerían poco frecuentes sin serlo.",
+  gezogen: { one: "ha salido una vez", other: "ha salido {n} veces" },
+  gemeinsam: { one: "han salido juntos una vez", other: "han salido juntos {n} veces" },
+  immerDabei: "siempre incluido",
+  nieDabei: "nunca incluido",
+  angekreuzt: "marcado",
+
+  // Ranglisten
+  spitzenpaar: {
+    one: "{zahlen} son la pareja más frecuente: han salido juntos una vez",
+    other: "{zahlen} son la pareja más frecuente: han salido juntos {n} veces",
+  },
+  haeufigste: "Las parejas, los tríos y los cuartetos más frecuentes",
+  listenHinweis: "Toca un grupo para pasarlo al boleto como números fijos.",
+  paare: "Parejas",
+  drillinge: "Tríos",
+  vierlinge: "Cuartetos",
+  euroPaare: "Parejas de soles",
+  uebernehmen: "Usar como números fijos",
+  gleichauf: {
+    one: "Otro grupo también ha salido {mal}.",
+    other: "Otros {n} grupos también han salido {mal}.",
+  },
+  keineKombi: "En este periodo ningún grupo ha salido más de una vez.",
+
+  // Gewinnchance
+  chanceTitel: "La probabilidad de ganar es siempre la misma",
+  chanceText: "Esta es la probabilidad de ganar el bote con cualquier combinación, tanto si ha salido a menudo como si no ha salido nunca. Las bolas no tienen memoria. El generador elige según la estadística, no predice nada.",
+  musterText: "Ni siquiera la pareja más frecuente es un patrón: el 34 y el 49 salieron juntos 20 veces en los primeros {ziehungen} sorteos. En {lotterien} loterías simuladas, cada una con {ziehungen} sorteos puramente aleatorios, la pareja más frecuente también llegó a 20 o más en el {anteil} de los casos.",
+
+  // Rückblick-Test
+  testTitel: "Prueba con sorteos pasados",
+  wirdBerechnet: "Calculando…",
+  neuBerechnet: "Calculando de nuevo…",
+  frageMethode: "¿Habría ayudado este método en el pasado?",
+  frageZufall: "¿Habría ayudado el puro azar en el pasado?",
+  testErgebnis: {
+    one: "Para {n} sorteo desde el {datum} se crearon 5 combinaciones usando solo los sorteos anteriores. Resultado: {schnitt} aciertos por combinación; el azar da {zufall}.",
+    other: "Para cada uno de los {n} sorteos desde el {datum} se crearon 5 combinaciones usando solo los sorteos anteriores. Resultado: {schnitt} aciertos por combinación; el azar da {zufall}.",
+  },
+  richtige: { one: "{n} acierto", other: "{n} aciertos" },
+  dreiOderMehr: "3 o más",
+  testErklaerung: "Barras superiores: tu método y tu selección, con todos los sorteos anteriores y sin números fijos. Barras inferiores: puro azar, según el cálculo.",
+  schwankungNormal: "Las diferencias de hasta aproximadamente {spanne} aciertos son variaciones normales.",
+  schwankungGroesser: "La diferencia es algo mayor de lo habitual ({spanne}). Eso también ocurre con el puro azar en aproximadamente una de cada 20 pruebas.",
+
+  // Ziehung nachtragen
+  nachtragTitel: "Añadir un sorteo",
+  nachtragText: "Si falta el último sorteo de Eurojackpot, puedes añadirlo aquí. Cuenta de inmediato y queda guardado en este navegador.",
+  datum: "Fecha",
+  fuenfZahlen: "5 números",
+  zweiEuro: "2 soles",
+  eintragen: "Añadir",
+  entfernen: "Quitar",
+  fehlerDatum: "Indica una fecha.",
+  fehlerZahlen: "Introduce 5 números entre el 1 y el 50, sin repetir ninguno.",
+  fehlerEuro: "Introduce 2 soles entre el 1 y el 12, sin repetir ninguno.",
+  fehlerEnthalten: "Los sorteos hasta el {datum} ya están incluidos.",
+  fehlerZukunft: "Esta fecha está en el futuro.",
+  fehlerDoppelt: "Este sorteo ya está añadido.",
+  fehlerTag: "El {datum} es {wochentag}. Los sorteos se celebran los martes y los viernes.",
+  keinSpeicher: "Tu navegador no permite guardar datos aquí. El sorteo añadido solo vale hasta que cierres la página.",
+
+  // Fußzeile
+  quellen: "Sorteos de Eurojackpot: {veikkaus}, cotejados con {archiv} y con las estadísticas de {hessen}.",
+  gewaehr: "Herramienta privada sin relación con ninguna sociedad de loterías. Toda la información se ofrece sin garantía.",
+};

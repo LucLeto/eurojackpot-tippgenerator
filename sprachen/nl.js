@@ -1,0 +1,142 @@
+// Nederlands
+(globalThis.SPRACHEN ??= {}).nl = {
+  name: "Nederlands",
+  sprache: "Taal",
+  titel: "Getallengenerator voor Eurojackpot",
+  einleitung: "Maakt rijtjes van getallen die al vaker <strong>samen</strong> zijn getrokken.",
+  stand: {
+    one: "Gebaseerd op {n} trekking van {von} tot en met {bis}.",
+    other: "Gebaseerd op {n} trekkingen van {von} tot en met {bis}.",
+  },
+
+  // Einstellungen
+  aufbauen: "Rijtjes opbouwen uit",
+  modus2: "Paren",
+  modus3: "Drietallen",
+  modus4: "Viertallen",
+  modus1: "Losse getallen",
+  moduszufall: "Puur toeval",
+  text2: "De kern is een paar dat vaak is getrokken. Daar komen getallen bij die vaak samen met dat paar zijn getrokken.",
+  text3: "De kern bestaat uit drie getallen die al vaker samen zijn getrokken. Daar komen de getallen bij die het vaakst samen met die drie zijn getrokken.",
+  text4: "De kern bestaat uit vier getallen die minstens twee keer samen zijn getrokken. Daar zijn er maar weinig van. Past er geen, dan wordt een drietal of een paar gebruikt.",
+  text1: "Elk getal wordt apart gekozen op basis van hoe vaak het is getrokken, zonder op combinaties te letten.",
+  textzufall: "Alle getallen zijn even waarschijnlijk, net als wanneer je een lot automatisch laat invullen. Handig om mee te vergelijken.",
+  auswahl: "Selectie",
+  streng: "Alleen de toppers",
+  mittel: "Vaak getrokken",
+  locker: "Meer spreiding",
+  zeitraum: "Periode",
+  alle: "Alles sinds 2012",
+  neu: "Sinds {ab}",
+  letzte100: "Laatste 100",
+  anzahl: "Aantal rijtjes",
+  neueTipps: "Nieuwe rijtjes",
+  vorherige: "Vorige",
+  alleKopieren: "Alles kopiëren",
+  tippsAlsText: "Rijtjes als tekst",
+
+  // Tipps
+  tipp: "Rijtje {nr}",
+  mal: { one: "één keer", other: "{n} keer" },
+  euro: "bonus",
+  behalten: "Behouden",
+  tippBehalten: "Rijtje {nr} behouden",
+  tippAnsage: "Rijtje {nr}: {zahlen}. Bonusgetallen: {euro}.",
+  kernAnsage: "Kern: {zahlen}.",
+  aufSchein: "Op het formulier tonen",
+  erklaerung: "Gevulde ballen zijn de kern: die getallen zijn al vaker samen getrokken. Tik op een rijtje om het op het formulier te zien. ‘{behalten}’ beschermt het als je nieuwe rijtjes maakt.",
+
+  // Meldungen
+  neueAnsage: {
+    one: "Eén nieuw rijtje: {zahlen}.",
+    other: "{n} nieuwe rijtjes. Het eerste: {zahlen}.",
+  },
+  geaendert: "Instellingen gewijzigd. Ze gelden vanaf de volgende rijtjes.",
+  alleBehalten: "Alle rijtjes staan op ‘{behalten}’. Laat er één los of verhoog het aantal.",
+  keinTipp: "Met deze vaste getallen en deze selectie is er geen ander rijtje meer mogelijk.",
+  wenigerTipps: {
+    one: "Met deze vaste getallen en deze selectie is er nog maar één ander rijtje mogelijk.",
+    other: "Met deze vaste getallen en deze selectie zijn er nog maar {n} andere rijtjes mogelijk.",
+  },
+  kern43: "Hier is geen passend viertal vaker dan één keer getrokken. Daarom is de kern een drietal.",
+  kern42: "Hier is geen passend viertal vaker dan één keer getrokken. Daarom is de kern een paar.",
+  kern32: "Hier is geen passend drietal vaker dan één keer getrokken. Daarom is de kern een paar.",
+  keinKern: "Geen enkele combinatie met deze vaste getallen is vaker dan één keer getrokken. Het rijtje wordt aangevuld met de getallen die het vaakst samen met deze getallen zijn getrokken.",
+  kopiert: "Rijtjes gekopieerd.",
+  kopierenGesperrt: "Kopiëren is hier geblokkeerd. De tekst hieronder is al geselecteerd.",
+
+  // Spielschein
+  oftAlle: "Zo vaak is elk getal getrokken",
+  oftMit: "Zo vaak is elk getal samen met {zahlen} getrokken",
+  kreuze: "Kruisjes: rijtje {nr}. Hoe sterker de kleur, hoe vaker.",
+  antippen: "Eén keer tikken: het getal doet altijd mee (dikke rand). Twee keer: het doet nooit mee. Drie keer: weer vrij. Geldt vanaf de volgende rijtjes.",
+  freigeben: "Alles vrijgeven",
+  eurozahlen: "Bonusgetallen",
+  eurozahlenMit: "Bonusgetallen samen met {zahl}",
+  euroHinweis: "Bonusgetallen tellen pas mee vanaf {ab}. Daarvoor waren het er eerst maar 8 en later 10; 11 en 12 zouden anders ten onrechte zeldzaam lijken.",
+  gezogen: { one: "één keer getrokken", other: "{n} keer getrokken" },
+  gemeinsam: { one: "één keer samen getrokken", other: "{n} keer samen getrokken" },
+  immerDabei: "doet altijd mee",
+  nieDabei: "doet nooit mee",
+  angekreuzt: "aangekruist",
+
+  // Ranglisten
+  spitzenpaar: {
+    one: "{zahlen} vormen het meest voorkomende paar: één keer samen getrokken",
+    other: "{zahlen} vormen het meest voorkomende paar: {n} keer samen getrokken",
+  },
+  haeufigste: "De meest voorkomende combinaties",
+  listenHinweis: "Tik op een combinatie om die als vaste getallen op het formulier te zetten.",
+  paare: "Paren",
+  drillinge: "Drietallen",
+  vierlinge: "Viertallen",
+  euroPaare: "Paren bonusgetallen",
+  uebernehmen: "Als vaste getallen gebruiken",
+  gleichauf: {
+    one: "Nog één andere is ook {mal} getrokken.",
+    other: "Nog {n} andere zijn ook {mal} getrokken.",
+  },
+  keineKombi: "In deze periode is geen enkele combinatie vaker dan één keer getrokken.",
+
+  // Gewinnchance
+  chanceTitel: "De winkans blijft altijd gelijk",
+  chanceText: "Zo groot is de kans op de jackpot bij elk rijtje, of de getallen nu vaak of nooit zijn getrokken. De ballen hebben geen geheugen. De generator kiest op basis van statistiek, hij voorspelt niets.",
+  musterText: "Ook het meest voorkomende paar is geen patroon: 34 en 49 werden in de eerste {ziehungen} trekkingen 20 keer samen getrokken. In {lotterien} gesimuleerde loterijen met elk {ziehungen} volledig willekeurige trekkingen kwam het meest voorkomende paar in {anteil} van de gevallen ook op 20 of meer uit.",
+
+  // Rückblick-Test
+  testTitel: "Terugblik",
+  wirdBerechnet: "Wordt berekend …",
+  neuBerechnet: "Wordt opnieuw berekend …",
+  frageMethode: "Had deze methode vroeger geholpen?",
+  frageZufall: "Had puur toeval vroeger geholpen?",
+  testErgebnis: {
+    one: "Voor {n} trekking sinds {datum} zijn 5 rijtjes gemaakt op basis van alleen de trekkingen ervoor. Resultaat: {schnitt} goed per rijtje, toeval levert {zufall} op.",
+    other: "Voor {n} trekkingen sinds {datum} zijn telkens 5 rijtjes gemaakt op basis van alleen de trekkingen ervoor. Resultaat: {schnitt} goed per rijtje, toeval levert {zufall} op.",
+  },
+  richtige: { one: "{n} goed", other: "{n} goed" },
+  dreiOderMehr: "3 of meer",
+  testErklaerung: "Bovenste balken: jouw methode en selectie, met alle trekkingen ervoor en zonder vaste getallen. Onderste balken: puur toeval, berekend.",
+  schwankungNormal: "Afwijkingen tot ongeveer {spanne} goed zijn normale schommelingen.",
+  schwankungGroesser: "De afwijking is iets groter dan gebruikelijk ({spanne}). Dat gebeurt ook bij puur toeval ongeveer één op de 20 keer.",
+
+  // Ziehung nachtragen
+  nachtragTitel: "Trekking toevoegen",
+  nachtragText: "Ontbreekt de nieuwste Eurojackpot-trekking, dan kun je die hier invoeren. De trekking telt meteen mee en blijft in deze browser bewaard.",
+  datum: "Datum",
+  fuenfZahlen: "5 getallen",
+  zweiEuro: "2 bonusgetallen",
+  eintragen: "Toevoegen",
+  entfernen: "Verwijderen",
+  fehlerDatum: "Vul een datum in.",
+  fehlerZahlen: "Vul 5 verschillende getallen van 1 tot en met 50 in.",
+  fehlerEuro: "Vul 2 verschillende bonusgetallen van 1 tot en met 12 in.",
+  fehlerEnthalten: "De trekkingen tot en met {datum} staan er al in.",
+  fehlerZukunft: "Deze datum ligt in de toekomst.",
+  fehlerDoppelt: "Deze trekking is al toegevoegd.",
+  fehlerTag: "{datum} is een {wochentag}. De trekkingen zijn op dinsdag en vrijdag.",
+  keinSpeicher: "Je browser staat opslaan hier niet toe. De trekking geldt alleen tot je de pagina sluit.",
+
+  // Fußzeile
+  quellen: "Eurojackpot-trekkingen: {veikkaus}, gecontroleerd aan de hand van {archiv} en de statistieken van {hessen}.",
+  gewaehr: "Privéhulpmiddel zonder band met een loterijorganisatie. Alle gegevens onder voorbehoud.",
+};
