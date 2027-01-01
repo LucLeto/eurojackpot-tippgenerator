@@ -139,4 +139,6 @@
   // Fußzeile
   quellen: "EuroJackpot-útdrættir: {veikkaus}, bornir saman við {archiv} og tölfræðina frá {hessen}.",
   gewaehr: "Einkaverkefni án tengsla við nokkurt lottófyrirtæki. Allar upplýsingar eru birtar án ábyrgðar.",
+  impressum: "Lagalegar upplýsingar",
+  datenschutz: "Persónuverndarstefna",
 };

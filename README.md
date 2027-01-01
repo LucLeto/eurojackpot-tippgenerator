@@ -6,7 +6,9 @@ Die Gewinnchance ändert sich dadurch nicht. Jeder Tipp hat dieselbe Jackpot-Cha
 
 ## Benutzen
 
-`index.html` im Browser öffnen. Die Seite braucht keinen Server und keine Installation. Nur die Schriftart kommt aus dem Internet, ohne Verbindung erscheint eine Ersatzschrift.
+Online: <https://lucleto.github.io/eurojackpot-tippgenerator/>
+
+Oder `index.html` aus diesem Ordner im Browser öffnen, eine ZIP-Datei vorher entpacken. Die Seite braucht keinen Server, keine Installation und keine Internetverbindung.
 
 ## Sprachen
 
@@ -28,7 +30,7 @@ Unter Actions → „Ziehungen aktualisieren“ → „Run workflow“ startet s
 
 Ist nur die Zweitquelle nicht erreichbar oder nicht lesbar, erscheint eine Warnung, und der nächste Lauf holt den Vergleich nach.
 
-Von Hand geht es auch auf dem eigenen Rechner. Vor dem nächsten `git pull` die so geladenen Daten mit `git restore *.csv ziehungen.js losnummern.js` verwerfen, sonst bricht es ab. Benötigt Python 3.9 oder neuer, keine weiteren Pakete.
+Von Hand geht es auch auf dem eigenen Rechner. Vor dem nächsten `git pull` die so geladenen Daten mit `git restore ziehungen.csv ziehungen.js losnummern.js` verwerfen, sonst bricht es ab. Benötigt Python 3.9 oder neuer, keine weiteren Pakete.
 
 ```powershell
 python aktualisieren.py
@@ -40,7 +42,11 @@ python aktualisieren.py
 | `--pruefen` | vergleicht zusätzlich alle Eurojackpot-Ziehungen mit euro-jackpot.net |
 | `--komplett` | lädt alles neu, rund 6000 Abrufe in einigen Minuten |
 
-Das Skript schreibt `ziehungen.csv` und `ziehungen.js` für Eurojackpot, `losnummern.csv` und `losnummern.js` für Spiel 77 und SUPER 6. Einzelne Eurojackpot-Ziehungen lassen sich auch unten auf der Seite eintragen, sie bleiben dann nur in diesem Browser gespeichert.
+Das Skript schreibt `ziehungen.csv` und `ziehungen.js` für Eurojackpot. Für Spiel 77 und SUPER 6 zählt es in `losnummern.js` nur die Ziffern je Stelle dazu. Von den gezogenen Nummern selbst speichert es nur die jeweils letzte, um doppelte zu erkennen. Einzelne Eurojackpot-Ziehungen lassen sich auch unten auf der Seite eintragen, sie bleiben dann nur in diesem Browser gespeichert.
+
+## Veröffentlichung
+
+Die [GitHub Action](.github/workflows/seite.yml) „Seite veröffentlichen“ stellt die Seite nach jedem Push auf `main` und nach jeder Aktualisierung der Ziehungen bei GitHub Pages online. Dafür muss unter Settings → Pages als Quelle „GitHub Actions“ gewählt sein.
 
 ## Tests
 
@@ -58,10 +64,11 @@ node --test
 | `sprachen/` | Texte der Seite, je Sprache eine Datei |
 | `generator.js` | Statistik, Tipp-Erzeugung, Losnummer und Rückblick-Test |
 | `aktualisieren.py` | lädt und prüft die Ziehungen |
-| `.github/workflows/aktualisieren.yml` | führt `aktualisieren.py` viermal pro Woche auf GitHub aus |
+| `impressum.html`, `datenschutz.html`, `recht.css` | Impressum und Datenschutzerklärung, auf Deutsch und Englisch |
+| `schrift/` | Schriftart Barlow |
+| `.github/workflows/` | Aktualisierung der Ziehungen und Veröffentlichung auf GitHub |
 | `ziehungen.js`, `ziehungen.csv` | alle Eurojackpot-Ziehungen seit dem 23.03.2012 |
-| `losnummern.csv` | alle Gewinnnummern von Spiel 77 (seit 1975) und SUPER 6 (seit 1991) |
-| `losnummern.js` | daraus gezählte Ziffern je Stelle |
+| `losnummern.js` | wie oft jede Ziffer an jeder Stelle kam, bei Spiel 77 (seit 1975) und SUPER 6 (seit 1991) |
 | `test.mjs` | Tests für `generator.js`, die Ziehungsdaten und die Sprachdateien |
 
 ## Datenquellen
@@ -70,4 +77,12 @@ Die Ziehungen stammen von [Veikkaus](https://www.veikkaus.fi/) und werden mit [e
 
 Eurozahlen zählen erst ab dem 25.03.2022. Vorher wurden sie aus 8, dann aus 10 Zahlen gezogen, die 11 und 12 gab es noch nicht.
 
-Die Gewinnnummern von Spiel 77 und SUPER 6 stammen von lotto.de. Sie sind mit dem [WestLotto-Archiv](https://www.westlotto.de/service/downloads/downloads.html) (bis Ende 2021) und mit lottozahlen.cloud abgeglichen (Stand 30.12.2026). An drei Tagen (02.08.2000, 16.12.2000 und 28.12.2005) liefert lotto.de falsche Nummern, das Skript ersetzt sie durch die Werte von WestLotto.
+Die Zählung für Spiel 77 und SUPER 6 beruht auf den Gewinnnummern von lotto.de. Sie sind mit dem [WestLotto-Archiv](https://www.westlotto.de/service/downloads/downloads.html) (bis Ende 2021) und mit lottozahlen.cloud abgeglichen (Stand 30.12.2026). An drei Tagen (02.08.2000, 16.12.2000 und 28.12.2005) liefert lotto.de falsche Nummern, das Skript ersetzt sie durch die Werte von WestLotto.
+
+## Lizenz
+
+Copyright (C) 2027 Ludwig Haas
+
+Der Code und die Texte stehen unter der [GNU Affero General Public License, Version 3](LICENSE) (AGPL-3.0-only). Die Schriftart Barlow in `schrift/` hat eine eigene Lizenz, die [SIL Open Font License](schrift/OFL.txt). Die Lizenz gilt nicht für die Ziehungsergebnisse der Lotteriegesellschaften in `ziehungen.csv` und `ziehungen.js`.
+
+Wer eine eigene Version veröffentlicht, muss die Angaben in `impressum.html` und `datenschutz.html` durch eigene ersetzen.

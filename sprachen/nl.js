@@ -139,4 +139,6 @@
   // Fußzeile
   quellen: "Eurojackpot-trekkingen: {veikkaus}, gecontroleerd aan de hand van {archiv} en de statistieken van {hessen}.",
   gewaehr: "Privéhulpmiddel zonder band met een loterijorganisatie. Alle gegevens onder voorbehoud.",
+  impressum: "Colofon",
+  datenschutz: "Privacyverklaring",
 };

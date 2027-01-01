@@ -140,4 +140,6 @@
   // Fußzeile
   quellen: "Eurojackpot-Ziehungen: {veikkaus}, abgeglichen mit {archiv} und der Statistik von {hessen}.",
   gewaehr: "Privates Werkzeug ohne Verbindung zu einer Lotteriegesellschaft, alle Angaben ohne Gewähr.",
+  impressum: "Impressum",
+  datenschutz: "Datenschutz",
 };

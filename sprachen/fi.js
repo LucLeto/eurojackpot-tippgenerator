@@ -139,4 +139,6 @@
   // Fußzeile
   quellen: "Eurojackpot-arvonnat: {veikkaus}, verrattu sivustoon {archiv} ja tilastoon, jonka julkaisee {hessen}.",
   gewaehr: "Yksityinen työkalu, jolla ei ole yhteyttä mihinkään rahapeliyhtiöön. Kaikki tiedot ilman takuuta.",
+  impressum: "Oikeudelliset tiedot",
+  datenschutz: "Tietosuojaseloste",
 };

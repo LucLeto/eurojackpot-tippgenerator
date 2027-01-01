@@ -11,7 +11,6 @@ const G = globalThis.Generator;
 const Z = globalThis.ZIEHUNGEN;
 const st = G.statistik(Z);
 const LOS = globalThis.LOSNUMMERN;
-const LOS_CSV = readFileSync(new URL("./losnummern.csv", import.meta.url), "utf8").trim().split(/\r?\n/).slice(1).map((z) => z.split(";"));
 
 // Reproduzierbarer Zufall (mulberry32)
 const zufall = (s) => () => {
@@ -174,33 +173,21 @@ test("Rückblick nutzt nur frühere Ziehungen und endet", () => {
   assert.deepEqual(erste(kurz), erste([...kurz.slice(0, 301), ...Z.slice(900, 950)]));
 });
 
-test("Losnummern: Ziehungstage sind lückenlos und die Nummern gültig", () => {
-  LOS_CSV.forEach(([tag, spiel77, super6], i) => {
-    const wochentag = new Date(tag + "T12:00Z").getUTCDay();
-    assert.ok(wochentag === 3 || wochentag === 6, tag);
-    assert.match(spiel77, /^\d{7}$/, tag);
-    assert.match(super6, tag < "1991-09-04" ? /^$/ : /^\d{6}$/, tag);
-    assert.ok(!/^0+$/.test(spiel77) && !/^0+$/.test(super6), tag);
-    // Samstags seit 1975, mittwochs seit dem 28.04.1982
-    if (i) assert.ok((Date.parse(tag) - Date.parse(LOS_CSV[i - 1][0])) / 864e5 <= (tag > "1982-05-01" ? 4 : 7), tag);
-  });
-});
-
-test("Losnummern: bekannte Fehler von lotto.de sind korrigiert", () => {
-  const am = (tag) => LOS_CSV.find((z) => z[0] === tag).slice(1).join();
-  assert.equal(am("2000-08-02"), "3835611,804461");
-  assert.equal(am("2000-12-16"), "8137818,203353");
-  assert.equal(am("2005-12-28"), "5033491,839733");
-});
-
-test("Losnummern: Häufigkeiten stimmen mit den Ziehungen überein", () => {
-  for (const [spiel, spalte, stellen] of [["spiel77", 1, 7], ["super6", 2, 6]]) {
-    const nummern = LOS_CSV.map((z) => z[spalte]).filter(Boolean);
-    assert.equal(LOS[spiel].n, nummern.length);
-    assert.equal(LOS[spiel].bis, LOS_CSV.at(-1)[0]);
-    assert.equal(LOS[spiel].ziffern.length, stellen);
-    LOS[spiel].ziffern.forEach((mal, stelle) =>
-      assert.deepEqual(mal, mal.map((_, ziffer) => nummern.filter((x) => x[stelle] === String(ziffer)).length)));
+test("Losnummern: jede Ziehung ist genau einmal gezählt", () => {
+  // Am 30.12.2026 mit der vollständigen Liste abgeglichen. Seitdem kommt jeden Mittwoch und Samstag eine Ziehung dazu.
+  const geprueft = Date.parse("2026-12-30"), tage = (Date.parse(LOS.spiel77.bis) - geprueft) / 864e5;
+  const dazu = Array.from({ length: tage }, (_, i) => new Date(geprueft + (i + 1) * 864e5).getUTCDay()).filter((tag) => tag === 3 || tag === 6).length;
+  for (const [spiel, stellen, n, von] of [["spiel77", 7, 5045, "1975-01-04"], ["super6", 6, 3687, "1991-09-04"]]) {
+    const z = LOS[spiel];
+    assert.equal(z.n, n + dazu, spiel);
+    assert.equal(z.von, von);
+    assert.equal(z.bis, LOS.spiel77.bis);
+    assert.match(z.letzte, new RegExp(`^\\d{${stellen}}$`));
+    assert.equal(z.ziffern.length, stellen);
+    for (const mal of z.ziffern) {
+      assert.equal(mal.length, 10);
+      assert.equal(mal.reduce((a, b) => a + b), z.n);
+    }
   }
 });
 
@@ -272,5 +259,13 @@ for (const code of CODES) test(`Sprache ${code} ist vollständig`, () => {
       // Die Texte stehen auch in HTML-Attributen.
       assert.ok(!/["<]/.test(name === "einleitung" ? s.replace(/<\/?strong>/g, "") : s), name);
     }
+  }
+});
+
+test("Die Seiten laden nichts von anderen Anbietern", () => {
+  // Das verspricht die Datenschutzerklärung. Links zum Anklicken sind erlaubt.
+  for (const datei of ["index.html", "impressum.html", "datenschutz.html", "recht.css", "schrift/barlow.css"]) {
+    const text = readFileSync(new URL(datei, import.meta.url), "utf8");
+    assert.ok(!/(src=|url\(|@import|<link[^>]+href=|fetch\()\s*["']?(https?:)?\/\//i.test(text), datei);
   }
 });

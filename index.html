@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+<!-- Copyright (C) 2027 Ludwig Haas. Lizenz: AGPL-3.0-only. Quellcode: https://github.com/LucLeto/eurojackpot-tippgenerator -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <title>Eurojackpot-Tippgenerator</title>
-<meta name="claude:search" content="Tippgenerator für Eurojackpot auf Basis der bisherigen Ziehungen. Er baut Tipps aus Paaren, Drillingen und Vierlingen, die schon öfter gemeinsam gezogen wurden, und zeigt sie als Kreuze auf einem Spielschein mit Häufigkeiten. Wunschzahlen lassen sich festlegen oder ausschließen. Dazu eine Losnummer für Spiel 77 und SUPER 6 aus häufigen Ziffern je Stelle, Ranglisten der häufigsten Kombinationen und ein Rückblick-Test gegen reinen Zufall. Gelb-rote Lottoschein-Optik. Auch: Lotto-Statistik, Zahlengenerator, Quicktipp.">
+<meta name="description" content="Baut Eurojackpot-Tipps aus Zahlen, die schon öfter gemeinsam gezogen wurden. In 20 Sprachen, ohne Werbung und Tracking.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="schrift/barlow.css">
 <style>
 :root{color-scheme:light dark;
   --grund:light-dark(#ffd21a,#3a0711);--papier:light-dark(#fffdf6,#55121f);--ink:light-dark(#2a0a08,#fff3e2);
@@ -114,6 +115,7 @@ footer{font-size:15px}
 <header>
   <div>
     <h1 data-t="titel"></h1>
+    <noscript><p>Diese Seite braucht JavaScript. / This page needs JavaScript.</p></noscript>
     <p><span data-t="einleitung"></span> <span id="stand"></span></p>
   </div>
   <select id="sprache"></select>
@@ -236,6 +238,7 @@ footer{font-size:15px}
 
 <footer>
   <p><span data-t="quellen"></span> <span data-nur="de">Spiel 77 und SUPER 6: <a href="https://www.lotto.de/lotto-6aus49/spiel77-super6/zahlen">lotto.de</a>, abgeglichen mit dem Archiv von <a href="https://www.westlotto.de/service/downloads/downloads.html">WestLotto</a>.</span> <span data-t="gewaehr"></span></p>
+  <p><a href="impressum.html" data-t="impressum">Impressum</a> · <a href="datenschutz.html" data-t="datenschutz">Datenschutz</a> · <a href="https://github.com/LucLeto/eurojackpot-tippgenerator">GitHub</a> (AGPL-3.0)</p>
 </footer>
 
 <script src="sprachen/cs.js"></script>
@@ -277,7 +280,7 @@ footer{font-size:15px}
     fest: [], aus: [], festEuro: [], ausEuro: [], tipps: [], aktiv: 0, eigene: [],
     nummer: { strenge: "mittel", quelle: "beide", ziffern: [], fest: new Array(7).fill(null) },
   };
-  let verlauf = [], ziehungen = [], auswahl = [], st, meldung = "", lauf = 0, rechnet = false, ergebnis = null;
+  let verlauf = [], ziehungen = [], auswahl = [], st, meldung = "", lauf = 0, rechnet = false, ergebnis = null, gestartet = false;
 
   // ---- Sprache ----
 
@@ -323,6 +326,7 @@ footer{font-size:15px}
     const werte = { ab: datum(G.EURO12_AB), behalten: T.behalten, ziehungen: 1020, lotterien: 4000, anteil: prozent(0.38, 0), ...LINKS };
     for (const e of document.querySelectorAll("[data-t]")) e.innerHTML = t(e.dataset.t, werte);
     for (const e of document.querySelectorAll("[data-nur]")) e.hidden = e.dataset.nur !== code;
+    for (const e of document.querySelectorAll("footer [data-t][href]")) e.hash = code === "de" ? "" : "en";
     $("jackpot").textContent = `1 : ${ganz.format(139838160)}`;
     $("kopie").setAttribute("aria-label", T.tippsAlsText);
     $("sprache").setAttribute("aria-label", T.sprache);
@@ -336,7 +340,9 @@ footer{font-size:15px}
   const kreuz = (z) => `<svg viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">${KREUZE[z % 3].split(/(?=M)/).map((d) => `<path d="${d}"/>`).join("")}</svg>`;
   const einstellung = () => JSON.stringify([zustand.modus, zustand.strenge, zustand.zeitraum, wunsch()]);
 
+  // Gespeichert wird erst, wenn jemand etwas bedient, nicht schon beim Öffnen der Seite.
   function sichere() {
+    if (!gestartet) return true;
     try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); return true; } catch { return false; }
   }
 
@@ -703,22 +709,14 @@ footer{font-size:15px}
 
   // ---- Start ----
 
-  function starte(uebergabe) {
-    let alt = uebergabe?.zustand;
-    if (!alt) try { alt = JSON.parse(localStorage.getItem(SPEICHER)); } catch {}
-    lade(alt);
-    setzeSprache(); zeigeTest();
-    rechne();
-    if (!zustand.tipps.length) neueTipps();
-    if (!zustand.nummer.ziffern.length) neueNummer();
-    zeigeNummer();
-    zeige(); starteTest();
-    uebergabe?.felder?.forEach((wert, i) => { $(FELDER[i]).value = wert; });
-  }
-  const heiss = window.claude?.hot;
-  const FELDER = ["ndatum", "nzahlen", "neuro"];
-  heiss?.snapshot?.(() => ({ zustand, felder: FELDER.map((id) => $(id).value) }));
-  if (heiss?.ready) heiss.ready(starte); else starte(heiss?.data);
+  try { lade(JSON.parse(localStorage.getItem(SPEICHER))); } catch {}
+  setzeSprache(); zeigeTest();
+  rechne();
+  if (!zustand.tipps.length) neueTipps();
+  if (!zustand.nummer.ziffern.length) neueNummer();
+  zeigeNummer();
+  zeige(); starteTest();
+  gestartet = true;
 }
 </script>
 </body>

@@ -139,4 +139,6 @@
   // Fußzeile
   quellen: "Sorteos de Eurojackpot: {veikkaus}, cotejados con {archiv} y con las estadísticas de {hessen}.",
   gewaehr: "Herramienta privada sin relación con ninguna sociedad de loterías. Toda la información se ofrece sin garantía.",
+  impressum: "Aviso legal",
+  datenschutz: "Política de privacidad",
 };

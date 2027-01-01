@@ -145,4 +145,6 @@
   // Fußzeile
   quellen: "Losowania Eurojackpot: {veikkaus}, porównane z {archiv} i ze statystyką {hessen}.",
   gewaehr: "Prywatne narzędzie, niezwiązane z żadną firmą loteryjną. Wszystkie dane bez gwarancji.",
+  impressum: "Nota prawna",
+  datenschutz: "Polityka prywatności",
 };

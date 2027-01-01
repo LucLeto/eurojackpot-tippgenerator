@@ -145,4 +145,6 @@
   // Fußzeile
   quellen: "„Eurojackpot“ tiražai: {veikkaus}, sutikrinta su {archiv} ir {hessen} statistika.",
   gewaehr: "Privatus įrankis, nesusijęs su jokia loterijų bendrove. Visa informacija be garantijos.",
+  impressum: "Teisinė informacija",
+  datenschutz: "Privatumo politika",
 };

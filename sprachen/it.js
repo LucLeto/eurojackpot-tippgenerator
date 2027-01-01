@@ -139,4 +139,6 @@
   // Fußzeile
   quellen: "Estrazioni Eurojackpot: {veikkaus}, confrontate con {archiv} e con le statistiche di {hessen}.",
   gewaehr: "Strumento privato senza alcun legame con società di lotterie. Tutte le informazioni sono fornite senza garanzia.",
+  impressum: "Note legali",
+  datenschutz: "Informativa sulla privacy",
 };

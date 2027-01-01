@@ -151,4 +151,6 @@
   // Fußzeile
   quellen: "Žrebanja igre Eurojackpot: {veikkaus}, primerjano z {archiv} in s statistiko {hessen}.",
   gewaehr: "Zasebno orodje brez povezave s katero koli loterijsko družbo, vsi podatki brez jamstva.",
+  impressum: "Pravno obvestilo",
+  datenschutz: "Politika zasebnosti",
 };

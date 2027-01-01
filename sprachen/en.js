@@ -139,4 +139,6 @@
   // Fußzeile
   quellen: "Eurojackpot draws: {veikkaus}, checked against {archiv} and the statistics from {hessen}.",
   gewaehr: "A private tool, not connected to any lottery operator. All information without guarantee.",
+  impressum: "Legal notice",
+  datenschutz: "Privacy policy",
 };

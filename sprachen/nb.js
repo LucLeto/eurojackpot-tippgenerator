@@ -139,4 +139,6 @@
   // Fußzeile
   quellen: "Eurojackpot-trekninger: {veikkaus}, kontrollert mot {archiv} og statistikken fra {hessen}.",
   gewaehr: "Privat verktøy uten tilknytning til noe spillselskap. Alle opplysninger gis uten garanti.",
+  impressum: "Juridisk informasjon",
+  datenschutz: "Personvernerklæring",
 };

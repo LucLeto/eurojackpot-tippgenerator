@@ -1,0 +1,55 @@
+name: Seite veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  # Die Commits der Action „Ziehungen aktualisieren“ lösen kein push aus, deshalb auch nach jedem ihrer Läufe.
+  workflow_run:
+    workflows: [Ziehungen aktualisieren]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: seite
+
+jobs:
+  bauen:
+    # Impressum und Datenschutzerklärung gelten nur für dieses Repository, Forks müssen sie erst anpassen.
+    if: github.repository == 'LucLeto/eurojackpot-tippgenerator'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Tests
+        run: node --test
+
+      - name: Dateien der Seite zusammenstellen
+        run: |
+          mkdir _site
+          cp -r *.html *.css generator.js ziehungen.js losnummern.js sprachen schrift LICENSE _site/
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  # Eigener Job: Scheitert nur das Veröffentlichen, genügt „Re-run failed jobs“.
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      # deploy-pages sucht das Paket nur einmal, GitHub listet es aber manchmal verspätet (actions/deploy-pages#451).
+      - run: sleep 45
+
+      - id: pages
+        uses: actions/deploy-pages@v5

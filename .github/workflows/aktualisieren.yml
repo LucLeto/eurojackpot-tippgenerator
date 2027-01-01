@@ -33,7 +33,7 @@ jobs:
       - name: Neue Daten committen
         if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
         run: |
-          git add ziehungen.csv ziehungen.js losnummern.csv losnummern.js
+          git add ziehungen.csv ziehungen.js losnummern.js
           if git diff --cached --quiet; then
             echo "Keine neuen Ziehungen"
             exit 0

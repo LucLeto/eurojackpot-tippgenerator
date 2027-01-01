@@ -145,4 +145,6 @@
   // Fußzeile
   quellen: "Eurojackpot izlozes: {veikkaus}, salīdzinātas ar {archiv} un {hessen} statistiku.",
   gewaehr: "Privāts rīks, kas nav saistīts ne ar vienu loteriju rīkotāju. Visa informācija bez garantijas.",
+  impressum: "Juridiskā informācija",
+  datenschutz: "Privātuma politika",
 };

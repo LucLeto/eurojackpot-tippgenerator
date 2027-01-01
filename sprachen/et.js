@@ -139,4 +139,6 @@
   // Fußzeile
   quellen: "Eurojackpoti loosimised: {veikkaus}, võrreldud saidiga {archiv} ja statistikaga, mille avaldab {hessen}.",
   gewaehr: "Eraviisiline tööriist, mis ei ole seotud ühegi loteriikorraldajaga. Kõik andmed ilma garantiita.",
+  impressum: "Õigusteave",
+  datenschutz: "Privaatsuspoliitika",
 };

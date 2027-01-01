@@ -139,4 +139,6 @@
   // Fußzeile
   quellen: "Eurojackpot-sorsolások: {veikkaus}, összevetve az {archiv} adataival és a {hessen} statisztikájával.",
   gewaehr: "Magáncélú eszköz, nem áll kapcsolatban egyetlen lottótársasággal sem. Minden adat garancia nélkül.",
+  impressum: "Impresszum",
+  datenschutz: "Adatvédelmi tájékoztató",
 };

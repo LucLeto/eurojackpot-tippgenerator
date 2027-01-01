@@ -145,4 +145,6 @@
   // Fußzeile
   quellen: "Izvlačenja igre Eurojackpot: {veikkaus}, uspoređeno s {archiv} i statistikom {hessen}.",
   gewaehr: "Privatni alat koji nije povezan ni s jednom lutrijskom tvrtkom, svi podaci bez jamstva.",
+  impressum: "Pravne informacije",
+  datenschutz: "Pravila privatnosti",
 };

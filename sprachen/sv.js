@@ -139,4 +139,6 @@
   // Fußzeile
   quellen: "Eurojackpot-dragningar: {veikkaus}, kontrollerade mot {archiv} och statistiken från {hessen}.",
   gewaehr: "Privat verktyg utan koppling till något spelbolag. Alla uppgifter lämnas utan garanti.",
+  impressum: "Juridisk information",
+  datenschutz: "Integritetspolicy",
 };

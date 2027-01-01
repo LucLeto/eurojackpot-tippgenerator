@@ -145,4 +145,6 @@
   // Fußzeile
   quellen: "Slosování Eurojackpotu: {veikkaus}, porovnáno s {archiv} a se statistikou {hessen}.",
   gewaehr: "Soukromý nástroj bez vazby na jakoukoli loterijní společnost, všechny údaje bez záruky.",
+  impressum: "Právní informace",
+  datenschutz: "Ochrana osobních údajů",
 };

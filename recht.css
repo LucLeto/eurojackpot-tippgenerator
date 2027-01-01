@@ -1,0 +1,13 @@
+/* Gestaltung für Impressum und Datenschutzerklärung */
+:root{color-scheme:light dark;--papier:light-dark(#fffdf6,#55121f);--ink:light-dark(#2a0a08,#fff3e2);--linie:light-dark(#d4101f55,#ff556366)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:clamp(20px,4vw,48px) 18px;background:var(--papier);color:var(--ink);font:16px/1.55 Barlow,"DIN Alternate",Bahnschrift,"Segoe UI",sans-serif}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1.1;margin:28px 0 12px;overflow-wrap:break-word;hyphens:auto}
+h2{font-size:20px;font-weight:600;margin:26px 0 8px}
+p,ul{margin:0 0 12px;max-width:72ch}
+a{color:inherit}
+address{font-style:normal;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;margin:0 0 14px;font-size:15px}
+th,td{border-top:1px solid var(--linie);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+main+main{margin-top:44px;border-top:3px solid var(--linie)}
+@media(max-width:640px){thead{display:none}td{display:block;border:0;padding:0 0 4px}tr{display:block;border-top:1px solid var(--linie);padding:10px 0}td::before{content:attr(data-was) ": ";font-weight:600}}

@@ -3,7 +3,7 @@
 Eurojackpot:          ziehungen.csv, ziehungen.js
     Quelle:           Veikkaus (finnische Lotterie, in Helsinki wird gezogen), öffentliche JSON-Schnittstelle
     Gegenprobe:       euro-jackpot.net (Jahresarchive), nur mit --pruefen
-Spiel 77 und SUPER 6: losnummern.csv, losnummern.js
+Spiel 77 und SUPER 6: losnummern.js, nur die eigene Zählung der Ziffern je Stelle
     Quelle:           lotto.de, öffentliche JSON-Schnittstelle
 
 Aufruf:
@@ -31,9 +31,10 @@ ORDNER = Path(__file__).resolve().parent
 CSV_DATEI = ORDNER / "ziehungen.csv"
 JS_DATEI = ORDNER / "ziehungen.js"
 ERSTE_ZIEHUNG = date(2012, 3, 23)
-LOS_CSV = ORDNER / "losnummern.csv"
 LOS_JS = ORDNER / "losnummern.js"
+SPIELE = {"spiel77": 7, "super6": 6}  # Anzahl der Stellen
 ERSTES_SPIEL77 = date(1975, 1, 4)
+ERSTES_SUPER6 = date(1991, 9, 4)  # seitdem haben jeder Mittwoch und jeder Samstag beide Nummern
 
 VEIKKAUS = "https://www.veikkaus.fi/api/draw-results/v1/games/EJACKPOT/draws/by-week/{}-W{:02d}"
 ARCHIV = "https://www.euro-jackpot.net/de/gewinnzahlen-archiv-{}"
@@ -198,31 +199,16 @@ def lade_losnummer(tag):
     return tag, tuple(nummern)
 
 
-def lies_losnummern():
-    if not LOS_CSV.exists():
-        return {}
-    with LOS_CSV.open(encoding="utf-8", newline="") as datei:
-        return {date.fromisoformat(z[0]): (z[1], z[2]) for z in list(csv.reader(datei, delimiter=";"))[1:]}
+def lies_zaehlung():
+    return json.loads(LOS_JS.read_text(encoding="utf-8").split(" = ", 1)[1].rstrip().rstrip(";"))
 
 
-def schreibe_losnummern(nummern):
-    tage = sorted(nummern)
-    with LOS_CSV.open("w", encoding="utf-8", newline="") as datei:
-        aus = csv.writer(datei, delimiter=";")
-        aus.writerow(["Datum", "Spiel77", "SUPER6"])
-        aus.writerows([tag.isoformat(), *nummern[tag]] for tag in tage)
-    # Die Seite braucht nur die Häufigkeit jeder Ziffer an jeder Stelle.
+def schreibe_zaehlung(zaehlung):
     spiele = []
-    for i, (name, stellen) in enumerate((("spiel77", 7), ("super6", 6))):
-        gezogen = [tag for tag in tage if nummern[tag][i]]
-        ziffern = [[0] * 10 for _ in range(stellen)]
-        for tag in gezogen:
-            for stelle, ziffer in enumerate(nummern[tag][i]):
-                ziffern[stelle][int(ziffer)] += 1
-        zeilen = ",\n".join(f"    {json.dumps(z)}" for z in ziffern)
-        spiele.append(
-            f'  {name}: {{ n: {len(gezogen)}, von: "{gezogen[0]}", bis: "{gezogen[-1]}", ziffern: [\n{zeilen}\n  ] }}'
-        )
+    for spiel, z in zaehlung.items():
+        ziffern = ",\n".join(f"    {json.dumps(mal)}" for mal in z["ziffern"])
+        rest = ", ".join(f'"{name}": {json.dumps(z[name])}' for name in ("n", "von", "bis", "letzte"))
+        spiele.append(f'  "{spiel}": {{{rest}, "ziffern": [\n{ziffern}\n  ]}}')
     LOS_JS.write_text(
         "// Erzeugt von aktualisieren.py: je Stelle von links, wie oft die Ziffern 0 bis 9 gezogen wurden\n"
         "window.LOSNUMMERN = {\n" + ",\n".join(spiele) + "\n};\n",
@@ -231,38 +217,47 @@ def schreibe_losnummern(nummern):
 
 
 def aktualisiere_losnummern(komplett):
-    bisher = lies_losnummern()
-    bestand = {} if komplett else dict(bisher)
-    start = max(bestand) if bestand else ERSTES_SPIEL77
+    """Zählt neue Ziehungen dazu. Gespeichert wird nur die Zählung, von den Nummern selbst nur die letzte."""
+    bisher = lies_zaehlung()
+    if komplett:
+        zaehlung = {spiel: {"n": 0, "von": "", "bis": "", "letzte": "", "ziffern": [[0] * 10 for _ in range(stellen)]}
+                    for spiel, stellen in SPIELE.items()}
+        start = ERSTES_SPIEL77
+    else:
+        zaehlung = json.loads(json.dumps(bisher))
+        start = date.fromisoformat(bisher["spiel77"]["bis"]) + timedelta(days=1)
     tage = [start + timedelta(days=i) for i in range((date.today() - start).days + 1)]
     tage = [tag for tag in tage if tag.weekday() in (2, 5)]  # gezogen wird mittwochs und samstags
-    print(f"Spiel 77 und SUPER 6: prüfe {len(tage)} Tag(e) ab {start} ...")
+    print(f"Spiel 77 und SUPER 6: prüfe {len(tage)} Ziehungstag(e) ab {start} ...")
     with ThreadPoolExecutor(max_workers=5) as pool:
-        neu = {tag: nummern for tag, nummern in pool.map(lade_losnummer, tage) if any(nummern)}
-    dazu = len(set(neu) - set(bisher))
-    bestand.update(neu)
-    sortiert = sorted(bestand)
-    for i, name in enumerate(("Spiel 77", "SUPER 6")):
-        vorher, jetzt = (sum(1 for nummern in stand.values() if nummern[i]) for stand in (bisher, bestand))
-        if jetzt < max(vorher, 1):
-            raise ValueError(f"{name}: nur {jetzt} statt mindestens {max(vorher, 1)} Ziehungen gefunden, nichts geändert")
+        ergebnisse = list(pool.map(lade_losnummer, tage))
+
+    fehler = ""
+    for tag, nummern in ergebnisse:
+        if tag >= ERSTES_SUPER6 and not all(nummern):
+            if tag < date.today():
+                fehler = f"Am {tag} fehlt eine Nummer."
+            break
+        neu = dict(zip(SPIELE, nummern))
         # lotto.de führte schon einmal die Nummer der Nachbarziehung.
-        for a, b in zip(sortiert, sortiert[1:]):
-            if (a in neu or b in neu) and bestand[a][i] and bestand[a][i] == bestand[b][i]:
-                raise ValueError(
-                    f"{name} hat am {b} dieselbe Nummer wie am {a}, nichts geändert. "
-                    "Bitte prüfen und die richtige Nummer in KORREKTUREN eintragen"
-                )
-    vergangen = [tag for tag in tage if tag <= max(bestand) and tag < date.today()]
-    luecke = next((tag for tag in vergangen if not all(bestand.get(tag, [""]))), None)
-    if luecke and not komplett:
-        raise ValueError(
-            f"Am {luecke} fehlt eine Nummer, nichts geändert. "
-            "Bleibt das so, bitte die richtige Nummer in KORREKTUREN eintragen"
-        )
-    schreibe_losnummern(bestand)
-    print(f"{dazu} neue Ziehung(en), insgesamt {len(bestand)}, letzte vom {max(bestand):%d.%m.%Y}")
-    pruefe_alter("Spiel 77 und SUPER 6", max(bestand))
+        doppelt = [spiel for spiel in SPIELE if neu[spiel] and neu[spiel] == zaehlung[spiel]["letzte"]]
+        if doppelt:
+            fehler = f"Am {tag} steht dieselbe Nummer wie bei der Ziehung davor ({doppelt[0]})."
+            break
+        for spiel, nummer in neu.items():
+            if nummer:
+                z = zaehlung[spiel]
+                z.update(n=z["n"] + 1, von=z["von"] or tag.isoformat(), bis=tag.isoformat(), letzte=nummer)
+                for stelle, ziffer in enumerate(nummer):
+                    z["ziffern"][stelle][int(ziffer)] += 1
+    for spiel in SPIELE:
+        if zaehlung[spiel]["n"] < bisher[spiel]["n"]:
+            raise ValueError(f"{spiel}: nur {zaehlung[spiel]['n']} statt {bisher[spiel]['n']} Ziehungen gefunden, nichts geändert. {fehler}")
+    schreibe_zaehlung(zaehlung)
+    z = zaehlung["spiel77"]
+    print(f"{z['n'] - bisher['spiel77']['n']} neue Ziehung(en), insgesamt {z['n']}, letzte vom {date.fromisoformat(z['bis']):%d.%m.%Y}")
+    if fehler:
+        raise ValueError(f"{fehler} Bleibt das so, bitte die richtige Nummer in KORREKTUREN eintragen")
 
 
 def aktualisiere_eurojackpot(komplett, pruefen):
