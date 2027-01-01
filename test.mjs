@@ -39,6 +39,8 @@ test("Ziehungen sind vollständig, sortiert und regelkonform", () => {
     gueltig({ zahlen: z.slice(1, 6), euro: z.slice(6) });
     assert.ok(z[7] <= pool, z[0]);
   });
+  const csv = readFileSync(new URL("./ziehungen.csv", import.meta.url), "utf8").trim().split(/\r?\n/).slice(1);
+  assert.deepEqual(csv, Z.map((z) => z.join(";")));
 });
 
 test("Häufigkeiten stimmen mit der Statistik von Lotto Hessen überein (Stand 29.12.2026)", () => {

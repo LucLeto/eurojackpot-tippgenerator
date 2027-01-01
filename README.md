@@ -10,7 +10,19 @@ Die Gewinnchance ändert sich dadurch nicht. Jeder Tipp hat dieselbe Jackpot-Cha
 
 ## Neue Ziehungen laden
 
-Benötigt Python 3.9 oder neuer, keine weiteren Pakete.
+Eine [GitHub Action](.github/workflows/aktualisieren.yml) lädt neue Ziehungen von selbst: mittwochs und samstags früh die Eurojackpot-Ziehung vom Vorabend, donnerstags und sonntags Spiel 77 und SUPER 6. Sie vergleicht die Eurojackpot-Ziehungen mit der Zweitquelle, führt die Tests aus und schreibt Neues direkt auf `main`. Danach genügt `git pull`.
+
+Unter Actions → „Ziehungen aktualisieren“ → „Run workflow“ startet sie auch von Hand. Schlägt ein Lauf fehl, steht der Grund in seiner Übersicht:
+
+| Meldung | Was zu tun ist |
+|---|---|
+| Lottoseite antwortet nicht, oder eine Ziehung fehlt | meist nichts, der nächste Lauf holt sie nach |
+| Abweichung zur Zweitquelle | Ziehung nachsehen. Die Zahlen von Veikkaus sind schon gespeichert |
+| Nummer von Spiel 77 oder SUPER 6 fehlt oder ist doppelt | bleibt es dabei, die richtige Nummer in `aktualisieren.py` unter `KORREKTUREN` eintragen |
+
+Ist nur die Zweitquelle nicht erreichbar oder nicht lesbar, erscheint eine Warnung, und der nächste Lauf holt den Vergleich nach.
+
+Von Hand geht es auch auf dem eigenen Rechner. Vor dem nächsten `git pull` die so geladenen Daten mit `git restore *.csv ziehungen.js losnummern.js` verwerfen, sonst bricht es ab. Benötigt Python 3.9 oder neuer, keine weiteren Pakete.
 
 ```powershell
 python aktualisieren.py
@@ -39,6 +51,7 @@ node --test
 | `index.html` | Seite mit Bedienung und Darstellung |
 | `generator.js` | Statistik, Tipp-Erzeugung, Losnummer und Rückblick-Test |
 | `aktualisieren.py` | lädt und prüft die Ziehungen |
+| `.github/workflows/aktualisieren.yml` | führt `aktualisieren.py` viermal pro Woche auf GitHub aus |
 | `ziehungen.js`, `ziehungen.csv` | alle Eurojackpot-Ziehungen seit dem 23.03.2012 |
 | `losnummern.csv` | alle Gewinnnummern von Spiel 77 (seit 1975) und SUPER 6 (seit 1991) |
 | `losnummern.js` | daraus gezählte Ziffern je Stelle |

@@ -17,6 +17,7 @@ import argparse
 import csv
 import http.client
 import json
+import os
 import re
 import sys
 import time
@@ -47,6 +48,14 @@ KORREKTUREN = {
 }
 
 
+def melde(art, text):
+    """Gibt einen Hinweis oder Fehler aus. Auf GitHub steht er dann auch in der Übersicht des Laufs."""
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::{'error' if art == 'Fehler' else 'warning'}::{text}")
+    else:
+        print(f"  {art}: {text}")
+
+
 def euro_pool(tag):
     """Anzahl der Eurozahlen, aus denen an diesem Tag gezogen wurde."""
     if tag < date(2014, 10, 10):
@@ -56,18 +65,25 @@ def euro_pool(tag):
     return 12
 
 
-def lade(url, kopf):
-    for versuch in range(4):
+def lade(url, kopf, pausen=(3, 15, 45)):
+    """Ruft die Adresse ab. Nach einem Fehler folgt je Pause (in Sekunden) ein neuer Versuch."""
+    for pause in (*pausen, None):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=kopf), timeout=30) as antwort:
                 return antwort.read().decode("utf-8")
         except urllib.error.HTTPError as fehler:
-            if fehler.code == 404 or versuch == 3:
+            if fehler.code == 404 or pause is None:
                 raise
         except (OSError, http.client.HTTPException):
-            if versuch == 3:
+            if pause is None:
                 raise
-        time.sleep(2 * (versuch + 1))
+        time.sleep(pause)
+
+
+def pruefe_alter(spiel, letzte):
+    """Zwischen zwei Ziehungen liegen höchstens 4 Tage. Sind es mehr, liefert die Quelle nichts Neues."""
+    if (date.today() - letzte).days > 4:
+        raise ValueError(f"{spiel}: letzte Ziehung vom {letzte:%d.%m.%Y}, seitdem fehlt mindestens eine")
 
 
 def pruefe(tag, zahlen, euro):
@@ -132,7 +148,7 @@ def schreibe(ziehungen):
 
 
 def lies_archiv(jahr):
-    html = lade(ARCHIV.format(jahr), {"User-Agent": "Mozilla/5.0"})
+    html = lade(ARCHIV.format(jahr), {"User-Agent": "Mozilla/5.0"}, pausen=(3,))
     gefunden = {}
     for zeile in re.findall(r"<tr\b.*?</tr>", html, re.S):
         treffer = re.search(r"/gewinnzahlen/(\d\d)-(\d\d)-(\d{4})", zeile)
@@ -143,6 +159,9 @@ def lies_archiv(jahr):
             sorted(int(z) for z in re.findall(r'class="ball"><span>(\d+)<', zeile)),
             sorted(int(z) for z in re.findall(r'class="euro"><span>(\d+)<', zeile)),
         )
+    leer = not gefunden and jahr < date.today().year
+    if leer or any(len(zahlen) != 5 or len(euro) != 2 for zahlen, euro in gefunden.values()):
+        raise OSError(f"Archivseite {jahr} nicht lesbar")
     return gefunden
 
 
@@ -169,8 +188,7 @@ def lade_losnummer(tag):
     nummern = []
     for spiel, stellen in (("game77", 7), ("super6", 6)):
         nummer = next((z[spiel]["numbers"] for z in antwort if z.get(spiel) and z[spiel].get("numbers")), "")
-        if nummer:
-            nummer = KORREKTUREN.get((tag, spiel), nummer)
+        nummer = KORREKTUREN.get((tag, spiel), nummer)
         if nummer and not re.fullmatch(rf"\d{{{stellen}}}", nummer):
             raise ValueError(f"{tag}: ungültige Nummer {nummer!r} ({spiel})")
         if nummer and not nummer.strip("0"):
@@ -217,8 +235,7 @@ def aktualisiere_losnummern(komplett):
     bestand = {} if komplett else dict(bisher)
     start = max(bestand) if bestand else ERSTES_SPIEL77
     tage = [start + timedelta(days=i) for i in range((date.today() - start).days + 1)]
-    if len(tage) > 60:
-        tage = [tag for tag in tage if tag.weekday() in (2, 5)]
+    tage = [tag for tag in tage if tag.weekday() in (2, 5)]  # gezogen wird mittwochs und samstags
     print(f"Spiel 77 und SUPER 6: prüfe {len(tage)} Tag(e) ab {start} ...")
     with ThreadPoolExecutor(max_workers=5) as pool:
         neu = {tag: nummern for tag, nummern in pool.map(lade_losnummer, tage) if any(nummern)}
@@ -229,22 +246,29 @@ def aktualisiere_losnummern(komplett):
         vorher, jetzt = (sum(1 for nummern in stand.values() if nummern[i]) for stand in (bisher, bestand))
         if jetzt < max(vorher, 1):
             raise ValueError(f"{name}: nur {jetzt} statt mindestens {max(vorher, 1)} Ziehungen gefunden, nichts geändert")
-        # lotto.de führte schon einmal die Nummer der Nachbarziehung, deshalb der Hinweis.
+        # lotto.de führte schon einmal die Nummer der Nachbarziehung.
         for a, b in zip(sortiert, sortiert[1:]):
             if (a in neu or b in neu) and bestand[a][i] and bestand[a][i] == bestand[b][i]:
-                print(f"  Hinweis: {name} hat am {b} dieselbe Nummer wie am {a}, bitte prüfen")
+                raise ValueError(
+                    f"{name} hat am {b} dieselbe Nummer wie am {a}, nichts geändert. "
+                    "Bitte prüfen und die richtige Nummer in KORREKTUREN eintragen"
+                )
+    vergangen = [tag for tag in tage if tag <= max(bestand) and tag < date.today()]
+    luecke = next((tag for tag in vergangen if not all(bestand.get(tag, [""]))), None)
+    if luecke and not komplett:
+        raise ValueError(
+            f"Am {luecke} fehlt eine Nummer, nichts geändert. "
+            "Bleibt das so, bitte die richtige Nummer in KORREKTUREN eintragen"
+        )
     schreibe_losnummern(bestand)
     print(f"{dazu} neue Ziehung(en), insgesamt {len(bestand)}, letzte vom {max(bestand):%d.%m.%Y}")
+    pruefe_alter("Spiel 77 und SUPER 6", max(bestand))
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Eurojackpot-Ziehungen aktualisieren")
-    parser.add_argument("--komplett", action="store_true", help="alles neu laden")
-    parser.add_argument("--pruefen", action="store_true", help="Eurojackpot mit der Zweitquelle vergleichen")
-    wahl = parser.parse_args()
-
-    bestand = {} if wahl.komplett else lies_csv()
-    start = max(bestand) if bestand else ERSTE_ZIEHUNG
+def aktualisiere_eurojackpot(komplett, pruefen):
+    bestand = {} if komplett else lies_csv()
+    # Zwei Wochen zurück, damit auch spät gemeldete oder berichtigte Ziehungen ankommen.
+    start = max(bestand) - timedelta(days=14) if bestand else ERSTE_ZIEHUNG
     liste = list(wochen(start, date.today()))
     print(f"Eurojackpot: lade {len(liste)} Woche(n) ab {start} ...")
     neu = {}
@@ -258,15 +282,37 @@ def main():
     dazu = sorted(set(neu) - set(bestand))
     bestand.update(neu)
     if not bestand:
-        sys.exit("Keine Ziehungen gefunden, Dateien bleiben unverändert.")
+        raise ValueError("keine Ziehungen gefunden, nichts geändert")
     schreibe(bestand)
     print(f"{len(dazu)} neue Ziehung(en), insgesamt {len(bestand)}, letzte vom {max(bestand):%d.%m.%Y}")
-    fehler = wahl.pruefen and vergleiche(bestand) > 0
-    try:
-        aktualisiere_losnummern(wahl.komplett)
-    except (OSError, http.client.HTTPException, ValueError) as grund:
-        print(f"Spiel 77 und SUPER 6 nicht aktualisiert: {grund}")
-        fehler = True
+    if pruefen:
+        try:
+            abweichungen = vergleiche(bestand)
+        except (OSError, http.client.HTTPException) as grund:
+            # Die Zweitquelle sperrt manche Server. Der nächste Vergleich umfasst wieder alle Ziehungen.
+            abweichungen = 0
+            melde("Hinweis", f"Gegenprobe mit euro-jackpot.net nicht möglich: {grund}")
+        if abweichungen:
+            raise ValueError(f"{abweichungen} Abweichung(en) zur Zweitquelle, bitte prüfen")
+    pruefe_alter("Eurojackpot", max(bestand))
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Eurojackpot-Ziehungen aktualisieren")
+    parser.add_argument("--komplett", action="store_true", help="alles neu laden")
+    parser.add_argument("--pruefen", action="store_true", help="Eurojackpot mit der Zweitquelle vergleichen")
+    wahl = parser.parse_args()
+
+    fehler = False
+    for quelle, aktualisiere, *optionen in (
+        ("Veikkaus", aktualisiere_eurojackpot, wahl.komplett, wahl.pruefen),
+        ("lotto.de", aktualisiere_losnummern, wahl.komplett),
+    ):
+        try:
+            aktualisiere(*optionen)
+        except Exception as grund:  # Fällt eine Quelle aus, soll die andere trotzdem aktualisiert werden.
+            melde("Fehler", f"{quelle}: {grund if isinstance(grund, (OSError, ValueError)) else repr(grund)}")
+            fehler = True
     sys.exit(1 if fehler else 0)
 
 

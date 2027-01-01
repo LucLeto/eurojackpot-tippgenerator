@@ -1,0 +1,44 @@
+name: Ziehungen aktualisieren
+
+on:
+  schedule:
+    # Mittwoch und Samstag: Eurojackpot vom Vorabend. Donnerstag und Sonntag: Spiel 77 und SUPER 6.
+    - cron: "23 7 * * 3,4,6,0"
+      timezone: "Europe/Berlin"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: ziehungen
+
+jobs:
+  aktualisieren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }} # neuester Stand, auch wenn ein alter Lauf neu gestartet wird
+
+      - name: Neue Ziehungen laden und vergleichen
+        run: python3 aktualisieren.py --pruefen
+
+      # Ab hier auch nach einem Ladefehler, damit die Daten der anderen Quelle nicht verloren gehen.
+      - name: Tests
+        id: tests
+        if: ${{ !cancelled() }}
+        run: node --test
+
+      - name: Neue Daten committen
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        run: |
+          git add ziehungen.csv ziehungen.js losnummern.csv losnummern.js
+          if git diff --cached --quiet; then
+            echo "Keine neuen Ziehungen"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update draw data"
+          git push
