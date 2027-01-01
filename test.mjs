@@ -1,13 +1,17 @@
 // Aufruf: node --test
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 globalThis.window = globalThis;
 await import("./ziehungen.js");
+await import("./losnummern.js");
 await import("./generator.js");
 const G = globalThis.Generator;
 const Z = globalThis.ZIEHUNGEN;
 const st = G.statistik(Z);
+const LOS = globalThis.LOSNUMMERN;
+const LOS_CSV = readFileSync(new URL("./losnummern.csv", import.meta.url), "utf8").trim().split(/\r?\n/).slice(1).map((z) => z.split(";"));
 
 // Reproduzierbarer Zufall (mulberry32)
 const zufall = (s) => () => {
@@ -166,4 +170,64 @@ test("Rückblick nutzt nur frühere Ziehungen und endet", () => {
   assert.equal(s.treffer.reduce((a, b) => a + b), 80);
   const erste = (daten) => structuredClone(G.rueckblick(daten, { modus: 3 }, { ab: 300, tippsProZiehung: 5, rng: zufall(8) }).next().value);
   assert.deepEqual(erste(kurz), erste([...kurz.slice(0, 301), ...Z.slice(900, 950)]));
+});
+
+test("Losnummern: Ziehungstage sind lückenlos und die Nummern gültig", () => {
+  LOS_CSV.forEach(([tag, spiel77, super6], i) => {
+    const wochentag = new Date(tag + "T12:00Z").getUTCDay();
+    assert.ok(wochentag === 3 || wochentag === 6, tag);
+    assert.match(spiel77, /^\d{7}$/, tag);
+    assert.match(super6, tag < "1991-09-04" ? /^$/ : /^\d{6}$/, tag);
+    assert.ok(!/^0+$/.test(spiel77) && !/^0+$/.test(super6), tag);
+    // Samstags seit 1975, mittwochs seit dem 28.04.1982
+    if (i) assert.ok((Date.parse(tag) - Date.parse(LOS_CSV[i - 1][0])) / 864e5 <= (tag > "1982-05-01" ? 4 : 7), tag);
+  });
+});
+
+test("Losnummern: bekannte Fehler von lotto.de sind korrigiert", () => {
+  const am = (tag) => LOS_CSV.find((z) => z[0] === tag).slice(1).join();
+  assert.equal(am("2000-08-02"), "3835611,804461");
+  assert.equal(am("2000-12-16"), "8137818,203353");
+  assert.equal(am("2005-12-28"), "5033491,839733");
+});
+
+test("Losnummern: Häufigkeiten stimmen mit den Ziehungen überein", () => {
+  for (const [spiel, spalte, stellen] of [["spiel77", 1, 7], ["super6", 2, 6]]) {
+    const nummern = LOS_CSV.map((z) => z[spalte]).filter(Boolean);
+    assert.equal(LOS[spiel].n, nummern.length);
+    assert.equal(LOS[spiel].bis, LOS_CSV.at(-1)[0]);
+    assert.equal(LOS[spiel].ziffern.length, stellen);
+    LOS[spiel].ziffern.forEach((mal, stelle) =>
+      assert.deepEqual(mal, mal.map((_, ziffer) => nummern.filter((x) => x[stelle] === String(ziffer)).length)));
+  }
+});
+
+test("SUPER 6 zählt für die letzten sechs Stellen der Losnummer", () => {
+  const beide = G.ziffernStatistik(LOS, "beide");
+  assert.deepEqual(beide[0], LOS.spiel77.ziffern[0]);
+  assert.equal(beide[6][3], LOS.spiel77.ziffern[6][3] + LOS.super6.ziffern[5][3]);
+  assert.deepEqual(G.ziffernStatistik(LOS, "super6")[0], new Array(10).fill(0));
+  assert.deepEqual(G.ziffernStatistik(LOS, "super6")[1], LOS.super6.ziffern[0]);
+});
+
+test("Losnummer nutzt nur die häufigsten Ziffern und achtet feste Stellen", () => {
+  const rng = zufall(10);
+  for (const quelle of ["beide", "spiel77", "super6"]) {
+    const h = G.ziffernStatistik(LOS, quelle);
+    for (const strenge of Object.keys(G.ZIFFERN)) {
+      const gesehen = h.map(() => new Set());
+      for (let i = 0; i < 400; i++) {
+        const nr = G.losnummer(h, { strenge, fest: [null, null, 0, null, null, null, 9] }, rng);
+        assert.equal(nr.length, 7);
+        assert.equal(nr[2], 0);
+        assert.equal(nr[6], 9);
+        nr.forEach((z, stelle) => gesehen[stelle].add(z));
+      }
+      for (const stelle of [0, 1, 3, 4, 5]) {
+        const grenze = [...h[stelle]].sort((a, b) => b - a)[G.ZIFFERN[strenge] - 1];
+        const erwartet = [...Array(10).keys()].filter((z) => h[stelle][z] >= grenze);
+        assert.deepEqual([...gesehen[stelle]].sort(), erwartet, `${quelle} ${strenge} Stelle ${stelle + 1}`);
+      }
+    }
+  }
 });

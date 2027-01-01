@@ -1,12 +1,15 @@
-"""Holt neue Eurojackpot-Ziehungen und schreibt ziehungen.csv und ziehungen.js.
+"""Holt neue Ziehungen und schreibt sie als CSV (alle Ziehungen) und JS (für die Seite).
 
-Quelle:       Veikkaus (finnische Lotterie, in Helsinki wird gezogen), öffentliche JSON-Schnittstelle
-Gegenprobe:   euro-jackpot.net (Jahresarchive), nur mit --pruefen
+Eurojackpot:          ziehungen.csv, ziehungen.js
+    Quelle:           Veikkaus (finnische Lotterie, in Helsinki wird gezogen), öffentliche JSON-Schnittstelle
+    Gegenprobe:       euro-jackpot.net (Jahresarchive), nur mit --pruefen
+Spiel 77 und SUPER 6: losnummern.csv, losnummern.js
+    Quelle:           lotto.de, öffentliche JSON-Schnittstelle
 
 Aufruf:
     python aktualisieren.py              nur neue Ziehungen nachladen
-    python aktualisieren.py --pruefen    zusätzlich alle Ziehungen mit der Zweitquelle vergleichen
-    python aktualisieren.py --komplett   alles seit März 2012 neu laden
+    python aktualisieren.py --pruefen    zusätzlich alle Eurojackpot-Ziehungen mit der Zweitquelle vergleichen
+    python aktualisieren.py --komplett   alles neu laden (rund 6000 Abrufe, dauert einige Minuten)
 
 Benötigt nur Python 3.9 oder neuer, keine weiteren Pakete.
 """
@@ -27,9 +30,21 @@ ORDNER = Path(__file__).resolve().parent
 CSV_DATEI = ORDNER / "ziehungen.csv"
 JS_DATEI = ORDNER / "ziehungen.js"
 ERSTE_ZIEHUNG = date(2012, 3, 23)
+LOS_CSV = ORDNER / "losnummern.csv"
+LOS_JS = ORDNER / "losnummern.js"
+ERSTES_SPIEL77 = date(1975, 1, 4)
 
 VEIKKAUS = "https://www.veikkaus.fi/api/draw-results/v1/games/EJACKPOT/draws/by-week/{}-W{:02d}"
 ARCHIV = "https://www.euro-jackpot.net/de/gewinnzahlen-archiv-{}"
+LOTTO_DE = "https://www.lotto.de/api/stats/entities.lotto/draws/{}"
+
+# An diesen Tagen liefert lotto.de Platzhalter oder die Nummer einer anderen Ziehung.
+# Richtige Werte laut WestLotto-Archiv, bestätigt durch weitere Archive.
+KORREKTUREN = {
+    (date(2000, 8, 2), "super6"): "804461",
+    (date(2000, 12, 16), "game77"): "8137818",
+    (date(2005, 12, 28), "game77"): "5033491",
+}
 
 
 def euro_pool(tag):
@@ -147,16 +162,91 @@ def vergleiche(ziehungen):
     return abweichungen
 
 
+def lade_losnummer(tag):
+    """Gewinnnummern von Spiel 77 und SUPER 6 an diesem Tag, leerer Text bei keiner Ziehung."""
+    zeit = int(datetime(tag.year, tag.month, tag.day, tzinfo=timezone.utc).timestamp() * 1000)
+    antwort = json.loads(lade(LOTTO_DE.format(zeit), {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}))
+    nummern = []
+    for spiel, stellen in (("game77", 7), ("super6", 6)):
+        nummer = next((z[spiel]["numbers"] for z in antwort if z.get(spiel) and z[spiel].get("numbers")), "")
+        if nummer:
+            nummer = KORREKTUREN.get((tag, spiel), nummer)
+        if nummer and not re.fullmatch(rf"\d{{{stellen}}}", nummer):
+            raise ValueError(f"{tag}: ungültige Nummer {nummer!r} ({spiel})")
+        if nummer and not nummer.strip("0"):
+            print(f"  Hinweis: {tag} hat bei lotto.de nur Nullen ({spiel}), wird übersprungen")
+            nummer = ""
+        nummern.append(nummer)
+    return tag, tuple(nummern)
+
+
+def lies_losnummern():
+    if not LOS_CSV.exists():
+        return {}
+    with LOS_CSV.open(encoding="utf-8", newline="") as datei:
+        return {date.fromisoformat(z[0]): (z[1], z[2]) for z in list(csv.reader(datei, delimiter=";"))[1:]}
+
+
+def schreibe_losnummern(nummern):
+    tage = sorted(nummern)
+    with LOS_CSV.open("w", encoding="utf-8", newline="") as datei:
+        aus = csv.writer(datei, delimiter=";")
+        aus.writerow(["Datum", "Spiel77", "SUPER6"])
+        aus.writerows([tag.isoformat(), *nummern[tag]] for tag in tage)
+    # Die Seite braucht nur die Häufigkeit jeder Ziffer an jeder Stelle.
+    spiele = []
+    for i, (name, stellen) in enumerate((("spiel77", 7), ("super6", 6))):
+        gezogen = [tag for tag in tage if nummern[tag][i]]
+        ziffern = [[0] * 10 for _ in range(stellen)]
+        for tag in gezogen:
+            for stelle, ziffer in enumerate(nummern[tag][i]):
+                ziffern[stelle][int(ziffer)] += 1
+        zeilen = ",\n".join(f"    {json.dumps(z)}" for z in ziffern)
+        spiele.append(
+            f'  {name}: {{ n: {len(gezogen)}, von: "{gezogen[0]}", bis: "{gezogen[-1]}", ziffern: [\n{zeilen}\n  ] }}'
+        )
+    LOS_JS.write_text(
+        "// Erzeugt von aktualisieren.py: je Stelle von links, wie oft die Ziffern 0 bis 9 gezogen wurden\n"
+        "window.LOSNUMMERN = {\n" + ",\n".join(spiele) + "\n};\n",
+        encoding="utf-8",
+    )
+
+
+def aktualisiere_losnummern(komplett):
+    bisher = lies_losnummern()
+    bestand = {} if komplett else dict(bisher)
+    start = max(bestand) if bestand else ERSTES_SPIEL77
+    tage = [start + timedelta(days=i) for i in range((date.today() - start).days + 1)]
+    if len(tage) > 60:
+        tage = [tag for tag in tage if tag.weekday() in (2, 5)]
+    print(f"Spiel 77 und SUPER 6: prüfe {len(tage)} Tag(e) ab {start} ...")
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        neu = {tag: nummern for tag, nummern in pool.map(lade_losnummer, tage) if any(nummern)}
+    dazu = len(set(neu) - set(bisher))
+    bestand.update(neu)
+    sortiert = sorted(bestand)
+    for i, name in enumerate(("Spiel 77", "SUPER 6")):
+        vorher, jetzt = (sum(1 for nummern in stand.values() if nummern[i]) for stand in (bisher, bestand))
+        if jetzt < max(vorher, 1):
+            raise ValueError(f"{name}: nur {jetzt} statt mindestens {max(vorher, 1)} Ziehungen gefunden, nichts geändert")
+        # lotto.de führte schon einmal die Nummer der Nachbarziehung, deshalb der Hinweis.
+        for a, b in zip(sortiert, sortiert[1:]):
+            if (a in neu or b in neu) and bestand[a][i] and bestand[a][i] == bestand[b][i]:
+                print(f"  Hinweis: {name} hat am {b} dieselbe Nummer wie am {a}, bitte prüfen")
+    schreibe_losnummern(bestand)
+    print(f"{dazu} neue Ziehung(en), insgesamt {len(bestand)}, letzte vom {max(bestand):%d.%m.%Y}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Eurojackpot-Ziehungen aktualisieren")
-    parser.add_argument("--komplett", action="store_true", help="alles seit 2012 neu laden")
-    parser.add_argument("--pruefen", action="store_true", help="mit der Zweitquelle vergleichen")
+    parser.add_argument("--komplett", action="store_true", help="alles neu laden")
+    parser.add_argument("--pruefen", action="store_true", help="Eurojackpot mit der Zweitquelle vergleichen")
     wahl = parser.parse_args()
 
     bestand = {} if wahl.komplett else lies_csv()
     start = max(bestand) if bestand else ERSTE_ZIEHUNG
     liste = list(wochen(start, date.today()))
-    print(f"Lade {len(liste)} Woche(n) ab {start} ...")
+    print(f"Eurojackpot: lade {len(liste)} Woche(n) ab {start} ...")
     neu = {}
     with ThreadPoolExecutor(max_workers=4) as pool:
         for ergebnis in pool.map(lade_woche, liste):
@@ -171,8 +261,13 @@ def main():
         sys.exit("Keine Ziehungen gefunden, Dateien bleiben unverändert.")
     schreibe(bestand)
     print(f"{len(dazu)} neue Ziehung(en), insgesamt {len(bestand)}, letzte vom {max(bestand):%d.%m.%Y}")
-    if wahl.pruefen and vergleiche(bestand):
-        sys.exit(1)
+    fehler = wahl.pruefen and vergleiche(bestand) > 0
+    try:
+        aktualisiere_losnummern(wahl.komplett)
+    except (OSError, http.client.HTTPException, ValueError) as grund:
+        print(f"Spiel 77 und SUPER 6 nicht aktualisiert: {grund}")
+        fehler = True
+    sys.exit(1 if fehler else 0)
 
 
 if __name__ == "__main__":

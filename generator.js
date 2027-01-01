@@ -206,6 +206,39 @@
     return tipps;
   }
 
+  // ---- Losnummer ----
+
+  // Aus wie vielen der häufigsten Ziffern je Stelle gewählt wird.
+  const ZIFFERN = { streng: 2, mittel: 4, locker: 7, zufall: 10 };
+
+  /**
+   * Wie oft jede Ziffer an jeder der 7 Stellen der Losnummer gezogen wurde.
+   * quelle: "spiel77", "super6" oder "beide". SUPER 6 zählt nur für die letzten 6 Stellen.
+   */
+  function ziffernStatistik(los, quelle = "beide") {
+    return Array.from({ length: 7 }, (_, stelle) => {
+      const teile = [];
+      if (quelle !== "super6") teile.push(los.spiel77.ziffern[stelle]);
+      if (quelle !== "spiel77" && stelle > 0) teile.push(los.super6.ziffern[stelle - 1]);
+      return Array.from({ length: 10 }, (_, ziffer) => teile.reduce((s, t) => s + t[ziffer], 0));
+    });
+  }
+
+  /**
+   * Bildet eine siebenstellige Losnummer aus häufigen Ziffern je Stelle. fest: je Stelle eine
+   * vorgegebene Ziffer oder null. Gleichplatzierte am Ende der Auswahl kommen alle infrage.
+   */
+  function losnummer(haeufigkeit, { strenge = "mittel", fest = [] } = {}, rng = sicherZufall) {
+    return haeufigkeit.map((mal, stelle) => {
+      if (Number.isInteger(fest[stelle])) return fest[stelle];
+      const ziffern = mal.map((_, ziffer) => ziffer);
+      if (strenge === "zufall") return zieheGleich(ziffern, 1, rng)[0];
+      const grenze = [...mal].sort((a, b) => b - a)[ZIFFERN[strenge] - 1];
+      // Ohne Daten (Stelle 1 bei SUPER 6) sind alle Ziffern gleichplatziert und gleich wahrscheinlich.
+      return waehle(ziffern.filter((z) => mal[z] >= grenze), (z) => mal[z] || 1, rng);
+    });
+  }
+
   // ---- Rückblick ----
 
   /** Chance auf genau k Richtige bei 5 aus 50. */
@@ -244,5 +277,6 @@
 
   globalThis.Generator = {
     EURO12_AB, STRENGE, kombis, statistik, anzahl, haeufigste, erzeuge, belege, chance, rueckblick,
+    ZIFFERN, ziffernStatistik, losnummer,
   };
 })();

@@ -1,8 +1,8 @@
 # Eurojackpot-Tippgenerator
 
-Eine Webseite, die Eurojackpot-Tipps aus Kombinationen baut, die schon öfter gemeinsam gezogen wurden: Paare, Drillinge oder Vierlinge, aufgefüllt mit ihren häufigsten Partnerzahlen.
+Eine Webseite, die Eurojackpot-Tipps aus Kombinationen baut, die schon öfter gemeinsam gezogen wurden: Paare, Drillinge oder Vierlinge, aufgefüllt mit ihren häufigsten Partnerzahlen. Dazu gibt es eine Losnummer für Spiel 77 und SUPER 6 aus den Ziffern, die an jeder Stelle am häufigsten gezogen wurden.
 
-Die Gewinnchance ändert sich dadurch nicht. Jeder Tipp hat dieselbe Jackpot-Chance von 1 zu 139.838.160.
+Die Gewinnchance ändert sich dadurch nicht. Jeder Tipp hat dieselbe Jackpot-Chance von 1 zu 139.838.160, und auch jede Losnummer ist gleich wahrscheinlich.
 
 ## Benutzen
 
@@ -19,10 +19,10 @@ python aktualisieren.py
 | Option | Wirkung |
 |---|---|
 | ohne | lädt nur neue Ziehungen nach |
-| `--pruefen` | vergleicht zusätzlich alle Ziehungen mit euro-jackpot.net |
-| `--komplett` | lädt alles seit März 2012 neu |
+| `--pruefen` | vergleicht zusätzlich alle Eurojackpot-Ziehungen mit euro-jackpot.net |
+| `--komplett` | lädt alles neu, rund 6000 Abrufe in einigen Minuten |
 
-Das Skript schreibt `ziehungen.csv` und `ziehungen.js`. Einzelne Ziehungen lassen sich auch unten auf der Seite eintragen, sie bleiben dann nur in diesem Browser gespeichert.
+Das Skript schreibt `ziehungen.csv` und `ziehungen.js` für Eurojackpot, `losnummern.csv` und `losnummern.js` für Spiel 77 und SUPER 6. Einzelne Eurojackpot-Ziehungen lassen sich auch unten auf der Seite eintragen, sie bleiben dann nur in diesem Browser gespeichert.
 
 ## Tests
 
@@ -37,9 +37,11 @@ node --test
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Seite mit Bedienung und Darstellung |
-| `generator.js` | Statistik, Tipp-Erzeugung und Rückblick-Test |
+| `generator.js` | Statistik, Tipp-Erzeugung, Losnummer und Rückblick-Test |
 | `aktualisieren.py` | lädt und prüft die Ziehungen |
-| `ziehungen.js`, `ziehungen.csv` | alle Ziehungen seit dem 23.03.2012 |
+| `ziehungen.js`, `ziehungen.csv` | alle Eurojackpot-Ziehungen seit dem 23.03.2012 |
+| `losnummern.csv` | alle Gewinnnummern von Spiel 77 (seit 1975) und SUPER 6 (seit 1991) |
+| `losnummern.js` | daraus gezählte Ziffern je Stelle |
 | `test.mjs` | Tests für `generator.js` und die Ziehungsdaten |
 
 ## Datenquellen
@@ -47,3 +49,5 @@ node --test
 Die Ziehungen stammen von [Veikkaus](https://www.veikkaus.fi/) und werden mit [euro-jackpot.net](https://www.euro-jackpot.net/de/gewinnzahlen-archiv-2026) abgeglichen. Die Häufigkeiten sind gegen die [Statistik von Lotto Hessen](https://www.lotto-hessen.de/eurojackpot/gewinnzahlen-quoten/statistiken) geprüft (Stand 29.12.2026).
 
 Eurozahlen zählen erst ab dem 25.03.2022. Vorher wurden sie aus 8, dann aus 10 Zahlen gezogen, die 11 und 12 gab es noch nicht.
+
+Die Gewinnnummern von Spiel 77 und SUPER 6 stammen von lotto.de. Sie sind mit dem [WestLotto-Archiv](https://www.westlotto.de/service/downloads/downloads.html) (bis Ende 2021) und mit lottozahlen.cloud abgeglichen (Stand 30.12.2026). An drei Tagen (02.08.2000, 16.12.2000 und 28.12.2005) liefert lotto.de falsche Nummern, das Skript ersetzt sie durch die Werte von WestLotto.

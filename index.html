@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Eurojackpot-Tippgenerator</title>
-<meta name="claude:search" content="Tippgenerator für Eurojackpot auf Basis der bisherigen Ziehungen. Er baut Tipps aus Paaren, Drillingen und Vierlingen, die schon öfter gemeinsam gezogen wurden, und zeigt sie als Kreuze auf einem Spielschein mit Häufigkeiten. Wunschzahlen lassen sich festlegen oder ausschließen. Dazu Ranglisten der häufigsten Kombinationen und ein Rückblick-Test gegen reinen Zufall. Gelb-rote Lottoschein-Optik. Auch: Lotto-Statistik, Zahlengenerator, Quicktipp.">
+<meta name="claude:search" content="Tippgenerator für Eurojackpot auf Basis der bisherigen Ziehungen. Er baut Tipps aus Paaren, Drillingen und Vierlingen, die schon öfter gemeinsam gezogen wurden, und zeigt sie als Kreuze auf einem Spielschein mit Häufigkeiten. Wunschzahlen lassen sich festlegen oder ausschließen. Dazu eine Losnummer für Spiel 77 und SUPER 6 aus häufigen Ziffern je Stelle, Ranglisten der häufigsten Kombinationen und ein Rückblick-Test gegen reinen Zufall. Gelb-rote Lottoschein-Optik. Auch: Lotto-Statistik, Zahlengenerator, Quicktipp.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;800&display=swap">
 <style>
@@ -83,6 +83,15 @@ legend,label>span{font-weight:600;padding:0;margin-bottom:5px;display:block}
 .balken{height:12px;background:var(--rot);border-radius:0 3px 3px 0}
 .liste span:last-child{text-align:end}
 
+#nummer{display:grid;gap:26px}
+@media(min-width:900px){#nummer{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start}}
+#nrziffern{display:flex;gap:6px;margin:0 0 16px}
+#nrziffern button{flex:1;max-width:66px;padding:6px 0;font-size:clamp(26px,4.6vw,40px);font-weight:800;line-height:1.2;border:2px solid var(--rot)}
+#nrziffern button[aria-pressed=true]{background:var(--rot);color:var(--aufrot)}
+#nrgitter{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#nrgitter .zelle{min-height:44px}
+#nrgitter>span{text-align:center;font-weight:600;font-size:15px}
+
 #ehrlich{display:grid;gap:30px}
 @media(min-width:900px){#ehrlich{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .gross{font-size:clamp(34px,5.4vw,58px);font-weight:800;line-height:1;margin-bottom:8px}
@@ -152,13 +161,42 @@ footer{font-size:15px}
   </div>
 </section>
 
-<section class="hell">
+<section class="hell" id="nummer">
+  <div>
+    <h2>Losnummer für Spiel 77 und SUPER 6</h2>
+    <p>Für Eurojackpot selbst zählt die Losnummer nicht. Sie gilt nur für Spiel 77, SUPER 6 und GlücksSpirale, wenn du sie auf dem Schein ankreuzt. Online kannst du die sieben Ziffern selbst einstellen.</p>
+    <div id="nrziffern"></div>
+    <div class="felder">
+      <label><span>Ziffern</span><select id="nrstrenge">
+        <option value="streng">Nur Spitzenreiter</option><option value="mittel">Häufige</option><option value="locker">Breiter gestreut</option><option value="zufall">Reiner Zufall</option>
+      </select></label>
+      <label><span>Statistik aus</span><select id="nrquelle">
+        <option value="beide">Beiden Spielen</option><option value="spiel77">Spiel 77</option><option value="super6">SUPER 6</option>
+      </select></label>
+    </div>
+    <div class="reihe">
+      <button type="button" class="haupt" id="nrneu">Neue Losnummer</button>
+      <button type="button" id="nrkopieren">Kopieren</button>
+      <button type="button" id="nrfrei">Ziffern freigeben</button>
+    </div>
+    <p class="leise" id="nrmeldung" role="status" style="margin:10px 0"></p>
+    <p class="nurlesen" id="nransage" role="status"></p>
+    <p class="leise">Ziffer antippen: Sie bleibt bei der nächsten Losnummer stehen. Jede Losnummer hat dieselbe Chance, 1 zu 10 Millionen auf sieben Richtige bei Spiel 77 und 1 zu 1 Million auf sechs Richtige bei SUPER 6.</p>
+  </div>
+  <div>
+    <h3>So oft kam jede Ziffer an ihrer Stelle</h3>
+    <p class="leise" id="nrtext"></p>
+    <div id="nrgitter"></div>
+  </div>
+</section>
+
+<section>
   <h2 id="rangtitel"></h2>
   <p>Antippen übernimmt die Kombination als Wunschzahlen auf den Schein.</p>
   <div class="listen" id="listen"></div>
 </section>
 
-<section id="ehrlich">
+<section class="hell" id="ehrlich">
   <div>
     <h2>Die Gewinnchance bleibt immer gleich</h2>
     <p class="gross">1 : 139.838.160</p>
@@ -173,9 +211,9 @@ footer{font-size:15px}
   </div>
 </section>
 
-<section class="hell">
+<section>
   <h2>Ziehung nachtragen</h2>
-  <p>Fehlt die neueste Ziehung, kannst du sie hier eintragen. Sie zählt sofort mit und bleibt in diesem Browser gespeichert.</p>
+  <p>Fehlt die neueste Eurojackpot-Ziehung, kannst du sie hier eintragen. Sie zählt sofort mit und bleibt in diesem Browser gespeichert.</p>
   <form id="nachtrag">
     <div class="felder" style="max-width:760px">
       <label><span>Datum</span><input type="date" id="ndatum" required></label>
@@ -190,10 +228,11 @@ footer{font-size:15px}
 </section>
 
 <footer>
-  <p>Ziehungsdaten: <a href="https://www.veikkaus.fi/">Veikkaus</a>, abgeglichen mit <a href="https://www.euro-jackpot.net/de/gewinnzahlen-archiv-2026">euro-jackpot.net</a> und der <a href="https://www.lotto-hessen.de/eurojackpot/gewinnzahlen-quoten/statistiken">Statistik von Lotto Hessen</a>. Privates Werkzeug ohne Verbindung zu einer Lotteriegesellschaft, alle Angaben ohne Gewähr.</p>
+  <p>Eurojackpot-Ziehungen: <a href="https://www.veikkaus.fi/">Veikkaus</a>, abgeglichen mit <a href="https://www.euro-jackpot.net/de/gewinnzahlen-archiv-2026">euro-jackpot.net</a> und der <a href="https://www.lotto-hessen.de/eurojackpot/gewinnzahlen-quoten/statistiken">Statistik von Lotto Hessen</a>. Spiel 77 und SUPER 6: <a href="https://www.lotto.de/lotto-6aus49/spiel77-super6/zahlen">lotto.de</a>, abgeglichen mit dem Archiv von <a href="https://www.westlotto.de/service/downloads/downloads.html">WestLotto</a>. Privates Werkzeug ohne Verbindung zu einer Lotteriegesellschaft, alle Angaben ohne Gewähr.</p>
 </footer>
 
 <script src="ziehungen.js"></script>
+<script src="losnummern.js"></script>
 <script src="generator.js"></script>
 <script>
 {
@@ -213,6 +252,7 @@ footer{font-size:15px}
   const zustand = {
     modus: "3", strenge: "mittel", zeitraum: "alle", anzahl: 5,
     fest: [], aus: [], festEuro: [], ausEuro: [], tipps: [], aktiv: 0, eigene: [],
+    nummer: { strenge: "mittel", quelle: "beide", ziffern: [], fest: new Array(7).fill(null) },
   };
   let verlauf = [], ziehungen = [], auswahl = [], st, meldung = "", lauf = 0;
 
@@ -222,6 +262,7 @@ footer{font-size:15px}
   const malZahlen = (z) => z.join(" · ");
   const modusWert = () => (zustand.modus === "zufall" ? "zufall" : Number(zustand.modus));
   const wunsch = () => ({ fest: zustand.fest, aus: zustand.aus, festEuro: zustand.festEuro, ausEuro: zustand.ausEuro });
+  const kreuz = (z) => `<svg viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">${KREUZE[z % 3].split(/(?=M)/).map((d) => `<path d="${d}"/>`).join("")}</svg>`;
   const einstellung = () => JSON.stringify([zustand.modus, zustand.strenge, zustand.zeitraum, wunsch()]);
 
   function sichere() {
@@ -245,6 +286,14 @@ footer{font-size:15px}
     zustand.tipps = (Array.isArray(alt.tipps) ? alt.tipps : []).filter((t) =>
       t && zahlen(t.zahlen, 50, 5).length === 5 && t.zahlen.length === 5 && zahlen(t.euro, 12, 2).length === 2 && t.euro.length === 2
       && (t.kern == null || (Array.isArray(t.kern) && t.kern.length >= 2 && t.kern.length <= 4 && t.kern.every((z) => t.zahlen.includes(z)))));
+    const nr = alt.nummer || {}, istZiffer = (z) => Number.isInteger(z) && z >= 0 && z <= 9;
+    zustand.nummer.strenge = ausListe(nr.strenge, Object.keys(G.ZIFFERN), "mittel");
+    zustand.nummer.quelle = ausListe(nr.quelle, ["beide", "spiel77", "super6"], "beide");
+    if (Array.isArray(nr.ziffern) && nr.ziffern.length === 7 && nr.ziffern.every(istZiffer)) {
+      zustand.nummer.ziffern = nr.ziffern;
+      // Festgehalten werden kann nur, was auch in der Nummer steht.
+      zustand.nummer.fest = nr.ziffern.map((z, i) => (nr.fest?.[i] === z ? z : null));
+    }
     zustand.aktiv = Number.isInteger(alt.aktiv) && alt.aktiv < zustand.tipps.length && alt.aktiv >= 0 ? alt.aktiv : 0;
   }
 
@@ -326,7 +375,7 @@ footer{font-size:15px}
         const wort = basis.length ? "gemeinsam gezogen" : "gezogen";
         return `<button type="button" class="zelle${istFest ? " fest" : ""}${istAus ? " aus" : ""}" style="--h:${waerme}%" data-zahl="${z}"
           aria-label="${z}${w === null ? "" : `, ${mal(w)} ${wort}`}${istFest ? ", immer dabei" : istAus ? ", nie dabei" : ""}${kreuze.includes(z) ? ", angekreuzt" : ""}">${z}<small>${w ?? "fest"}</small>${
-          kreuze.includes(z) ? `<svg viewBox="0 0 40 40" preserveAspectRatio="none" aria-hidden="true">${KREUZE[z % 3].split(/(?=M)/).map((d) => `<path d="${d}"/>`).join("")}</svg>` : ""}</button>`;
+          kreuze.includes(z) ? kreuz(z) : ""}</button>`;
       }).join("");
       if (fokus) $(id).children[fokus - 1].focus();
       return basis;
@@ -343,7 +392,7 @@ footer{font-size:15px}
     const bloecke = [["Paare", 2, "zahl"], ["Drillinge", 3, "zahl"], ["Vierlinge", 4, "zahl"], ["Eurozahlen-Paare", 2, "euro"]];
     const spitze = G.haeufigste(st, 2, 1);
     $("rangtitel").textContent = spitze.length === 1
-      ? `${spitze[0].zahlen.join(" und ")} sind das häufigste Paar: ${mal(spitze[0].mal)} zusammen gezogen`
+      ? `${spitze[0].zahlen.join(" und ")} sind das häufigste Paar: ${spitze[0].mal}‑mal zusammen gezogen`
       : "Die häufigsten Kombinationen";
     $("listen").innerHTML = bloecke.map(([titel, k, art]) => {
       const alle = G.haeufigste(st, k, 10, { art, mindestens: 2 });
@@ -352,6 +401,42 @@ footer{font-size:15px}
       return `<div><h3>${titel}</h3>${zeilen.length ? `<ul class="liste">${zeilen.map((x) => `<li><button type="button" data-kombi="${x.zahlen.join()}" data-art="${art}" aria-label="${x.zahlen.join(", ")}: ${mal(x.mal)} gemeinsam gezogen, übernehmen"><span>${malZahlen(x.zahlen)}</span><span class="balken" style="width:${(100 * x.mal) / max}%"></span><span>${x.mal}×</span></button></li>`).join("")}</ul>${
         rest ? `<p class="leise" style="margin-top:8px">${rest === 1 ? "Eine weitere kam" : `${rest} weitere kamen`} ebenfalls ${mal(zeilen.at(-1).mal)}.</p>` : ""}` : `<p class="leise">In diesem Zeitraum kam keine Kombination mehrfach vor.</p>`}</div>`;
     }).join("");
+  }
+
+  function neueNummer() {
+    const { quelle, strenge, fest } = zustand.nummer;
+    zustand.nummer.ziffern = G.losnummer(G.ziffernStatistik(LOSNUMMERN, quelle), { strenge, fest });
+  }
+
+  function zeigeNummer(meldung = "", ansage = "") {
+    const { strenge, quelle, ziffern, fest } = zustand.nummer, { spiel77, super6 } = LOSNUMMERN;
+    const haeufigkeit = G.ziffernStatistik(LOSNUMMERN, quelle), aktiv = document.activeElement?.dataset?.nr;
+    $("nrstrenge").value = strenge;
+    $("nrquelle").value = quelle;
+    $("nrfrei").disabled = fest.every((z) => z === null);
+    $("nrmeldung").textContent = meldung;
+    $("nransage").textContent = ansage;
+    $("nrziffern").innerHTML = ziffern.map((z, i) => `<button type="button" data-nr="z${i}" data-stelle="${i}" data-ziffer="${z}" aria-pressed="${fest[i] !== null}" aria-label="Stelle ${i + 1}: ${z} festhalten">${z}</button>`).join("");
+
+    // Felder mit dem höchsten Anteil, bei Gleichstand alle.
+    let hoechster = 0, spitze = [];
+    const kopf = haeufigkeit.map((_, i) => `<span>${i + 1}.</span>`).join("");
+    const grenzen = haeufigkeit.map((mal) => [Math.min(...mal), Math.max(...mal), mal.reduce((a, b) => a + b, 0)]);
+    const zeilen = Array.from({ length: 10 }, (_, z) => haeufigkeit.map((mal, i) => {
+      const [min, max, summe] = grenzen[i], gewaehlt = ziffern[i] === z, waerme = max > min ? Math.round(4 + (54 * (mal[z] - min)) / (max - min)) : 4;
+      const anteil = summe ? mal[z] / summe : 0;
+      if (anteil > hoechster) [hoechster, spitze] = [anteil, []];
+      if (summe && anteil === hoechster) spitze.push(`die ${z} an der ${i + 1}. Stelle`);
+      return `<button type="button" class="zelle${fest[i] === z ? " fest" : ""}" style="--h:${waerme}%" data-nr="g${i}-${z}" data-stelle="${i}" data-ziffer="${z}"
+        aria-label="Stelle ${i + 1}, Ziffer ${z}${summe ? `, ${mal[z]}-mal gezogen` : ""}${gewaehlt ? ", gewählt" : ""}${fest[i] === z ? ", festgehalten" : ""}">${z}<small>${summe ? mal[z] : "–"}</small>${gewaehlt ? kreuz(z) : ""}</button>`;
+    }).join("")).join("");
+    $("nrgitter").innerHTML = kopf + zeilen;
+    if (aktiv) document.querySelector(`[data-nr="${aktiv}"]`)?.focus();
+
+    const teile = [];
+    if (quelle !== "super6") teile.push(`${spiel77.n} Ziehungen von Spiel 77 seit ${datum(spiel77.von)}`);
+    if (quelle !== "spiel77") teile.push(`${super6.n} Ziehungen von SUPER 6 seit ${datum(super6.von)}`);
+    $("nrtext").textContent = `Gezählt: ${teile.join(" und ")}, bis ${datum(spiel77.bis)}. ${quelle === "spiel77" ? "" : "SUPER 6 zählt erst ab der 2. Stelle. "}Die Unterschiede sind klein: Erwartet sind 10 % je Ziffer, am häufigsten ${spitze.length > 1 ? "kamen" : "kam"} ${spitze.join(" und ")} mit ${spitze.length > 1 ? "je " : ""}${komma(hoechster * 100, 1)} %.`;
   }
 
   function zeigeRest() {
@@ -480,6 +565,30 @@ footer{font-size:15px}
     $("werk").scrollIntoView();
     $("los").focus({ preventScroll: true });
   });
+  for (const id of ["nrziffern", "nrgitter"]) $(id).addEventListener("click", (e) => {
+    const knopf = e.target.closest("[data-nr]");
+    if (!knopf) return;
+    const stelle = Number(knopf.dataset.stelle), ziffer = Number(knopf.dataset.ziffer), { ziffern, fest } = zustand.nummer;
+    fest[stelle] = fest[stelle] === ziffer ? null : ziffer;
+    ziffern[stelle] = ziffer;
+    zeigeNummer(); sichere();
+  });
+  for (const [id, name] of [["nrstrenge", "strenge"], ["nrquelle", "quelle"]]) $(id).addEventListener("change", (e) => {
+    zustand.nummer[name] = e.target.value;
+    zeigeNummer("Gilt ab der nächsten Losnummer."); sichere();
+  });
+  $("nrneu").addEventListener("click", () => {
+    neueNummer();
+    if (zustand.nummer.fest.every((z) => z !== null)) zeigeNummer("Alle sieben Ziffern sind festgehalten.");
+    else zeigeNummer("", `Neue Losnummer: ${zustand.nummer.ziffern.join(" ")}.`);
+    sichere();
+  });
+  $("nrfrei").addEventListener("click", () => { zustand.nummer.fest.fill(null); zeigeNummer(); sichere(); });
+  $("nrkopieren").addEventListener("click", async () => {
+    const text = zustand.nummer.ziffern.join("");
+    try { await navigator.clipboard.writeText(text); zeigeNummer("Losnummer kopiert."); }
+    catch { zeigeNummer(`Kopieren ist hier gesperrt. Deine Losnummer: ${text}`); }
+  });
   $("nachtrag").addEventListener("submit", (e) => {
     e.preventDefault();
     const zahlen = (id) => ($(id).value.match(/\d+/g) || []).map(Number).sort((a, b) => a - b);
@@ -513,6 +622,8 @@ footer{font-size:15px}
     lade(alt);
     rechne();
     if (!zustand.tipps.length) neueTipps();
+    if (!zustand.nummer.ziffern.length) neueNummer();
+    zeigeNummer();
     zeige(); starteTest();
     uebergabe?.felder?.forEach((wert, i) => { $(FELDER[i]).value = wert; });
   }
