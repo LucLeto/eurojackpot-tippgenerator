@@ -9,9 +9,9 @@
 <link rel="stylesheet" href="schrift/barlow.css">
 <style>
 :root{color-scheme:light dark;
-  --grund:light-dark(#ffd21a,#3a0711);--papier:light-dark(#fffdf6,#55121f);--ink:light-dark(#2a0a08,#fff3e2);
+  --grund:light-dark(#fbe9e6,#3a0711);--papier:light-dark(#fffdfc,#55121f);--ink:light-dark(#2a0a08,#fff3e2);
   --leise:light-dark(#6b3f2b,#f0c3b4);--rot:light-dark(#d4101f,#ff5563);--aufrot:light-dark(#fff,#2a0408);
-  --stift:light-dark(#1737b8,#ffd21a);--linie:light-dark(#d4101f55,#ff556366);--tiefer:light-dark(#fff3c4,#450c18)}
+  --stift:light-dark(#1737b8,#ffd21a);--linie:light-dark(#d4101f55,#ff556366);--tiefer:light-dark(#fbeeeb,#450c18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -21,6 +21,7 @@ section,header,footer{padding:clamp(24px,3.5vw,52px) max(16px,calc((100vw - 1240
 header{display:flex;flex-wrap:wrap-reverse;gap:12px 24px;justify-content:space-between;align-items:flex-end;padding-bottom:0}
 header>div{flex:1 1 300px}
 h1{font-size:clamp(32px,5vw,50px);font-weight:800;line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.privat{font-weight:600;margin-bottom:6px}
 h2{font-size:clamp(25px,3.2vw,34px);font-weight:800;line-height:1.1;margin:0 0 12px;text-wrap:balance}
 h3{font-size:19px;font-weight:600;margin:0 0 10px}
 p{margin:0 0 14px;max-width:68ch}
@@ -66,7 +67,7 @@ legend,label>span{font-weight:600;padding:0;margin-bottom:5px;display:block}
 .merk{font-size:14px;padding:6px 12px;align-self:stretch}
 .merk[aria-pressed=true]{color:var(--stift);text-decoration:underline;text-underline-offset:4px}
 
-#schein{background:var(--papier);border-radius:10px;padding:clamp(12px,2vw,22px);box-shadow:0 10px 0 -4px light-dark(#c99a00,#22030a)}
+#schein{background:var(--papier);border-radius:10px;padding:clamp(12px,2vw,22px);box-shadow:0 10px 0 -4px light-dark(#dcb4ad,#22030a)}
 #schein .gitter{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 #schein .gitter.e{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(min-width:560px){#schein .gitter{grid-template-columns:repeat(10,minmax(0,1fr))}#schein .gitter.e{grid-template-columns:repeat(12,minmax(0,1fr))}}
@@ -115,6 +116,7 @@ footer{font-size:15px}
 <header>
   <div>
     <h1 data-t="titel"></h1>
+    <p class="privat" data-t="inoffiziell"></p>
     <noscript><p>Diese Seite braucht JavaScript. / This page needs JavaScript.</p></noscript>
     <p><span data-t="einleitung"></span> <span id="stand"></span></p>
   </div>

@@ -3,6 +3,7 @@
   name: "Svenska",
   sprache: "Språk",
   titel: "Nummergenerator för Eurojackpot",
+  inoffiziell: "Privat, inofficiell sida utan koppling till något spelbolag.",
   einleitung: "Bygger rader av nummer som ofta har dragits <strong>tillsammans</strong>.",
   stand: {
     one: "Underlag: {n} dragning från {von} till {bis}.",
@@ -138,7 +139,7 @@
 
   // Fußzeile
   quellen: "Eurojackpot-dragningar: {veikkaus}, kontrollerade mot {archiv} och statistiken från {hessen}.",
-  gewaehr: "Privat verktyg utan koppling till något spelbolag. Alla uppgifter lämnas utan garanti.",
+  gewaehr: "Alla uppgifter lämnas utan garanti.",
   impressum: "Juridisk information",
   datenschutz: "Integritetspolicy",
 };

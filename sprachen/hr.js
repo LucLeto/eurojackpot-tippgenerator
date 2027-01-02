@@ -3,6 +3,7 @@
   name: "Hrvatski",
   sprache: "Jezik",
   titel: "Generator kombinacija za Eurojackpot",
+  inoffiziell: "Privatna, neslužbena stranica koja nije povezana ni s jednom lutrijskom tvrtkom.",
   einleitung: "Slaže kombinacije od brojeva koji su već više puta izvučeni <strong>zajedno</strong>.",
   stand: {
     one: "Osnova (od {von} do {bis}): {n} izvlačenje.",
@@ -144,7 +145,7 @@
 
   // Fußzeile
   quellen: "Izvlačenja igre Eurojackpot: {veikkaus}, uspoređeno s {archiv} i statistikom {hessen}.",
-  gewaehr: "Privatni alat koji nije povezan ni s jednom lutrijskom tvrtkom, svi podaci bez jamstva.",
+  gewaehr: "Svi su podaci navedeni bez jamstva.",
   impressum: "Pravne informacije",
   datenschutz: "Pravila privatnosti",
 };

@@ -3,6 +3,7 @@
   name: "Čeština",
   sprache: "Jazyk",
   titel: "Generátor tipů pro Eurojackpot",
+  inoffiziell: "Soukromá, neoficiální stránka bez vazby na jakoukoli loterijní společnost.",
   einleitung: "Sestavuje tipy z čísel, která už byla vícekrát tažena <strong>společně</strong>.",
   stand: {
     one: "Podklad: {n} slosování od {von} do {bis}.",
@@ -144,7 +145,7 @@
 
   // Fußzeile
   quellen: "Slosování Eurojackpotu: {veikkaus}, porovnáno s {archiv} a se statistikou {hessen}.",
-  gewaehr: "Soukromý nástroj bez vazby na jakoukoli loterijní společnost, všechny údaje bez záruky.",
+  gewaehr: "Všechny údaje jsou bez záruky.",
   impressum: "Právní informace",
   datenschutz: "Ochrana osobních údajů",
 };

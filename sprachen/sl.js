@@ -3,6 +3,7 @@
   name: "Slovenščina",
   sprache: "Jezik",
   titel: "Generator kombinacij za Eurojackpot",
+  inoffiziell: "Zasebna, neuradna stran brez povezave s katero koli loterijsko družbo.",
   einleitung: "Sestavlja kombinacije iz številk, ki so bile že večkrat izžrebane <strong>skupaj</strong>.",
   stand: {
     one: "Podlaga: {n} žrebanje od {von} do {bis}.",
@@ -150,7 +151,7 @@
 
   // Fußzeile
   quellen: "Žrebanja igre Eurojackpot: {veikkaus}, primerjano z {archiv} in s statistiko {hessen}.",
-  gewaehr: "Zasebno orodje brez povezave s katero koli loterijsko družbo, vsi podatki brez jamstva.",
+  gewaehr: "Vsi podatki so brez jamstva.",
   impressum: "Pravno obvestilo",
   datenschutz: "Politika zasebnosti",
 };

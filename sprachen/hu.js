@@ -3,6 +3,7 @@
   name: "Magyar",
   sprache: "Nyelv",
   titel: "Eurojackpot-tippgenerátor",
+  inoffiziell: "Magánjellegű, nem hivatalos oldal, nem áll kapcsolatban egyetlen lottótársasággal sem.",
   einleitung: "Olyan számokból állít össze tippeket, amelyeket már többször is <strong>együtt</strong> húztak ki.",
   stand: {
     one: "Alapja {n} sorsolás {von} és {bis} között.",
@@ -138,7 +139,7 @@
 
   // Fußzeile
   quellen: "Eurojackpot-sorsolások: {veikkaus}, összevetve az {archiv} adataival és a {hessen} statisztikájával.",
-  gewaehr: "Magáncélú eszköz, nem áll kapcsolatban egyetlen lottótársasággal sem. Minden adat garancia nélkül.",
+  gewaehr: "Az adatok tájékoztató jellegűek, helyességükre nincs garancia.",
   impressum: "Impresszum",
   datenschutz: "Adatvédelmi tájékoztató",
 };

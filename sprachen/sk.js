@@ -3,6 +3,7 @@
   name: "Slovenčina",
   sprache: "Jazyk",
   titel: "Generátor tipov pre Eurojackpot",
+  inoffiziell: "Súkromná, neoficiálna stránka bez prepojenia na akúkoľvek lotériovú spoločnosť.",
   einleitung: "Zostavuje tipy z čísel, ktoré už boli viackrát vyžrebované <strong>spolu</strong>.",
   stand: {
     one: "Podklad: {n} žrebovanie od {von} do {bis}.",
@@ -144,7 +145,7 @@
 
   // Fußzeile
   quellen: "Žrebovania Eurojackpotu: {veikkaus}, porovnané s {archiv} a so štatistikou {hessen}.",
-  gewaehr: "Súkromný nástroj bez prepojenia na akúkoľvek lotériovú spoločnosť, všetky údaje bez záruky.",
+  gewaehr: "Všetky údaje sú bez záruky.",
   impressum: "Právne informácie",
   datenschutz: "Ochrana osobných údajov",
 };

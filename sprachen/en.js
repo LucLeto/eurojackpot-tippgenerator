@@ -3,6 +3,7 @@
   name: "English",
   sprache: "Language",
   titel: "Eurojackpot number generator",
+  inoffiziell: "An unofficial, privately run site with no connection to any lottery operator.",
   einleitung: "Builds lines from numbers that have often been drawn <strong>together</strong>.",
   stand: {
     one: "Based on {n} draw from {von} to {bis}.",
@@ -138,7 +139,7 @@
 
   // Fußzeile
   quellen: "Eurojackpot draws: {veikkaus}, checked against {archiv} and the statistics from {hessen}.",
-  gewaehr: "A private tool, not connected to any lottery operator. All information without guarantee.",
+  gewaehr: "All information is provided without guarantee.",
   impressum: "Legal notice",
   datenschutz: "Privacy policy",
 };

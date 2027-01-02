@@ -3,6 +3,7 @@
   name: "Latviešu",
   sprache: "Valoda",
   titel: "Eurojackpot skaitļu ģenerators",
+  inoffiziell: "Privāta, neoficiāla lapa, kas nav saistīta ne ar vienu loteriju rīkotāju.",
   einleitung: "Veido variantus no skaitļiem, kas jau vairākkārt izlozēti <strong>kopā</strong>.",
   stand: {
     zero: "Pamatā {n} izložu no {von} līdz {bis}.",
@@ -144,7 +145,7 @@
 
   // Fußzeile
   quellen: "Eurojackpot izlozes: {veikkaus}, salīdzinātas ar {archiv} un {hessen} statistiku.",
-  gewaehr: "Privāts rīks, kas nav saistīts ne ar vienu loteriju rīkotāju. Visa informācija bez garantijas.",
+  gewaehr: "Visa informācija bez garantijas.",
   impressum: "Juridiskā informācija",
   datenschutz: "Privātuma politika",
 };

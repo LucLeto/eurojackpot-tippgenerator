@@ -3,6 +3,7 @@
   name: "Nederlands",
   sprache: "Taal",
   titel: "Getallengenerator voor Eurojackpot",
+  inoffiziell: "Particuliere, niet-officiële site zonder band met een loterijorganisatie.",
   einleitung: "Maakt rijtjes van getallen die al vaker <strong>samen</strong> zijn getrokken.",
   stand: {
     one: "Gebaseerd op {n} trekking van {von} tot en met {bis}.",
@@ -138,7 +139,7 @@
 
   // Fußzeile
   quellen: "Eurojackpot-trekkingen: {veikkaus}, gecontroleerd aan de hand van {archiv} en de statistieken van {hessen}.",
-  gewaehr: "Privéhulpmiddel zonder band met een loterijorganisatie. Alle gegevens onder voorbehoud.",
+  gewaehr: "Alle gegevens onder voorbehoud.",
   impressum: "Colofon",
   datenschutz: "Privacyverklaring",
 };

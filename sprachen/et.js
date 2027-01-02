@@ -3,6 +3,7 @@
   name: "Eesti",
   sprache: "Keel",
   titel: "Eurojackpoti numbrigeneraator",
+  inoffiziell: "Eraisiku loodud mitteametlik leht, mis ei ole seotud ühegi loteriikorraldajaga.",
   einleitung: "Koostab mänguvälju numbritest, mis on juba mitu korda <strong>koos</strong> loositud.",
   stand: {
     one: "Aluseks on {n} loosimine ajavahemikust {von}–{bis}.",
@@ -138,7 +139,7 @@
 
   // Fußzeile
   quellen: "Eurojackpoti loosimised: {veikkaus}, võrreldud saidiga {archiv} ja statistikaga, mille avaldab {hessen}.",
-  gewaehr: "Eraviisiline tööriist, mis ei ole seotud ühegi loteriikorraldajaga. Kõik andmed ilma garantiita.",
+  gewaehr: "Kõik andmed ilma garantiita.",
   impressum: "Õigusteave",
   datenschutz: "Privaatsuspoliitika",
 };

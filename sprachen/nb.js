@@ -3,6 +3,7 @@
   name: "Norsk bokmål",
   sprache: "Språk",
   titel: "Tallgenerator for Eurojackpot",
+  inoffiziell: "Privat, uoffisiell side uten tilknytning til noe spillselskap.",
   einleitung: "Bygger rekker av tall som ofte er trukket <strong>sammen</strong>.",
   stand: {
     one: "Grunnlag: {n} trekning fra {von} til {bis}.",
@@ -138,7 +139,7 @@
 
   // Fußzeile
   quellen: "Eurojackpot-trekninger: {veikkaus}, kontrollert mot {archiv} og statistikken fra {hessen}.",
-  gewaehr: "Privat verktøy uten tilknytning til noe spillselskap. Alle opplysninger gis uten garanti.",
+  gewaehr: "Alle opplysninger gis uten garanti.",
   impressum: "Juridisk informasjon",
   datenschutz: "Personvernerklæring",
 };

@@ -3,6 +3,7 @@
   name: "Italiano",
   sprache: "Lingua",
   titel: "Generatore di combinazioni Eurojackpot",
+  inoffiziell: "Sito privato e non ufficiale, senza alcun legame con società di lotterie.",
   einleitung: "Crea combinazioni con numeri già usciti più volte <strong>insieme</strong>.",
   stand: {
     one: "Base: {n} estrazione nel periodo {von} – {bis}.",
@@ -138,7 +139,7 @@
 
   // Fußzeile
   quellen: "Estrazioni Eurojackpot: {veikkaus}, confrontate con {archiv} e con le statistiche di {hessen}.",
-  gewaehr: "Strumento privato senza alcun legame con società di lotterie. Tutte le informazioni sono fornite senza garanzia.",
+  gewaehr: "Tutte le informazioni sono fornite senza garanzia.",
   impressum: "Note legali",
   datenschutz: "Informativa sulla privacy",
 };

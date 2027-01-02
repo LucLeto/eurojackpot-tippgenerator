@@ -3,6 +3,7 @@
   name: "Lietuvių",
   sprache: "Kalba",
   titel: "„Eurojackpot“ skaičių generatorius",
+  inoffiziell: "Privatus, neoficialus puslapis, nesusijęs su jokia loterijų bendrove.",
   einleitung: "Sudaro derinius iš skaičių, kurie jau ne kartą iškrito <strong>kartu</strong>.",
   stand: {
     one: "Pagrindas: {n} tiražas nuo {von} iki {bis}.",
@@ -144,7 +145,7 @@
 
   // Fußzeile
   quellen: "„Eurojackpot“ tiražai: {veikkaus}, sutikrinta su {archiv} ir {hessen} statistika.",
-  gewaehr: "Privatus įrankis, nesusijęs su jokia loterijų bendrove. Visa informacija be garantijos.",
+  gewaehr: "Visa informacija be garantijos.",
   impressum: "Teisinė informacija",
   datenschutz: "Privatumo politika",
 };

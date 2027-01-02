@@ -3,6 +3,7 @@
   name: "Suomi",
   sprache: "Kieli",
   titel: "Eurojackpot-rivigeneraattori",
+  inoffiziell: "Yksityinen, epävirallinen sivu, jolla ei ole yhteyttä mihinkään rahapeliyhtiöön.",
   einleitung: "Muodostaa rivejä numeroista, jotka on arvottu usein <strong>yhdessä</strong>.",
   stand: {
     one: "Perustana {n} arvonta ajalta {von}–{bis}.",
@@ -138,7 +139,7 @@
 
   // Fußzeile
   quellen: "Eurojackpot-arvonnat: {veikkaus}, verrattu sivustoon {archiv} ja tilastoon, jonka julkaisee {hessen}.",
-  gewaehr: "Yksityinen työkalu, jolla ei ole yhteyttä mihinkään rahapeliyhtiöön. Kaikki tiedot ilman takuuta.",
+  gewaehr: "Kaikki tiedot ilman takuuta.",
   impressum: "Oikeudelliset tiedot",
   datenschutz: "Tietosuojaseloste",
 };

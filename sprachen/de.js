@@ -4,6 +4,7 @@
   name: "Deutsch",
   sprache: "Sprache",
   titel: "Eurojackpot-Tippgenerator",
+  inoffiziell: "Private, inoffizielle Seite ohne Verbindung zu einer Lotteriegesellschaft.",
   einleitung: "Baut Tipps aus Zahlen, die schon öfter <strong>gemeinsam</strong> gezogen wurden.",
   stand: {
     one: "Grundlage: {n} Ziehung vom {von} bis {bis}.",
@@ -139,7 +140,7 @@
 
   // Fußzeile
   quellen: "Eurojackpot-Ziehungen: {veikkaus}, abgeglichen mit {archiv} und der Statistik von {hessen}.",
-  gewaehr: "Privates Werkzeug ohne Verbindung zu einer Lotteriegesellschaft, alle Angaben ohne Gewähr.",
+  gewaehr: "Alle Angaben ohne Gewähr.",
   impressum: "Impressum",
   datenschutz: "Datenschutz",
 };

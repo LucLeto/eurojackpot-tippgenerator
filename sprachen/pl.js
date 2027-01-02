@@ -3,6 +3,7 @@
   name: "Polski",
   sprache: "Język",
   titel: "Generator liczb Eurojackpot",
+  inoffiziell: "Prywatna, nieoficjalna strona, niezwiązana z żadną firmą loteryjną.",
   einleitung: "Układa zakłady z liczb, które już nieraz wylosowano <strong>razem</strong>.",
   stand: {
     one: "Podstawa: {n} losowanie od {von} do {bis}.",
@@ -144,7 +145,7 @@
 
   // Fußzeile
   quellen: "Losowania Eurojackpot: {veikkaus}, porównane z {archiv} i ze statystyką {hessen}.",
-  gewaehr: "Prywatne narzędzie, niezwiązane z żadną firmą loteryjną. Wszystkie dane bez gwarancji.",
+  gewaehr: "Wszystkie dane podano bez gwarancji poprawności.",
   impressum: "Nota prawna",
   datenschutz: "Polityka prywatności",
 };

@@ -3,6 +3,7 @@
   name: "Íslenska",
   sprache: "Tungumál",
   titel: "Talnagjafi fyrir EuroJackpot",
+  inoffiziell: "Óopinber síða á vegum einstaklings, án tengsla við nokkurt lottófyrirtæki.",
   einleitung: "Býr til raðir úr tölum sem hafa oft verið dregnar út <strong>saman</strong>.",
   stand: {
     one: "Byggt á {n} útdrætti frá {von} til {bis}.",
@@ -138,7 +139,7 @@
 
   // Fußzeile
   quellen: "EuroJackpot-útdrættir: {veikkaus}, bornir saman við {archiv} og tölfræðina frá {hessen}.",
-  gewaehr: "Einkaverkefni án tengsla við nokkurt lottófyrirtæki. Allar upplýsingar eru birtar án ábyrgðar.",
+  gewaehr: "Allar upplýsingar eru birtar án ábyrgðar.",
   impressum: "Lagalegar upplýsingar",
   datenschutz: "Persónuverndarstefna",
 };

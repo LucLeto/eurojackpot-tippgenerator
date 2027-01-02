@@ -3,6 +3,7 @@
   name: "Dansk",
   sprache: "Sprog",
   titel: "Talgenerator til Eurojackpot",
+  inoffiziell: "Privat, uofficiel side uden forbindelse til noget spilselskab.",
   einleitung: "Bygger rækker af tal, der ofte er blevet trukket <strong>sammen</strong>.",
   stand: {
     one: "Grundlag: {n} trækning fra {von} til {bis}.",
@@ -138,7 +139,7 @@
 
   // Fußzeile
   quellen: "Eurojackpot-trækninger: {veikkaus}, kontrolleret mod {archiv} og statistikken fra {hessen}.",
-  gewaehr: "Privat værktøj uden forbindelse til noget spilselskab. Alle oplysninger er uden garanti.",
+  gewaehr: "Alle oplysninger er uden garanti.",
   impressum: "Juridiske oplysninger",
   datenschutz: "Privatlivspolitik",
 };
